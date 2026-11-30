@@ -195,7 +195,7 @@ Vercel skills, in the local canonical ZIP `~/Documents/vercel.zip`, outside the 
 is not part of the repository or of the deployable bundle; do not look for a copy in `skills/` or
 `distribution/`.
 
-## Skills (125)
+## Skills (126)
 
 Auto-discovered from `skills/**/SKILL.md` across 18 groups. Counts drift as the ecosystem grows —
 trust the filesystem, not this table:
@@ -218,7 +218,7 @@ trust the filesystem, not this table:
 | `notion/`         | 4                      | Capture, meetings, research docs, spec→implementation                                                |
 | `security/`       | 5 (+12 attack classes) | Orchestrator + threat model, finding discovery/triage/fix; attack-classes library in `_shared/`      |
 | `personal/`       | 3                      | `haci` (Spanish IRPF), `imagegen`, `yuniel-writing-style`                                            |
-| `languages/`      | 2                      | TypeScript, Rust (Ratatui)                                                                           |
+| `languages/`      | 3                      | TypeScript, Rust (Ratatui, `migrate-to-rust`)                                                        |
 | `android/`        | 1                      | Emulator QA                                                                                          |
 
 Notable: `skills/design/diagram-design` is a pinned offline-first snapshot (upstream release
@@ -270,7 +270,7 @@ Also in `adapters/opencode/opencode.json`:
 agent-harness/
 ├── prompts/                  ← ORCHESTRATOR.md (kerrigan), acs/, team/ (10), sdd/ (10), linear-pm, lens/mirror/scalpel
 ├── commands/                ← 23 comandos (13 SDD + 3 diagramas + 6 varios + 1 spec-from-code)
-├── skills/                  ← 125 skills in 18 groups (filesystem = truth)
+├── skills/                  ← 126 skills in 18 groups (filesystem = truth)
 ├── docs/                    ← Platform-specific setup guides
 │   ├── WINDOWS.md          ← Windows: Node 18+ only, no WSL required
 │   └── UNIX.md             ← macOS + Linux: Node 18+ setup guides
