@@ -384,10 +384,33 @@
       "mode": "subagent",
       "prompt": "{file:./prompts/lens.md}",
       "permission": {
+        "*": "deny",
         "bash": {
           "*": "deny"
         },
-        "edit": "deny"
+        "edit": "deny",
+        "read": {
+          "*": "allow",
+          "**/*.key": "deny",
+          "**/*.pem": "deny",
+          "**/.aws/credentials": "deny",
+          "**/.config/gh/hosts.yml": "deny",
+          "**/.credentials/**": "deny",
+          "**/.env": "deny",
+          "**/.env.*": "deny",
+          "**/.ssh/**": "deny",
+          "**/Library/Keychains/**": "deny",
+          "**/credentials.json": "deny",
+          "**/secrets/**": "deny",
+          "*.env": "deny",
+          "*.env.*": "deny"
+        },
+        "glob": {
+          "*": "allow"
+        },
+        "list": {
+          "*": "allow"
+        }
       }
     },
     "mirror": {
@@ -396,10 +419,33 @@
       "mode": "subagent",
       "prompt": "{file:./prompts/mirror.md}",
       "permission": {
+        "*": "deny",
         "bash": {
           "*": "deny"
         },
-        "edit": "deny"
+        "edit": "deny",
+        "read": {
+          "*": "allow",
+          "**/*.key": "deny",
+          "**/*.pem": "deny",
+          "**/.aws/credentials": "deny",
+          "**/.config/gh/hosts.yml": "deny",
+          "**/.credentials/**": "deny",
+          "**/.env": "deny",
+          "**/.env.*": "deny",
+          "**/.ssh/**": "deny",
+          "**/Library/Keychains/**": "deny",
+          "**/credentials.json": "deny",
+          "**/secrets/**": "deny",
+          "*.env": "deny",
+          "*.env.*": "deny"
+        },
+        "glob": {
+          "*": "allow"
+        },
+        "list": {
+          "*": "allow"
+        }
       }
     }
   },
