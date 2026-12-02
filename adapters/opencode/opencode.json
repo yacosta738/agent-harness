@@ -384,6 +384,9 @@
       "mode": "subagent",
       "prompt": "{file:./prompts/lens.md}",
       "permission": {
+        "bash": {
+          "*": "deny"
+        },
         "edit": "deny"
       }
     },
@@ -393,6 +396,9 @@
       "mode": "subagent",
       "prompt": "{file:./prompts/mirror.md}",
       "permission": {
+        "bash": {
+          "*": "deny"
+        },
         "edit": "deny"
       }
     }
