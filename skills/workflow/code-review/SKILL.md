@@ -58,6 +58,28 @@ node "{harnessShell}/scripts/review.mjs" start --required --cwd "$PWD"
 mix
 a PR review with local changes that are not part of that PR.
 
+## Optional CodeGauge diagnostic
+
+The CodeGauge pull-request command is an optional diagnostic. It does not start RDD, change review
+state, run a required check, or approve a pull request. Do not use its result as a gate or as a
+replacement for code review.
+
+Run it only when the operator has a verified compatible CodeGauge binary and a project-specific
+configuration:
+
+```sh
+CODEGAUGE_BIN="/path/to/verified/codegauge" \
+  node "{harnessShell}/scripts/codegauge-pr.mjs" compare \
+  --cwd "$PWD" \
+  --pr-url "<pull-request-url>" \
+  --config "/path/to/codegauge-config.json"
+```
+
+The command executes the configured setup and coverage commands in temporary Git worktrees.
+Worktrees separate files, but they are not a sandbox. The commands run with the operator's
+permissions, so use this diagnostic only for a repository the operator trusts. `NO_REGRESSION` is
+not approval; `REGRESSION` and `INSUFFICIENT_EVIDENCE` also do not change RDD state.
+
 ## Review and RDD evidence
 
 1. Follow the `rdd-review` sequence. Use the binding, the `subjectHash`, the reviewers, and the

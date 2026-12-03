@@ -100,6 +100,44 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
   assert.ok(existsSync(instructions), "root AGENTS.md is required");
   assert.ok(!readFileSync(instructions, "utf8").includes("~/.config/opencode"));
 
+  const codeGaugeScript = join(bundle, ".agents/scripts/codegauge-pr.mjs");
+  assert.ok(existsSync(codeGaugeScript));
+  assert.ok(existsSync(join(bundle, ".agents/scripts/codegauge-compare.mjs")));
+  assert.ok(existsSync(join(bundle, ".agents/scripts/review-lib.mjs")));
+  const codeGaugeInvocation = spawnSync(node, [codeGaugeScript, "compare"], {
+    cwd: bundle,
+    encoding: "utf8"
+  });
+  assert.equal(codeGaugeInvocation.status, 0,
+      codeGaugeInvocation.stderr || codeGaugeInvocation.stdout);
+  assert.equal(JSON.parse(codeGaugeInvocation.stdout).status,
+      "INSUFFICIENT_EVIDENCE");
+
+  for (const [target, runtimeDirectory, skillDirectory] of [
+    ["claude-code", ".claude/scripts", ".claude/skills"],
+    ["junie", ".junie/scripts", ".junie/skills"]
+  ]) {
+    const nativeBundle = join(sandbox, "distribution", target);
+    const nativeRender = spawnSync(node, [
+      join(ROOT, "scripts/generate-bundle.mjs"),
+      "render",
+      "--target",
+      target,
+      "--output",
+      nativeBundle
+    ], {cwd: ROOT, encoding: "utf8"});
+    assert.equal(nativeRender.status, 0,
+        nativeRender.stderr || nativeRender.stdout);
+    assert.ok(existsSync(join(nativeBundle,
+        `${runtimeDirectory}/codegauge-pr.mjs`)));
+    assert.ok(existsSync(join(nativeBundle,
+        `${runtimeDirectory}/codegauge-compare.mjs`)));
+    const nativeSkill = readFileSync(join(nativeBundle,
+        `${skillDirectory}/code-review/SKILL.md`), "utf8");
+    assert.ok(nativeSkill.includes(`${runtimeDirectory}/codegauge-pr.mjs`));
+    assert.ok(!nativeSkill.includes(`./scripts/codegauge-pr.mjs`));
+  }
+
   const manifest = JSON.parse(readFileSync(join(bundle, "manifest.json"), "utf8"));
   assert.equal(manifest.target, "antigravity");
   assert.ok(manifest.files.includes("AGENTS.md"));

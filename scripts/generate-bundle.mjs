@@ -1008,7 +1008,7 @@ function generateMcpTemplate(outDir, target) {
   }
 }
 
-// Copy review.mjs and review-lib.mjs inside the native runtime directory so installation includes them
+// Copy review and CodeGauge scripts into the native runtime directory.
 // Claude Code: .claude/scripts/  Junie: .junie/scripts/  Antigravity: .agents/scripts/
 function copyReviewScripts(outDir, target) {
   const scriptsSrc = join(ROOT, "adapters/opencode/scripts");
@@ -1029,9 +1029,13 @@ function copyReviewScripts(outDir, target) {
 
   mkdirSync(destScriptsDir, {recursive: true});
 
-  // Copy review.mjs and review-lib.mjs
-  const reviewScripts = ["review.mjs", "review-lib.mjs"];
-  for (const script of reviewScripts) {
+  const runtimeScripts = [
+    "review.mjs",
+    "review-lib.mjs",
+    "codegauge-pr.mjs",
+    "codegauge-compare.mjs"
+  ];
+  for (const script of runtimeScripts) {
     const src = join(scriptsSrc, script);
     if (existsSync(src)) {
       cpSync(src, join(destScriptsDir, script));
@@ -1062,8 +1066,7 @@ function replaceOpencodePaths(outDir, bundled, target) {
     walkAndProcess(outDir, dir, harnessRoot, target);
   }
 
-  // Fix review.mjs path in code-review skill for non-OpenCode targets
-  // Scripts are now inside .claude/scripts/ or .junie/scripts/
+  // Fix runtime script paths in the code-review skill for native targets.
   if (target === "claude-code" || target === "junie" ||
       target === "antigravity") {
     const skillDir = target === "claude-code" ? ".claude/skills/code-review"
@@ -1074,24 +1077,24 @@ function replaceOpencodePaths(outDir, bundled, target) {
       let text = readFileSync(skillFile, "utf8");
       const scriptsPath = target === "claude-code" ? ".claude/scripts"
           : target === "junie" ? ".junie/scripts" : ".agents/scripts";
-      // {harnessShell}/scripts/review.mjs becomes .claude/scripts/review.mjs or .junie/scripts/review.mjs
-      text = text.replace(/\{harnessShell\}\/scripts\/review\.mjs/g,
-          `${scriptsPath}/review.mjs`);
-      // {harness}/scripts/review.mjs (unquoted variant)
-      text = text.replace(/\{harness\}\/scripts\/review\.mjs/g,
-          `${scriptsPath}/review.mjs`);
-      // $HOME/.config/opencode/scripts/review.mjs (already-expanded shell path)
-      text = text.replace(/\$HOME\/\.config\/opencode\/scripts\/review\.mjs/g,
-          `${scriptsPath}/review.mjs`);
-      // "./scripts/review.mjs" (after {harnessShell} -> . replacement, quoted) — fix to runtime path
-      text = text.replace(/"\.\/scripts\/review\.mjs"/g,
-          `"${scriptsPath}/review.mjs"`);
-      // ./scripts/review.mjs (unquoted variant)
-      text = text.replace(/\.\/scripts\/review\.mjs/g,
-          `${scriptsPath}/review.mjs`);
-      if (target === "antigravity") {
-        text = text.replace(/(?<!\.agents\/)scripts\/review\.mjs/g,
-            `${scriptsPath}/review.mjs`);
+      for (const script of ["review", "codegauge-pr"]) {
+        const scriptPath = `${script}.mjs`;
+        text = text.replaceAll(`{harnessShell}/scripts/${scriptPath}`,
+            `${scriptsPath}/${scriptPath}`);
+        text = text.replaceAll(`{harness}/scripts/${scriptPath}`,
+            `${scriptsPath}/${scriptPath}`);
+        text = text.replaceAll(
+            `$HOME/.config/opencode/scripts/${scriptPath}`,
+            `${scriptsPath}/${scriptPath}`);
+        text = text.replaceAll(`"./scripts/${scriptPath}"`,
+            `"${scriptsPath}/${scriptPath}"`);
+        text = text.replaceAll(`./scripts/${scriptPath}`,
+            `${scriptsPath}/${scriptPath}`);
+        if (target === "antigravity") {
+          text = text.replace(new RegExp(
+              `(?<!\\.agents/)scripts/${script}\\.mjs`, "g"),
+              `${scriptsPath}/${scriptPath}`);
+        }
       }
       writeFileSync(skillFile, text);
     }
