@@ -48,7 +48,8 @@ function ok(msg) {
 // Extract relative file references from Markdown links and inline code paths.
 // Avoids trailing punctuation (e.g. `../foo/SKILL.md)`) and shell directory examples (e.g. `../worktrees/`).
 // When includeFencedRequired is true, also detects required `_shared` and `.mjs`/`.js` paths in fenced code blocks.
-function extractRelativeSkillRefs(content, {includeFencedRequired = false} = {}) {
+function extractRelativeSkillRefs(content,
+    {includeFencedRequired = false} = {}) {
   const refs = [
     ...[...content.matchAll(
         /\[[^\]]+\]\((\.\.\/[^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\)/g)]
@@ -78,8 +79,8 @@ function extractRelativeSkillRefs(content, {includeFencedRequired = false} = {})
         continue;
       }
       const closeRe = fenceChar === "`"
-        ? new RegExp(`^[ ]{0,3}\`{${fenceLen},}[ \\t]*$`)
-        : new RegExp(`^[ ]{0,3}~{${fenceLen},}[ \\t]*$`);
+          ? new RegExp(`^[ ]{0,3}\`{${fenceLen},}[ \\t]*$`)
+          : new RegExp(`^[ ]{0,3}~{${fenceLen},}[ \\t]*$`);
       if (closeRe.test(line)) {
         fenceChar = null;
         fenceLen = 0;
@@ -360,7 +361,8 @@ function validateClaudeCode(bundleRoot) {
     const claudeSkills = findSkillMds(claudeSkillsDir);
     for (const skill of claudeSkills) {
       const content = readFileSync(skill.abs, "utf8");
-      const relRefs = extractRelativeSkillRefs(content, {includeFencedRequired: true});
+      const relRefs = extractRelativeSkillRefs(content,
+          {includeFencedRequired: true});
       for (const ref of relRefs) {
         const resolved = resolve(dirname(skill.abs), ref);
         if (!existsSync(resolved)) {
@@ -475,7 +477,8 @@ function validateJunie(bundleRoot) {
     const skills = findSkillMds(junieSkillsDir);
     for (const skill of skills) {
       const content = readFileSync(skill.abs, "utf8");
-      const relRefs = extractRelativeSkillRefs(content, {includeFencedRequired: true});
+      const relRefs = extractRelativeSkillRefs(content,
+          {includeFencedRequired: true});
       for (const ref of relRefs) {
         const resolved = resolve(dirname(skill.abs), ref);
         if (!existsSync(resolved)) {
@@ -538,15 +541,18 @@ function validateAntigravity(bundleRoot) {
         const resolved = resolve(dirname(skill.abs), ref);
         const result = checkBundleFile(bundleRoot, resolved);
         if (result === "outside") {
-          fail(`antigravity: ${skill.rel}: reference '${ref}' escapes the bundle root`);
+          fail(
+              `antigravity: ${skill.rel}: reference '${ref}' escapes the bundle root`);
         } else if (result === "not-file") {
           fail(`antigravity: ${skill.rel}: reference '${ref}' is not a file`);
         } else if (result !== true) {
           if (ref.includes("_shared") || ref.endsWith(".mjs") ||
               ref.endsWith(".js")) {
-            fail(`antigravity: ${skill.rel}: required reference '${ref}' does not resolve`);
+            fail(
+                `antigravity: ${skill.rel}: required reference '${ref}' does not resolve`);
           } else {
-            warn(`antigravity: ${skill.rel}: optional reference '${ref}' does not resolve`);
+            warn(
+                `antigravity: ${skill.rel}: optional reference '${ref}' does not resolve`);
           }
         }
       }
@@ -596,8 +602,10 @@ function validateAntigravity(bundleRoot) {
         validAgents++;
       }
       const body = content.slice(frontmatter[0].length);
-      if (/^---\n(?:name|description|disable-model-invocation|user-invocable):/m.test(body)) {
-        fail(`antigravity: ${agent.abs}: nested OpenCode frontmatter remains in agent body`);
+      if (/^---\n(?:name|description|disable-model-invocation|user-invocable):/m.test(
+          body)) {
+        fail(
+            `antigravity: ${agent.abs}: nested OpenCode frontmatter remains in agent body`);
       }
     }
     ok(`antigravity: ${validAgents}/${agentFiles.length} agents have required metadata`);
@@ -616,7 +624,8 @@ function validateAntigravity(bundleRoot) {
         ok("antigravity: .agents/mcp_config.json has mcpServers object");
       }
     } catch (e) {
-      fail(`antigravity: .agents/mcp_config.json is not valid JSON - ${e.message}`);
+      fail(
+          `antigravity: .agents/mcp_config.json is not valid JSON - ${e.message}`);
     }
   }
 

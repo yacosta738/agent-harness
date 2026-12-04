@@ -1,0 +1,46 @@
+{
+  "profile": "typescript-oxc-istanbul-v2",
+  "setup": [
+    {
+      "command": "pnpm",
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ]
+    },
+    {
+      "command": "pnpm",
+      "args": [
+        "add",
+        "--workspace-root",
+        "--save-dev",
+        "--save-exact",
+        "@vitest/coverage-istanbul@4.0.18"
+      ]
+    }
+  ],
+  "coverage": {
+    "command": "pnpm",
+    "args": [
+      "--filter",
+      "@yacosta738/ascii-progress-bar",
+      "exec",
+      "vitest",
+      "run",
+      "--coverage.enabled",
+      "--coverage.provider=istanbul",
+      "--coverage.reporter=json",
+      "--coverage.reportsDirectory=coverage",
+      "--coverage.include=src/**/*.ts"
+    ],
+    "report": "packages/ascii-progress-bar/coverage/coverage-final.json",
+    "normalizedReport": "packages/ascii-progress-bar/coverage/codegauge-coverage.json",
+    "sources": [
+      "packages/ascii-progress-bar/src/ascii-progress-bar.ts",
+      "packages/ascii-progress-bar/src/ascii-progress-renderer.ts",
+      "packages/ascii-progress-bar/src/index.browser.ts",
+      "packages/ascii-progress-bar/src/index.ts",
+      "packages/ascii-progress-bar/src/types.ts"
+    ]
+  }
+}

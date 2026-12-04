@@ -27,17 +27,17 @@ not at all for each target runtime.
 
 ## Antigravity CLI Compatibility
 
-| Feature | Support |
-|---------|---------|
-| Project instructions | Adapted to root `AGENTS.md` from canonical prompts. |
-| Agent Skills | Native discovery from `.agents/skills/<name>/SKILL.md`. |
-| Custom agents | Adapted to `.agents/agents/<name>/agent.md` with `name`, `description`, and `subagent: true` frontmatter. |
-| Slash commands | Adapted to skills; OpenCode-only frontmatter and invocation semantics are not preserved. |
-| Permissions | Partial; OpenCode permissions are not generated and CLI policy must be configured separately. |
-| MCP servers | Partial; `.agents/mcp_config.json` is an empty template and servers require manual setup. |
-| Providers and themes | Unsupported; OpenCode provider and theme configuration is not translated. |
-| SDD, RPI, and workflow skills | Adapted shared instructions and skills; runtime behavior is not yet verified. |
-| Global configuration | Not installed; the bundle only generates project files and does not modify `~/.gemini/`. |
+| Feature                       | Support                                                                                                   |
+|-------------------------------|-----------------------------------------------------------------------------------------------------------|
+| Project instructions          | Adapted to root `AGENTS.md` from canonical prompts.                                                       |
+| Agent Skills                  | Native discovery from `.agents/skills/<name>/SKILL.md`.                                                   |
+| Custom agents                 | Adapted to `.agents/agents/<name>/agent.md` with `name`, `description`, and `subagent: true` frontmatter. |
+| Slash commands                | Adapted to skills; OpenCode-only frontmatter and invocation semantics are not preserved.                  |
+| Permissions                   | Partial; OpenCode permissions are not generated and CLI policy must be configured separately.             |
+| MCP servers                   | Partial; `.agents/mcp_config.json` is an empty template and servers require manual setup.                 |
+| Providers and themes          | Unsupported; OpenCode provider and theme configuration is not translated.                                 |
+| SDD, RPI, and workflow skills | Adapted shared instructions and skills; runtime behavior is not yet verified.                             |
+| Global configuration          | Not installed; the bundle only generates project files and does not modify `~/.gemini/`.                  |
 
 ## Classification Legend
 
