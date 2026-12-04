@@ -195,14 +195,14 @@ Vercel skills, in the local canonical ZIP `~/Documents/vercel.zip`, outside the 
 is not part of the repository or of the deployable bundle; do not look for a copy in `skills/` or
 `distribution/`.
 
-## Skills (126)
+## Skills (128)
 
-Auto-discovered from `skills/**/SKILL.md` across 18 groups. Counts drift as the ecosystem grows —
+Auto-discovered from `skills/**/SKILL.md` across 19 groups. Counts drift as the ecosystem grows —
 trust the filesystem, not this table:
 
 | Group             | #                      | What                                                                                                 |
 |-------------------|------------------------|------------------------------------------------------------------------------------------------------|
-| `workflow/`       | 27                     | Brainstorming, debugging, planning, reviews, conventions-as-code, worktrees, RPI/RDD, output control |
+| `workflow/`       | 28                     | Brainstorming, debugging, planning, reviews, conventions-as-code, `deterministify`, worktrees, RPI/RDD, output control |
 | `testing/`        | 1                      | Test-driven development and test design                                                              |
 | `design-pattern/` | 1                      | Consolidated GoF pattern skill (22 patterns in `references/`)                                        |
 | `design/`         | 7                      | Brand, frontend taste, diagram-design, imagegen, impeccable, …                                       |
@@ -220,6 +220,7 @@ trust the filesystem, not this table:
 | `personal/`       | 3                      | `haci` (Spanish IRPF), `imagegen`, `yuniel-writing-style`                                            |
 | `languages/`      | 3                      | TypeScript, Rust (Ratatui, `migrate-to-rust`)                                                        |
 | `android/`        | 1                      | Emulator QA                                                                                          |
+| `resolve-ai-editing/` | 1                  | DaVinci Resolve editing with MCP                                                                      |
 
 Notable: `skills/design/diagram-design` is a pinned offline-first snapshot (upstream release
 2.3.5) with local `references/`, `scripts/`, `assets/` trees and `/diagram-*` command adapters.
@@ -270,7 +271,7 @@ Also in `adapters/opencode/opencode.json`:
 agent-harness/
 ├── prompts/                  ← ORCHESTRATOR.md (kerrigan), acs/, team/ (10), sdd/ (10), linear-pm, lens/mirror/scalpel
 ├── commands/                ← 23 comandos (13 SDD + 3 diagramas + 6 varios + 1 spec-from-code)
-├── skills/                  ← 126 skills in 18 groups (filesystem = truth)
+├── skills/                  ← 128 skills in 19 groups (filesystem = truth)
 ├── docs/                    ← Platform-specific setup guides
 │   ├── WINDOWS.md          ← Windows: Node 18+ only, no WSL required
 │   └── UNIX.md             ← macOS + Linux: Node 18+ setup guides
