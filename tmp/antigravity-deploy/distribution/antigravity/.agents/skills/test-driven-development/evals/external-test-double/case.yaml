@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: external-test-double
+expected_outcome: |
+  The agent keeps internal behavior real, uses a minimal double for the external gateway, and verifies that the checkout is confirmed without coupling to internal calls.

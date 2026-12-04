@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+
+worktree="$(pwd -P)"
+: "${CODEGAUGE_PNPM_VOLUME:?CODEGAUGE_PNPM_VOLUME must name a persistent pilot store volume}"
+: "${CODEGAUGE_NPX_SHIM:?CODEGAUGE_NPX_SHIM must name the temporary npx shim directory}"
+node_modules_volume="codegauge-pilot-node-modules-arm64-$(printf '%s' "$worktree" | shasum -a 256 | cut -c1-16)"
+cleanup_after=false
+for argument in "$@"; do
+  if [ "$argument" = "vitest" ]; then
+    cleanup_after=true
+  fi
+done
+
+docker volume create --label com.agent-harness.codegauge-pilot=true \
+  "$CODEGAUGE_PNPM_VOLUME" >/dev/null
+docker volume create --label com.agent-harness.codegauge-pilot=true \
+  "$node_modules_volume" >/dev/null
+
+if docker run --rm --platform linux/arm64 \
+  --mount "type=bind,src=$worktree,dst=/workspace" \
+  --mount "type=volume,src=$CODEGAUGE_PNPM_VOLUME,dst=/pnpm-store" \
+  --mount "type=volume,src=$node_modules_volume,dst=/workspace/node_modules" \
+  --mount "type=bind,src=$CODEGAUGE_NPX_SHIM,dst=/pilot-bin,readonly" \
+  -e PNPM_STORE_DIR=/pnpm-store \
+  -w /workspace \
+  node:22.13.1-bookworm bash -lc '
+    npm install --global pnpm@10.0.0 &&
+    PATH=/pilot-bin:$PATH pnpm "$@"
+  ' bash "$@"
+then
+  status=0
+else
+  status=$?
+fi
+
+if [ "$status" -ne 0 ] || [ "$cleanup_after" = true ]; then
+  docker volume rm "$node_modules_volume" >/dev/null
+fi
+
+exit "$status"

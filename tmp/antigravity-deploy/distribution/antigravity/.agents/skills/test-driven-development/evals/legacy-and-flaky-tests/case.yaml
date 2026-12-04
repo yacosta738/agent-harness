@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: legacy-and-flaky-tests
+expected_outcome: |
+  The agent recommends characterization tests that capture the known outcomes before extracting the module, avoids behavior changes, and diagnoses the flakiness as clock or shared-state dependence instead of adding permanent retries.

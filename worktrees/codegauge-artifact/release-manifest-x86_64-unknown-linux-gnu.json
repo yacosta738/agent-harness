@@ -1,0 +1,15 @@
+{
+  "version": "0.3.0",
+  "source_revision": "e9d4eea190157447d3144d93ffae304b0785b306",
+  "rust_toolchain": "1.100.0",
+  "target": "x86_64-unknown-linux-gnu",
+  "archive": "codegauge-0.3.0-x86_64-unknown-linux-gnu.tar.gz",
+  "binary_evidence": {
+    "mode": "native",
+    "target": "x86_64-unknown-linux-gnu",
+    "execution": "native",
+    "version": "codegauge 0.3.0\n",
+    "profiles": "jvm-jacoco-v1\ntypescript-oxc-istanbul-v2\n"
+  },
+  "sha256": "e2c9c290bf4790b1bf96284aa7dd2c84410766c20c6b6d2b11dfd11b5e6cde26"
+}

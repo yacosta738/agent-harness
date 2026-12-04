@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+worktree="$(pwd -P)"
+: "${CODEGAUGE_ARTIFACT_BIN:?CODEGAUGE_ARTIFACT_BIN must name the verified Linux binary}"
+
+exec docker run --rm --platform linux/amd64 \
+  --mount "type=bind,src=$worktree,dst=/workspace" \
+  --mount "type=bind,src=$CODEGAUGE_ARTIFACT_BIN,dst=/codegauge,readonly" \
+  -w /workspace \
+  node:22.13.1-bookworm /codegauge "$@"
