@@ -1,0 +1,60 @@
+name: Refresh upstream skills
+
+on:
+  schedule:
+    - cron: "17 8 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-upstream-skills
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Install locked dependencies
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.9 --activate
+          pnpm install --frozen-lockfile
+
+      - name: Refresh upstream snapshots
+        run: npm run skills:update:upstream -- --latest
+
+      - name: Validate refreshed snapshots
+        run: |
+          npm run test:upstream-skills
+          npm run validate
+          npm run test:antigravity
+
+      - name: Create or update review pull request
+        uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
+        with:
+          branch: automation/refresh-upstream-skills
+          delete-branch: true
+          title: "chore(skills): refresh upstream snapshots"
+          commit-message: "chore(skills): refresh upstream snapshots"
+          body: |
+            This pull request refreshes the pinned upstream skill snapshots.
+
+            Review the provenance commits and snapshot diffs before merging. The Cloudflare security-audit skill is limited to authorized, scoped source-code review and sandboxed local checks.
+
+            This workflow does not merge the pull request.

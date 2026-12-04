@@ -13,11 +13,13 @@
     "deploy:claude-code": "node scripts/deploy.mjs --target claude-code",
     "deploy:junie": "node scripts/deploy.mjs --target junie",
     "deploy:antigravity": "node scripts/deploy.mjs --target antigravity",
+    "skills:update:upstream": "node scripts/sync-upstream-skills.mjs",
     "validate": "node scripts/check-refs.mjs",
     "list": "node scripts/generate-bundle.mjs list",
     "render": "node scripts/generate-bundle.mjs render",
     "render:all": "node scripts/generate-bundle.mjs render-all",
-    "test:antigravity": "node --test tests/antigravity-distribution.test.mjs"
+    "test:antigravity": "node --test tests/antigravity-distribution.test.mjs",
+    "test:upstream-skills": "node --test tests/upstream-skill-sync.test.mjs"
   },
   "dependencies": {
     "yaml": "^2.9.1"
