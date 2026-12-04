@@ -1,10 +1,10 @@
 import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {
-  mkdtempSync,
   mkdirSync,
-  realpathSync,
+  mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   writeFileSync
 } from "node:fs";
@@ -188,7 +188,7 @@ function validateConfiguration(configuration) {
       || !Array.isArray(configuration.coverage.sources)
       || configuration.coverage.sources.length === 0
       || configuration.coverage.sources.some((source) =>
-        typeof source !== "string" || source.length === 0)
+          typeof source !== "string" || source.length === 0)
       || typeof configuration.coverage.report !== "string"
       || typeof configuration.coverage.normalizedReport !== "string") {
     throw pilotFailure("configuration_invalid");
@@ -265,7 +265,7 @@ function analyzeWorktree(worktree, configuration, codeGaugeBin) {
     throw pilotFailure("coverage_report_paths_conflict");
   }
   const sources = configuration.coverage.sources.map((source) =>
-    normalizeWorktreePath(worktree, source));
+      normalizeWorktreePath(worktree, source));
   assertUniquePaths(sources);
 
   let report;
@@ -307,9 +307,10 @@ function analyzeWorktree(worktree, configuration, codeGaugeBin) {
 function comparableResult(result) {
   return result?.result
       && (result.status === "COMPLETE"
-        || (result.status === "INSUFFICIENT_EVIDENCE"
-          && result.reasons.length > 0
-          && result.reasons.every((reason) => reason === "codegauge_incomplete")));
+          || (result.status === "INSUFFICIENT_EVIDENCE"
+              && result.reasons.length > 0
+              && result.reasons.every(
+                  (reason) => reason === "codegauge_incomplete")));
 }
 
 function resultSnapshot(result) {
@@ -499,13 +500,15 @@ function parseCommandLine(args) {
   return options;
 }
 
-export async function main(args = process.argv.slice(2), environment = process.env) {
+export async function main(args = process.argv.slice(2),
+    environment = process.env) {
   let result;
   try {
     const options = parseCommandLine(args);
     let configuration;
     try {
-      configuration = JSON.parse(readFileSync(resolve(options.configPath), "utf8"));
+      configuration = JSON.parse(
+          readFileSync(resolve(options.configPath), "utf8"));
     } catch {
       throw pilotFailure("configuration_invalid");
     }

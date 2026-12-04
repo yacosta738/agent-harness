@@ -6,8 +6,8 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
-  readFileSync,
   readdirSync,
+  readFileSync,
   renameSync,
   rmSync,
   writeFileSync
@@ -30,14 +30,15 @@ after(() => {
   rmSync(sandbox, {recursive: true, force: true});
 });
 
-test("rejects YAML collections while preserving quoted flow-looking strings", () => {
-  for (const value of ["[]", "[item]", "{}", "{key: value}", "- item",
-    "key: value"]) {
-    assert.equal(parseYamlStringScalar(value), null, value);
-  }
-  assert.equal(parseYamlStringScalar('"[]"'), "[]");
-  assert.equal(parseYamlStringScalar("'{}'"), "{}");
-});
+test("rejects YAML collections while preserving quoted flow-looking strings",
+    () => {
+      for (const value of ["[]", "[item]", "{}", "{key: value}", "- item",
+        "key: value"]) {
+        assert.equal(parseYamlStringScalar(value), null, value);
+      }
+      assert.equal(parseYamlStringScalar('"[]"'), "[]");
+      assert.equal(parseYamlStringScalar("'{}'"), "{}");
+    });
 
 test("rejects unsupported and malformed YAML escapes", () => {
   for (const value of ['"\\q"', '"\\xG1"', '"\\u123"',
@@ -52,22 +53,23 @@ test("decodes supported YAML escapes and escaped line continuations", () => {
   assert.equal(parseYamlStringScalar('"first\\\n  second"'), "firstsecond");
 });
 
-test("parses multiline YAML frontmatter and keeps collection values non-string", () => {
-  const frontmatter = parseYamlFrontmatter([
-    "name: example",
-    "description: |",
-    "  first line",
-    "  second line",
-    "summary: >",
-    "  folded",
-    "  line",
-    "items: []"
-  ].join("\n"));
-  assert.equal(frontmatter.name, "example");
-  assert.equal(frontmatter.description, "first line\nsecond line\n");
-  assert.equal(frontmatter.summary, "folded line\n");
-  assert.equal(frontmatter.items, null);
-});
+test("parses multiline YAML frontmatter and keeps collection values non-string",
+    () => {
+      const frontmatter = parseYamlFrontmatter([
+        "name: example",
+        "description: |",
+        "  first line",
+        "  second line",
+        "summary: >",
+        "  folded",
+        "  line",
+        "items: []"
+      ].join("\n"));
+      assert.equal(frontmatter.name, "example");
+      assert.equal(frontmatter.description, "first line\nsecond line\n");
+      assert.equal(frontmatter.summary, "folded line\n");
+      assert.equal(frontmatter.items, null);
+    });
 
 function markdownFiles(dir) {
   if (!existsSync(dir)) {
@@ -138,13 +140,16 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
     assert.ok(!nativeSkill.includes(`./scripts/codegauge-pr.mjs`));
   }
 
-  const manifest = JSON.parse(readFileSync(join(bundle, "manifest.json"), "utf8"));
+  const manifest = JSON.parse(
+      readFileSync(join(bundle, "manifest.json"), "utf8"));
   assert.equal(manifest.target, "antigravity");
   assert.ok(manifest.files.includes("AGENTS.md"));
 
   const skillsDir = join(bundle, ".agents/skills");
-  const skills = markdownFiles(skillsDir).filter(path => path.endsWith("/SKILL.md"));
-  assert.ok(skills.length >= 100, `expected shared skills, found ${skills.length}`);
+  const skills = markdownFiles(skillsDir).filter(
+      path => path.endsWith("/SKILL.md"));
+  assert.ok(skills.length >= 100,
+      `expected shared skills, found ${skills.length}`);
   for (const skill of skills) {
     const content = readFileSync(skill, "utf8");
     const frontmatter = content.match(/^---\n([\s\S]*?)\n---/);
@@ -254,7 +259,7 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
     'description: "\\t" # escaped whitespace',
     "description: null # non-string YAML scalar",
     "description: \"" + "\\" + "\n" +
-        "\" # escaped line continuation"
+    "\" # escaped line continuation"
   ];
   for (const descriptionLine of invalidDescriptionLines) {
     try {
@@ -422,7 +427,8 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
     const output = `${validation.stdout}\n${validation.stderr}`;
     assert.notEqual(validation.status, 0,
         "validation must reject a skill with no description");
-    assert.match(output, /a11y-expert\/SKILL\.md: frontmatter missing 'description'/);
+    assert.match(output,
+        /a11y-expert\/SKILL\.md: frontmatter missing 'description'/);
   } finally {
     writeFileSync(invalidSkill, original);
   }
@@ -449,12 +455,14 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
   ], {cwd: deployRoot, encoding: "utf8", timeout: 120_000});
   const deployOutput = `${allDeployment.stdout}\n${allDeployment.stderr}`;
   assert.equal(allDeployment.status, 0,
-      deployOutput || "deploy all must replace stale bundles before validation");
+      deployOutput
+      || "deploy all must replace stale bundles before validation");
   assert.ok(existsSync(join(staleBundle, ".agents/skills")),
       "deploy all must replace the stale Antigravity bundle");
-  assert.equal((deployOutput.match(/^--- Validating .+ ---$/gm) || []).length, 4,
+  assert.equal((deployOutput.match(/^--- Validating .+ ---$/gm) || []).length,
+      4,
       "cross-target validation must run once after rendering all targets");
   assert.ok(deployOutput.lastIndexOf("--- Deploying antigravity ---") <
       deployOutput.indexOf("--- Validating OpenCode ---"),
-  "cross-target validation must follow the final target render");
+      "cross-target validation must follow the final target render");
 });

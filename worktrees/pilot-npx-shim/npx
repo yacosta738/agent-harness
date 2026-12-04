@@ -1,9 +1,0 @@
-#!/bin/sh
-set -eu
-
-if [ "$#" -ne 2 ] || [ "$1" != "only-allow" ] || [ "$2" != "pnpm" ]; then
-  printf '%s\n' 'pilot npx shim rejects unexpected invocation' >&2
-  exit 64
-fi
-
-exec pnpm dlx only-allow@1.2.2 pnpm

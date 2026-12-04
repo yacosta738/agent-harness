@@ -251,7 +251,8 @@ function displayKey(key) {
 export function compareResults(base, candidate) {
   const reasons = [];
   if (!hasCompatibleDocument(base, candidate, reasons)) {
-    return makeResult("INSUFFICIENT_EVIDENCE", base, candidate, [], [], reasons);
+    return makeResult("INSUFFICIENT_EVIDENCE", base, candidate, [], [],
+        reasons);
   }
 
   const baseComplete = validateAnalysis(base, "base", reasons);
@@ -291,7 +292,8 @@ export function compareResults(base, candidate) {
   }
 
   if (regressions.length > 0) {
-    return makeResult("REGRESSION", base, candidate, matches, regressions, reasons);
+    return makeResult("REGRESSION", base, candidate, matches, regressions,
+        reasons);
   }
 
   if (baseComplete && candidateComplete && reasons.length === 0
@@ -300,5 +302,6 @@ export function compareResults(base, candidate) {
     return makeResult("NO_REGRESSION", base, candidate, matches, [], reasons);
   }
 
-  return makeResult("INSUFFICIENT_EVIDENCE", base, candidate, matches, [], reasons);
+  return makeResult("INSUFFICIENT_EVIDENCE", base, candidate, matches, [],
+      reasons);
 }

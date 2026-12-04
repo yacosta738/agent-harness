@@ -389,7 +389,8 @@ function checkSkillsFrontmatter(root, skillsDir, requireDescription = false) {
           } else if (requireDescription
               ? !hasFrontmatterValue(fm.name) : !fm.name) {
             fail(`${e.name}/SKILL.md: frontmatter missing 'name'`);
-          } else if (requireDescription && !hasFrontmatterValue(fm.description)) {
+          } else if (requireDescription && !hasFrontmatterValue(
+              fm.description)) {
             fail(`${e.name}/SKILL.md: frontmatter missing 'description'`);
           } else {
             ok++;
@@ -574,7 +575,8 @@ function checkAntigravityAgents(root) {
       if (!hasFrontmatterValue(fm.name)) {
         fail(`${agent.abs}: frontmatter missing 'name'`);
       } else if (fm.name !== agent.name) {
-        fail(`${agent.abs}: name '${fm.name}' does not match directory '${agent.name}'`);
+        fail(
+            `${agent.abs}: name '${fm.name}' does not match directory '${agent.name}'`);
       }
       if (!hasFrontmatterValue(fm.description)) {
         fail(`${agent.abs}: frontmatter missing 'description'`);
@@ -582,8 +584,10 @@ function checkAntigravityAgents(root) {
       if (fm.subagent !== true) {
         fail(`${agent.abs}: frontmatter missing 'subagent: true'`);
       }
-      if (/^---\n(?:name|description|disable-model-invocation|user-invocable):/m.test(body)) {
-        fail(`${agent.abs}: nested OpenCode frontmatter remains in the agent body`);
+      if (/^---\n(?:name|description|disable-model-invocation|user-invocable):/m.test(
+          body)) {
+        fail(
+            `${agent.abs}: nested OpenCode frontmatter remains in the agent body`);
       }
     }
   }

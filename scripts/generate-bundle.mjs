@@ -851,7 +851,8 @@ function generateSkillsDir(outDir, target) {
     const skillContent = readFileSync(skillFile, "utf8");
     const skillBody = skillContent.replace(/^---\n[\s\S]*?\n---\n?/, "").trim();
     const canonicalSkill = toPosix(relative(ROOT, join(source, "SKILL.md")));
-    const commandText = relocateCommandSkillRefs(readFileSync(commandFile, "utf8"))
+    const commandText = relocateCommandSkillRefs(
+        readFileSync(commandFile, "utf8"))
         .replaceAll(`\`${canonicalSkill}\``, "the skill workflow below")
         .replaceAll("~/.config/opencode/prompts/sdd/",
             "../_shared/prompts/sdd/")
@@ -888,7 +889,8 @@ function generateSkillsDir(outDir, target) {
         const skillDir = join(destDir, name);
         mkdirSync(skillDir, {recursive: true});
         writeFileSync(join(skillDir, "SKILL.md"),
-            `${buildFrontmatter({...parsed.fields, name})}\n\n${parsed.body}\n`);
+            `${buildFrontmatter(
+                {...parsed.fields, name})}\n\n${parsed.body}\n`);
       }
       rmSync(commandDir, {recursive: true, force: true});
     }
@@ -1071,7 +1073,7 @@ function replaceOpencodePaths(outDir, bundled, target) {
       target === "antigravity") {
     const skillDir = target === "claude-code" ? ".claude/skills/code-review"
         : target === "junie" ? ".junie/skills/code-review"
-          : ".agents/skills/code-review";
+            : ".agents/skills/code-review";
     const skillFile = join(outDir, skillDir, "SKILL.md");
     if (existsSync(skillFile)) {
       let text = readFileSync(skillFile, "utf8");
@@ -1092,7 +1094,7 @@ function replaceOpencodePaths(outDir, bundled, target) {
             `${scriptsPath}/${scriptPath}`);
         if (target === "antigravity") {
           text = text.replace(new RegExp(
-              `(?<!\\.agents/)scripts/${script}\\.mjs`, "g"),
+                  `(?<!\\.agents/)scripts/${script}\\.mjs`, "g"),
               `${scriptsPath}/${scriptPath}`);
         }
       }

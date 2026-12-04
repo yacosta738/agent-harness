@@ -3,11 +3,20 @@
   "setup": [
     {
       "command": "pnpm",
-      "args": ["install", "--frozen-lockfile"]
+      "args": [
+        "install",
+        "--frozen-lockfile"
+      ]
     },
     {
       "command": "pnpm",
-      "args": ["add", "--workspace-root", "--save-dev", "--save-exact", "@vitest/coverage-istanbul@4.0.18"]
+      "args": [
+        "add",
+        "--workspace-root",
+        "--save-dev",
+        "--save-exact",
+        "@vitest/coverage-istanbul@4.0.18"
+      ]
     }
   ],
   "coverage": {
