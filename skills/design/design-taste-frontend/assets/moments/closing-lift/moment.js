@@ -21,24 +21,53 @@
         the picture, default "50% 50%").
 */
 export default function (root, opts, lib) {
-  const sheet = root.querySelector('.mo-cl__sheet'), under = root.querySelector('.mo-cl__under'), img = root.querySelector('.mo-cl__img'), band = root.querySelector('.mo-cl__band');
-  if (!sheet || !under || !img || !band) return {};
+  const sheet = root.querySelector('.mo-cl__sheet'),
+      under = root.querySelector('.mo-cl__under'),
+      img = root.querySelector('.mo-cl__img'),
+      band = root.querySelector('.mo-cl__band');
+  if (!sheet || !under || !img || !band) {
+    return {};
+  }
   root.classList.add('mo-cl');
-  if (opts.focus) img.style.objectPosition = opts.focus;
-  if (lib.reduced()) { root.classList.add('is-done'); return {}; }
+  if (opts.focus) {
+    img.style.objectPosition = opts.focus;
+  }
+  if (lib.reduced()) {
+    root.classList.add('is-done');
+    return {};
+  }
   root.classList.add('is-live');
   const settle = Math.max(1.05, Math.min(1.3, +opts.settle || 1.18));
   const s = lib.scrub(root, () => {
     const vh = innerHeight, r = sheet.getBoundingClientRect();
-    const q = document.documentElement.scrollHeight <= vh * 1.05 ? 1 : lib.clamp((vh - r.bottom) / vh);           // 0: the sheet still covers the picture; 1: it has cleared
-    img.style.transform = `scale(${lib.lerp(settle, 1, lib.ease.out(q)).toFixed(4)})`;
+    const q = document.documentElement.scrollHeight <= vh * 1.05 ? 1
+        : lib.clamp((vh - r.bottom) / vh);           // 0: the sheet still covers the picture; 1: it has cleared
+    img.style.transform = `scale(${lib.lerp(settle, 1, lib.ease.out(q)).toFixed(
+        4)})`;
     const k = lib.ease.smooth(0.3, 0.85, q);
     band.style.opacity = String(k);
     band.style.transform = `translateY(${((1 - k) * 24).toFixed(1)}px)`;
-  }, { mode: 'view', margin: '0px' });
+  }, {mode: 'view', margin: '0px'});
   // a keyboard user who tabs to the action while the sheet still covers it: lift the sheet away so the band is shown.
   // keyboard focus only: a mouse press on a half-faded button must not scroll the page out from under the pointer
-  const lift = e => { if (!e.target.matches(':focus-visible')) return; const r = sheet.getBoundingClientRect(); if (r.bottom > 0) scrollBy(0, r.bottom); };
+  const lift = e => {
+    if (!e.target.matches(':focus-visible')) {
+      return;
+    }
+    const r = sheet.getBoundingClientRect();
+    if (r.bottom > 0) {
+      scrollBy(0, r.bottom);
+    }
+  };
   band.addEventListener('focusin', lift);
-  return { destroy() { band.removeEventListener('focusin', lift); s.destroy(); root.classList.remove('is-live'); img.style.transform = ''; band.style.opacity = ''; band.style.transform = ''; } };
+  return {
+    destroy() {
+      band.removeEventListener('focusin', lift);
+      s.destroy();
+      root.classList.remove('is-live');
+      img.style.transform = '';
+      band.style.opacity = '';
+      band.style.transform = '';
+    }
+  };
 }

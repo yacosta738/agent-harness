@@ -1,17 +1,26 @@
 // fx-globe: dotted-globe in an inset panel, rising from its floor; the region times and the request
 // counter change a little about once a second while the card is on screen (the card never moves).
 // The panel's pause button holds the globe and the counters together.
-import { mount, palette, tone, bag, whileVisible, pauser } from '../shared.js';
+import {bag, mount, palette, pauser, tone, whileVisible} from '../shared.js';
 
 export default function init(root) {
   const b = bag();
   const panel = root.querySelector('.cx-globe__panel');
   const page = palette(root);
-  const p = b.add(pauser(root, { label: 'the globe', at: panel }));
+  const p = b.add(pauser(root, {label: 'the globe', at: panel}));
   b.add(p.add(mount(panel, 'dotted-globe', {
-    palette: { ...page, bg: tone(page, 0.065) },
+    palette: {...page, bg: tone(page, 0.065)},
     seed: panel.dataset.cxSeed,
-    params: { calmX: 0.5, calmY: 0.12, calm: 0, size: 1.05, speed: 3, arcs: 3.2, tilt: 18, glow: 0.6 },
+    params: {
+      calmX: 0.5,
+      calmY: 0.12,
+      calm: 0,
+      size: 1.05,
+      speed: 3,
+      arcs: 3.2,
+      tilt: 18,
+      glow: 0.6
+    },
   })));
   const cells = [...root.querySelectorAll('[data-ms]')];
   const count = root.querySelector('[data-count]');

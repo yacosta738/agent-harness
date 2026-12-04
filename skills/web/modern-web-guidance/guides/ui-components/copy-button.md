@@ -1,6 +1,8 @@
 # Copy button
 
-Build a button that copies the text of another element (code block, inline value, read-only field) or the current selection. Declare the target with Invoker Commands (`command` + `commandfor`) instead of per-button JavaScript wiring, and write with the Async Clipboard API.
+Build a button that copies the text of another element (code block, inline value, read-only field)
+or the current selection. Declare the target with Invoker Commands (`command` + `commandfor`)
+instead of per-button JavaScript wiring, and write with the Async Clipboard API.
 
 ## Implementation
 
@@ -22,9 +24,13 @@ Build a button that copies the text of another element (code block, inline value
 ```
 
 - Use `type="button"` so the button never submits a form.
-- Size the button at least 24×24 CSS px with `min-inline-size`/`min-block-size` (not `inline-size`/`block-size`), so content can grow the target but never shrink it.
-- Name an icon-only button with `aria-label`. If the button shows visible text, that text is the name; do not add an `aria-label` that differs from it.
-- Render the icon with whatever the codebase uses for icons (see `icons` (via `npx -y modern-web-guidance@latest retrieve "icons"`)) and mark it decorative; the button's accessible name comes from `aria-label`, not the icon.
+- Size the button at least 24×24 CSS px with `min-inline-size`/`min-block-size` (not `inline-size`/
+  `block-size`), so content can grow the target but never shrink it.
+- Name an icon-only button with `aria-label`. If the button shows visible text, that text is the
+  name; do not add an `aria-label` that differs from it.
+- Render the icon with whatever the codebase uses for icons (see `icons` (via
+  `npx -y modern-web-guidance@latest retrieve "icons"`)) and mark it decorative; the button's
+  accessible name comes from `aria-label`, not the icon.
 
 ### 2. Copying logic
 
@@ -54,12 +60,21 @@ document.addEventListener('command', (event) => {
 }, true);
 ```
 
-- **One element for sighted and screen reader users:** `report()` sets `data-copied` (or `data-failed`) on the button and writes the message into the bubble, which is both the visible feedback and the live region. Sighted and screen reader users then get the same message for both outcomes. Keep messages short ("Copied", "Copy failed").
-- **Show and hide the bubble with `opacity`,** not `display: none` or `visibility: hidden`, which take it out of the accessibility tree so the text is not announced.
-- **Clean up:** after a short timeout, remove the state attributes and clear the bubble's text, so no stale "Copied" is left for screen reader browse mode.
-- **Not color alone:** swap the icon (copy to check) on success and use the bubble text for both outcomes.
-- **Repeat clicks:** clear the pending timeout and restart the animation instead of stacking timers. DO NOT disable the button while showing feedback: copying is idempotent, and disabling drops keyboard focus, announces a misleading unavailable state, and blocks retrying after a failure.
-- **Reduced motion:** under `prefers-reduced-motion: reduce`, replace icon and bubble animations with an opacity fade.
+- **One element for sighted and screen reader users:** `report()` sets `data-copied` (or
+  `data-failed`) on the button and writes the message into the bubble, which is both the visible
+  feedback and the live region. Sighted and screen reader users then get the same message for both
+  outcomes. Keep messages short ("Copied", "Copy failed").
+- **Show and hide the bubble with `opacity`,** not `display: none` or `visibility: hidden`, which
+  take it out of the accessibility tree so the text is not announced.
+- **Clean up:** after a short timeout, remove the state attributes and clear the bubble's text, so
+  no stale "Copied" is left for screen reader browse mode.
+- **Not color alone:** swap the icon (copy to check) on success and use the bubble text for both
+  outcomes.
+- **Repeat clicks:** clear the pending timeout and restart the animation instead of stacking timers.
+  DO NOT disable the button while showing feedback: copying is idempotent, and disabling drops
+  keyboard focus, announces a misleading unavailable state, and blocks retrying after a failure.
+- **Reduced motion:** under `prefers-reduced-motion: reduce`, replace icon and bubble animations
+  with an opacity fade.
 
 ```js
 const timers = new WeakMap();
@@ -84,17 +99,38 @@ function report(button, ok) {
 
 ### 3. Copy the current selection (optional)
 
-Add this only for long prose where users want a floating button on selection. Skip it for code blocks, inline values, and fields.
+Add this only for long prose where users want a floating button on selection. Skip it for code
+blocks, inline values, and fields.
 
-- Use a `popover="manual"` element (not light-dismissed, so the selection survives) containing a button with `command="--copy-selection" commandfor="<container id>"`.
-- Show it on `selectionchange` (debounced; wait for `pointerup` while dragging) only when the selection is non-collapsed and inside the container. A triple-click ends at the start of the next element, so do not require the end node to be inside: clip the range's end to the container and accept it when the clipped text equals the selected text. Copy and position from the clipped range, using its `getBoundingClientRect()`: centered on the inline axis and above the selection on the block axis, so it never covers selected text. Only enable the popover when `matchMedia('(pointer: fine)').matches`: touch browsers already offer Copy in their native selection menu, which the popover would duplicate and collide with.
-- Assign the selected text to `selectedText` when showing the popover; `copy()` reads that saved string for `--copy-selection`; interacting with the button can collapse the live selection.
-- Call `preventDefault()` on the popover's `pointerdown` to keep the selection. This also stops the button from taking focus on click or tap, so `:focus-within` cannot tell you that a press is in progress. Set a flag on the popover's `pointerdown` and, while it is set, do not hide the popover even if the selection collapses (some touch browsers clear it anyway). Clear the flag and re-check when the copy feedback ends (and on `pointercancel`). Otherwise, hide it on `Escape`, and when the selection collapses unless keyboard focus is inside the popover (re-check when focus leaves it).
-- DO NOT hide the popover when the copy feedback timeout ends: a keyboard user's focus is on its button, and hiding it drops focus to the page, so the next `Tab` starts from the top. If `Escape` hides it while focus is inside, first move focus to the container: set `tabindex="-1"` on it just before the move and remove it on `blur`. Do not leave it in the markup, because a focusable container makes `Tab` skip the copy button in Firefox after a click in the text.
+- Use a `popover="manual"` element (not light-dismissed, so the selection survives) containing a
+  button with `command="--copy-selection" commandfor="<container id>"`.
+- Show it on `selectionchange` (debounced; wait for `pointerup` while dragging) only when the
+  selection is non-collapsed and inside the container. A triple-click ends at the start of the next
+  element, so do not require the end node to be inside: clip the range's end to the container and
+  accept it when the clipped text equals the selected text. Copy and position from the clipped
+  range, using its `getBoundingClientRect()`: centered on the inline axis and above the selection on
+  the block axis, so it never covers selected text. Only enable the popover when
+  `matchMedia('(pointer: fine)').matches`: touch browsers already offer Copy in their native
+  selection menu, which the popover would duplicate and collide with.
+- Assign the selected text to `selectedText` when showing the popover; `copy()` reads that saved
+  string for `--copy-selection`; interacting with the button can collapse the live selection.
+- Call `preventDefault()` on the popover's `pointerdown` to keep the selection. This also stops the
+  button from taking focus on click or tap, so `:focus-within` cannot tell you that a press is in
+  progress. Set a flag on the popover's `pointerdown` and, while it is set, do not hide the popover
+  even if the selection collapses (some touch browsers clear it anyway). Clear the flag and re-check
+  when the copy feedback ends (and on `pointercancel`). Otherwise, hide it on `Escape`, and when the
+  selection collapses unless keyboard focus is inside the popover (re-check when focus leaves it).
+- DO NOT hide the popover when the copy feedback timeout ends: a keyboard user's focus is on its
+  button, and hiding it drops focus to the page, so the next `Tab` starts from the top. If `Escape`
+  hides it while focus is inside, first move focus to the container: set `tabindex="-1"` on it just
+  before the move and remove it on `blur`. Do not leave it in the markup, because a focusable
+  container makes `Tab` skip the copy button in Firefox after a click in the text.
 
 ### 4. Repeated copyable elements (optional)
 
-When a page repeats copyable elements (code blocks, list rows, token or ID cells), a visible button on each one adds noise. Keep the button hidden until the element is hovered, reveal it for keyboard users too, and never make it hover-only.
+When a page repeats copyable elements (code blocks, list rows, token or ID cells), a visible button
+on each one adds noise. Keep the button hidden until the element is hovered, reveal it for keyboard
+users too, and never make it hover-only.
 
 ```css
 /* Touch devices (no hover): the button stays visible, so keep it in flow where it cannot cover content */
@@ -114,22 +150,36 @@ When a page repeats copyable elements (code blocks, list rows, token or ID cells
 }
 ```
 
-- Hide with `opacity` only. `display: none` and `visibility: hidden` remove the button from the tab order, so keyboard users could never reach it.
-- Reveal on `:focus-within` of the container, as well as `:hover`, so the button shows when focus is on it or on focusable content in the block (such as a scrollable `<pre tabindex="0">`).
-- Keep it visible on `(hover: none)` devices, where there is no hover to reveal it. Lay it out in flow beside the content there so it never covers it.
-- Keep it visible while feedback shows (`data-copied` / `data-failed`), so the state does not vanish when the pointer leaves.
-- Keep the button's 24×24 px minimum size and its accessible name; a hidden-by-opacity button is still announced by screen readers.
-- DO NOT add `aria-hidden`, `inert` or `hidden` to the button to "hide" it, and do not toggle them on hover. Screen reader users (VoiceOver included) must be able to reach it with no hover, and focus moving onto it (including a screen reader cursor that moves focus) is what makes it visible.
-- Add `padding-inline-end` on the `<pre>` so the button clears the code at rest. On a horizontally scrolling `<pre>`, that padding is only reached at the end of the scroll range, so long lines can pass under the button while scrolling. Give the button a mostly opaque background and a visible border so it stays legible over code, rather than reserving a permanent margin that narrows the code area on small screens.
+- Hide with `opacity` only. `display: none` and `visibility: hidden` remove the button from the tab
+  order, so keyboard users could never reach it.
+- Reveal on `:focus-within` of the container, as well as `:hover`, so the button shows when focus is
+  on it or on focusable content in the block (such as a scrollable `<pre tabindex="0">`).
+- Keep it visible on `(hover: none)` devices, where there is no hover to reveal it. Lay it out in
+  flow beside the content there so it never covers it.
+- Keep it visible while feedback shows (`data-copied` / `data-failed`), so the state does not vanish
+  when the pointer leaves.
+- Keep the button's 24×24 px minimum size and its accessible name; a hidden-by-opacity button is
+  still announced by screen readers.
+- DO NOT add `aria-hidden`, `inert` or `hidden` to the button to "hide" it, and do not toggle them
+  on hover. Screen reader users (VoiceOver included) must be able to reach it with no hover, and
+  focus moving onto it (including a screen reader cursor that moves focus) is what makes it visible.
+- Add `padding-inline-end` on the `<pre>` so the button clears the code at rest. On a horizontally
+  scrolling `<pre>`, that padding is only reached at the end of the scroll range, so long lines can
+  pass under the button while scrolling. Give the button a mostly opaque background and a visible
+  border so it stays legible over code, rather than reserving a permanent margin that narrows the
+  code area on small screens.
 
 ## Fallbacks and browser support
 
 ### Invoker Commands
 
 Baseline status for Invoker commands: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2 (Dec 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2
+(Dec 2025).
 
-If your Baseline target does not include Invoker Commands, keep the same markup and add a click listener that calls the same `copy()` function. This is a short, robust fallback (progressive enhancement of the same experience):
+If your Baseline target does not include Invoker Commands, keep the same markup and add a click
+listener that calls the same `copy()` function. This is a short, robust fallback (progressive
+enhancement of the same experience):
 
 ```js
 // Detect on the interface, not an instance
@@ -150,12 +200,20 @@ Register only one of the two paths so a click never copies twice.
 
 ### Async Clipboard
 
-Baseline status for the api.Clipboard.writeText capability: Widely available. It's been Baseline since 2020-03-24.
-Supported by: Chrome 66 (Apr 2018), Edge 79 (Jan 2020), Firefox 63 (Oct 2018), Safari 13.1 (Mar 2020), and Safari iOS 13.4 (Mar 2020).
+Baseline status for the api.Clipboard.writeText capability: Widely available. It's been Baseline
+since 2020-03-24.
+Supported by: Chrome 66 (Apr 2018), Edge 79 (Jan 2020), Firefox 63 (Oct 2018), Safari 13.1 (Mar
+2020), and Safari iOS 13.4 (Mar 2020).
 
-`navigator.clipboard` is only available in secure contexts (`https:` or `localhost`), and the write is rejected when permission is denied. `copy()` already covers both: a missing `navigator.clipboard` throws inside the `try`, so the failure message is shown and announced. Serve the page over HTTPS: that is the real fix.
+`navigator.clipboard` is only available in secure contexts (`https:` or `localhost`), and the write
+is rejected when permission is denied. `copy()` already covers both: a missing `navigator.clipboard`
+throws inside the `try`, so the failure message is shown and announced. Serve the page over HTTPS:
+that is the real fix.
 
-Only as a last resort, when you cannot control the protocol of the host page (for example a component embedded on third-party sites), fall back to the deprecated `document.execCommand('copy')` so copying still works for the user. It must run synchronously inside the user's click handler, so use it only when `navigator.clipboard` is missing or the write rejects:
+Only as a last resort, when you cannot control the protocol of the host page (for example a
+component embedded on third-party sites), fall back to the deprecated `document.execCommand('copy')`
+so copying still works for the user. It must run synchronously inside the user's click handler, so
+use it only when `navigator.clipboard` is missing or the write rejects:
 
 ```js
 function legacyCopy(text) {
@@ -187,11 +245,17 @@ Only the optional selection button (step 3) uses Popover.
 ### Fallbacks & browser support for Popover
 
 Baseline status for Popover: Newly available. It's been Baseline since 2025-01-27.
-Supported by: Chrome 116 (Aug 2023), Edge 116 (Aug 2023), Firefox 125 (Apr 2024), Safari 17 (Sep 2023), and Safari iOS 18.3 (Jan 2025).
+Supported by: Chrome 116 (Aug 2023), Edge 116 (Aug 2023), Firefox 125 (Apr 2024), Safari 17 (Sep
+2023), and Safari iOS 18.3 (Jan 2025).
 
-The Popover API is mostly **progressive enhancement**, but its defining behaviors — top-layer promotion, light-dismiss, and `popovertarget` invocation — have no CSS-only equivalent. Older browsers need a polyfill, or a manual fallback if you would rather not ship one.
+The Popover API is mostly **progressive enhancement**, but its defining behaviors — top-layer
+promotion, light-dismiss, and `popovertarget` invocation — have no CSS-only equivalent. Older
+browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
-**Polyfill:** To support the `popover` attribute in older browsers, conditionally load [`@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native support is missing — do NOT load it unconditionally.
+**Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
+`@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
+**only** when native support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 
@@ -202,11 +266,18 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
 }
 ```
 
-If not using a package manager, import from a CDN, e.g. `"https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js"`.
+If not using a package manager, import from a CDN, e.g.
+`"https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js"`.
 
 Caveats when using the polyfill:
-- Do NOT use the `popover` IDL attribute for any code that may run before the polyfill is fully loaded. It will not be mirrored as an attribute, the popover will not be picked up by the polyfill, and the property will be shadowing the accessor the polyfill adds forever. Use `setAttribute()`/`removeAttribute()` instead.
-- **Styling caveat:** The polyfill cannot define the real `:popover-open` pseudo-class, so it applies a `.\:popover-open` class instead. **MANDATORY:** Combine the two with `:is()` or `:where()`, otherwise browsers that lack `:popover-open` discard the entire rule:
+
+- Do NOT use the `popover` IDL attribute for any code that may run before the polyfill is fully
+  loaded. It will not be mirrored as an attribute, the popover will not be picked up by the
+  polyfill, and the property will be shadowing the accessor the polyfill adds forever. Use
+  `setAttribute()`/`removeAttribute()` instead.
+- **Styling caveat:** The polyfill cannot define the real `:popover-open` pseudo-class, so it
+  applies a `.\:popover-open` class instead. **MANDATORY:** Combine the two with `:is()` or
+  `:where()`, otherwise browsers that lack `:popover-open` discard the entire rule:
 
 ```css
 [popover]:is(:popover-open, .\:popover-open) {
@@ -214,7 +285,9 @@ Caveats when using the polyfill:
 }
 ```
 
-The polyfill patches `querySelector`, `querySelectorAll`, `matches`, and `closest` on documents and elements to match the `.\:popover-open` class when `:popover-open` is queried, so you do not need to list both.
+The polyfill patches `querySelector`, `querySelectorAll`, `matches`, and `closest` on documents and
+elements to match the `.\:popover-open` class when `:popover-open` is queried, so you do not need to
+list both.
 
 ```js
 // Good:
@@ -235,7 +308,11 @@ To prevent popovers from showing before the polyfill loads, hide them with CSS:
 
 ### Repeated announcements (VoiceOver)
 
-VoiceOver skips a message identical to the previous one from the same region, even if the region was emptied in between. Track the last message in a variable (not by reading the bubble, which is cleared) and, when a message repeats, append a no-break space (`\u00A0`) so it differs. It is not read aloud. One page-wide value is the simplest way to track it: a message from another button's bubble gets the space too, which is harmless. Do not use `ariaNotify()` for this.
+VoiceOver skips a message identical to the previous one from the same region, even if the region was
+emptied in between. Track the last message in a variable (not by reading the bubble, which is
+cleared) and, when a message repeats, append a no-break space (`\u00A0`) so it differs. It is not
+read aloud. One page-wide value is the simplest way to track it: a message from another button's
+bubble gets the space too, which is harmless. Do not use `ariaNotify()` for this.
 
 ```js
 let lastMessage = '';

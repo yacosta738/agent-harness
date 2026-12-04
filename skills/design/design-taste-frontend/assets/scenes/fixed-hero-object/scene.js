@@ -26,29 +26,59 @@
   the first panel's title is then an <h2>.
   The object's WebGL context is taken only while the section is near the screen and given back when it is far.
 */
-import { scene, seg, ease, lerp } from '../lib.js';
-import { attachPrint } from '../print.js';
+import {ease, lerp, scene, seg} from '../lib.js';
+import {attachPrint} from '../print.js';
 
 export default function mount(root, opts = {}) {
   const panels = [...root.querySelectorAll('.fho__panel')];
   const n = panels.length;
   const objectEl = root.querySelector('.fho__object');
   const host = root.querySelector('.fho__host');
-  if (!objectEl || n < 2) { root.classList.add('sc', 'is-rest'); return { destroy() {} }; }
-  const ground = document.createElement('div'); ground.className = 'fho__ground'; ground.setAttribute('aria-hidden', 'true');
+  if (!objectEl || n < 2) {
+    root.classList.add('sc', 'is-rest');
+    return {
+      destroy() {
+      }
+    };
+  }
+  const ground = document.createElement('div');
+  ground.className = 'fho__ground';
+  ground.setAttribute('aria-hidden', 'true');
   root.querySelector('.sc__stage').prepend(ground);
   const turns = opts.turns ?? 1;
   let obj = null, liveNow = false, nearNow = false;
   const lanes = panels.map((_, i) => (i % 2 ? -1 : 1));      // hero right, then left, right …
-  const scales = panels.map((_, i) => (i === 0 ? 1 : i === n - 1 && n > 2 ? 0.74 : 0.86));
-  if (opts.object && host) obj = attachPrint(host, { object: opts.object, effect: opts.effect, params: opts.params });
-  const wake = () => { if (obj && liveNow && nearNow) obj.wake(); };
-  const turnTo = (deg, force) => { if (obj) obj.turnTo(deg, force); };
+  const scales = panels.map(
+      (_, i) => (i === 0 ? 1 : i === n - 1 && n > 2 ? 0.74 : 0.86));
+  if (opts.object && host) {
+    obj = attachPrint(host,
+        {object: opts.object, effect: opts.effect, params: opts.params});
+  }
+  const wake = () => {
+    if (obj && liveNow && nearNow) {
+      obj.wake();
+    }
+  };
+  const turnTo = (deg, force) => {
+    if (obj) {
+      obj.turnTo(deg, force);
+    }
+  };
   const ctrl = scene(root, {
     hold: opts.hold ?? 1,
     phone: 'rest',
-    enter() { liveNow = true; wake(); },
-    near(_, isNear) { nearNow = isNear; if (isNear) wake(); else if (obj) obj.sleep(); },
+    enter() {
+      liveNow = true;
+      wake();
+    },
+    near(_, isNear) {
+      nearNow = isNear;
+      if (isNear) {
+        wake();
+      } else if (obj) {
+        obj.sleep();
+      }
+    },
     update(p, ctx) {
       const t = p * (n - 1);                      // panel time
       const i = Math.min(n - 2, Math.floor(t)), f = t - i;
@@ -57,7 +87,8 @@ export default function mount(root, opts = {}) {
       const sc = lerp(scales[i], scales[Math.min(n - 1, i + 1)], u);
       const x = lane * ctx.vw * 0.24;
       const y = (1 - sc) * ctx.vh * 0.05;
-      objectEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+      objectEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(
+          1)}px, 0) scale(${sc.toFixed(4)})`;
       turnTo(p * 360 * turns);
       let dark = 0;
       panels.forEach((panel, k) => {
@@ -67,7 +98,9 @@ export default function mount(root, opts = {}) {
         panel.style.visibility = vis <= 0.001 ? 'hidden' : '';
         copy.style.opacity = vis.toFixed(3);
         copy.style.transform = `translate3d(0, ${(-d * 70).toFixed(1)}px, 0)`;
-        if (panel.classList.contains('is-dark')) dark = Math.max(dark, vis);
+        if (panel.classList.contains('is-dark')) {
+          dark = Math.max(dark, vis);
+        }
         panel.classList.toggle('is-current', k === Math.round(t));
       });
       ground.style.opacity = dark.toFixed(3);
@@ -75,10 +108,24 @@ export default function mount(root, opts = {}) {
     },
     rest() {
       liveNow = false;
-      objectEl.style.transform = ''; ground.style.opacity = '0';
-      panels.forEach(panel => { panel.style.visibility = ''; panel.firstElementChild.style.cssText = ''; panel.classList.remove('is-current'); });
-      if (obj) obj.sleep();
+      objectEl.style.transform = '';
+      ground.style.opacity = '0';
+      panels.forEach(panel => {
+        panel.style.visibility = '';
+        panel.firstElementChild.style.cssText = '';
+        panel.classList.remove('is-current');
+      });
+      if (obj) {
+        obj.sleep();
+      }
     },
   });
-  return { destroy() { ctrl && ctrl.destroy(); if (obj) obj.destroy(); } };
+  return {
+    destroy() {
+      ctrl && ctrl.destroy();
+      if (obj) {
+        obj.destroy();
+      }
+    }
+  };
 }

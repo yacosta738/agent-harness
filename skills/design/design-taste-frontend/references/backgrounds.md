@@ -16,8 +16,8 @@ same order at 390. Photograph layers and the tech grounds below do not count amo
   every place; white for a shop that sells mostly online), a product's photo backdrop, warm
   greys for a service, blue-leaning or cool grey for software. It covers 55% of the page's height or
   more (60% on software and product). Never pure-white panels on a cream page.
-- **`--g-alt`:** the same hue (within 20 degrees), 0.06 to 0.15 darker, never under 0.70
-  (`#ffffff` to `#f2f2ef`, `#f7f3ec` to `#ede6da`). Panels, tiles, cards and at most one full band.
+- **`--g-alt`:** the same hue (within 20 degrees), 0.06 to 0.15 darker, never under 0.70 (`#ffffff`
+  to `#f2f2ef`, `#f7f3ec` to `#ede6da`). Panels, tiles, cards and at most one full band.
 - **`--g-dark`:** lightness 0.05 or less: near-black (`#111` to `#1a1a1a`) or the deepest shade of
   the brand hue, never charcoal, never violet. One dark body section at most (one screen tall), at
   the page's middle or later, never right under the hero; the footer may be dark. A dark page (main
@@ -25,7 +25,9 @@ same order at 390. Photograph layers and the tech grounds below do not count amo
 - **The brand band** (`.ground-brand`, product and place): one section in the brand's own colour
   (from the product or the shopfront) may replace the dark band, once, in the second half. On a
   place its lightness is 0.03 to 0.60 and its saturation 0.25 or more, never a neutral near-black;
-  every word on it (heading, text, label, link) takes the colour that passes 7:1, the one number: darken the brand colour until it does (`check.mjs` and `consistency.mjs` ask 7:1 for text people read and 4.5:1 for labels, so 7:1 clears both); the primary button is inverted. Otherwise
+  every word on it (heading, text, label, link) takes the colour that passes 7:1, the one number:
+  darken the brand colour until it does (`check.mjs` and `consistency.mjs` ask 7:1 for text people
+  read and 4.5:1 for labels, so 7:1 clears both); the primary button is inverted. Otherwise
   saturated colour lives in the accent and the pictures; one mid-tone section at most, never as the
   main ground.
 - Grounds change in big blocks at the section edge: never on `.wrap` or a wrapper, no border-top or
@@ -68,7 +70,8 @@ ground's mood, roles, pairs, avoids and sections.
   scene's section) out of `--sections`: it brings its own ground.
 
   Mark a section the rhythm already makes a band: `id:dark`, `id:band` (lit ground), `id:surface`.
-  Build what it prints, then hold the rules: at most two dealt grounds a page beyond the tokens, each
+  Build what it prints, then hold the rules: at most two dealt grounds a page beyond the tokens,
+  each
   once, never on a card, never two strong ones as neighbours, one loud one at most, never two that
   list each other in `avoids`.
 - **The effect rule:** a ground with grain, dither or texture (`grain`, `field`, `stage`, `deep`) or

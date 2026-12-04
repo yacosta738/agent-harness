@@ -12,7 +12,8 @@ and attempts to overwrite local files it does not own. It removes only stale fil
 previously managed. It preserves local harness additions, including Impeccable `agents/`, Taste
 Skill `README.md` and `evals/`, and the local provenance records.
 
-Run `npm run test:upstream-skills` to check snapshot ownership, local-file preservation, path safety,
+Run `npm run test:upstream-skills` to check snapshot ownership, local-file preservation, path
+safety,
 and the local Cloudflare authorization boundary.
 
 The Cloudflare `security-audit` snapshot has a local authorization policy in `SKILL.md`. It requires

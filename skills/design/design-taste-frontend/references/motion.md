@@ -5,18 +5,21 @@ after `ui/cards.css`, `assets/motion/motion.js` (module) after `system.js` (`sta
 three). **It is not optional:** never remove, skip or override it; if a check complains about it,
 fix the markup, not the layer. A missing or invisible hover layer is a fault on every kind (round
 C: a fintech, a cafe and a guesthouse page lost motion points because a hovered card or button
-showed no change), and since 2.5.1 so is a page without its hero entrance or its dealt moment. Give it markup to act on: a linked card is a `.card`
+showed no change), and since 2.5.1 so is a page without its hero entrance or its dealt moment. Give
+it markup to act on: a linked card is a `.card`
 holding its link (never `.m-nolift`), a photograph that leads somewhere is `<a class="m-zoom">`
 round its `<img>` (or `img.frame__img` inside a linked frame), buttons are `.btn`, links in
 running text `.link`. Shoot a hovered card and a hovered photograph at 1440 and see
-them change: the card 2px up, the photograph at 1.03. `assets/motion/demo.html` shows every interaction. This file
+them change: the card 2px up, the photograph at 1.03. `assets/motion/demo.html` shows every
+interaction. This file
 holds every hover, press, loop and reduced-motion number; other files point here.
 
 ## The rule: every page moves, in three places
 
 Every page, every kind, has the same three layers of motion, and nothing else moves:
 
-1. **The hero's entrance** on load, once (below): the h1 line by line, then its lead and buttons, the
+1. **The hero's entrance** on load, once (below): the h1 line by line, then its lead and buttons,
+   the
    picture settling. About 1.1 s, then the hero stands.
 2. **One dealt moment** in a section of its own (two on a long page: eight sections or more), big
    enough to remember: `moments.mjs pick --page <kind>` deals it (`moments.md`). On a place, product
@@ -48,7 +51,8 @@ already whole.
 
 ## Tokens
 
-`--m-in` 150ms (hover in), `--m-out` 120ms (hover out), `--m-press` 90ms, `--m-panel` 200ms (a menu opening), `--m-close` 120ms, `--m-slide`
+`--m-in` 150ms (hover in), `--m-out` 120ms (hover out), `--m-press` 90ms, `--m-panel` 200ms (a menu
+opening), `--m-close` 120ms, `--m-slide`
 240ms (an indicator travelling), `--m-image` 600ms in and `--m-image-out` 400ms, `--m-cycle` 3.2s;
 tech loop tokens: `--m-roll` 700ms, `--m-count` 1000ms, `--m-level` .6s, `--m-bob` 3.2s.
 Curves: one UI ease-out, `--ease` in `system.css` = cubic-bezier(.2,.8,.2,1) (`--m-ease` and the
@@ -59,34 +63,37 @@ curve passes its mark: no bounce, no overshoot. The motion layer moves transform
 only (a hover also changes colours) and never animates width, height, top, left, margin or padding.
 Inside a dealt moment a few more cheap properties move, each named in its `meta.json`: a clip-path
 (a wipe), a filter (a photograph developing), the colour of words (a statement lighting up) and,
-on tech only, a background position (a photograph passing through type). Distances: card lift 2px, photo zoom 1.02 to 1.03, arrow 3px, menu drop 6px, button step 1px
+on tech only, a background position (a photograph passing through type). Distances: card lift 2px,
+photo zoom 1.02 to 1.03, arrow 3px, menu drop 6px, button step 1px
 up (2px on `.btn--xl`; none on the text-link secondary of the `arrow` and `block` looks), press 1px
 down and scale .985 (that secondary: scale only); no others (`assets/motion/motion.css`, buttons).
 
 ## The hover layer
 
 Hover moves only for a fine pointer (`(hover: hover) and (pointer: fine)`; keyboard focus shows the
-same state anywhere); every hover control also works by tap and keyboard and has a focus state; nothing resizes or pushes a neighbour; no rotate, skew, glow, shine sweep or chip glide.
+same state anywhere); every hover control also works by tap and keyboard and has a focus state;
+nothing resizes or pushes a neighbour; no rotate, skew, glow, shine sweep or chip glide.
 
-| Part | Motion | Time |
-|---|---|---|
-| Button | on hover the fill steps 14% toward the ink (an outline gains a faint fill and a stronger border) and the box steps up 1px (2px on `.btn--xl`); press sinks it to 1px below rest and scales .985, so a hover shot and a press shot each show a move; the text-link secondary of the `arrow` and `block` button looks keeps its underline and does not step (its press scales .985 only); fine pointer only; page CSS never sets a `.btn`'s `transform` or `transition` | 150ms in, 120ms out, 90ms press |
-| Arrow | `svg.m-arrow` moves 3px right and settles back; one arrow style a page | 150 / 120ms |
-| Link | one underline style at regular weight: running text and `.link` rest on a faint 1px hairline and an ink line draws left to right, leaving to the right; nav and footer words rest bare, darken and draw a 1px line 4px under the word | 150 / 120ms |
-| Nav | the words take the drawn underline (no gliding pill on any kind); the panel opens after 150ms of intent, fades in with a 6px drop with its columns together (one surface, never column after column), closes in 120ms; with one open the next word swaps it at once; the chevron turns 180 degrees on tech, flips at once on other | 200ms, 120ms |
-| Current page | a 2px bar under its nav word (`aria-current="page"`) | still |
-| Tabs (software, click only) | one indicator slides to the clicked tab by transform alone (it takes the new tab's size at once, starts scaled to the old one and settles to scale 1): the ink pill `system.css` draws, its label in the ground colour; the panel swaps (200ms at most); every panel one fixed height; on other no tabs | 240ms |
-| Card with a link | lifts 2px, its border darkens a step, an optional soft shadow (blur 24px, 10% ink at most, only on hover) | 180ms in, 120ms out |
-| Card without a link | nothing (`.m-nolift`) | |
-| Photograph in a linked card or link | scales 1.02 to 1.03 inside its frame (`overflow: hidden`); the frame, card and boxes never grow; never dims, fades or takes an overlay; a product card's name underlines with it (`.m-zoom` for any other wrapper) | 600ms in, 400ms out |
-| Focus | a 2px ring in the action colour, 2px off the control, drawn in full in the frame the focus lands; no transition | none |
-| Field | the action border and a 3px soft ring | 140ms |
-| `.m-switch`, `.m-check` (tech) | the knob slides 16px and stretches 4px while pressed, both by transform; the tick fades in as it grows from 70% to full size; on other they jump | 180, 90, 160ms |
-| Copy button (tech) | the glyph swaps to a check in place, holds 1.5 to 2 s, returns | 150ms |
+| Part                                | Motion                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Time                            |
+|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------|
+| Button                              | on hover the fill steps 14% toward the ink (an outline gains a faint fill and a stronger border) and the box steps up 1px (2px on `.btn--xl`); press sinks it to 1px below rest and scales .985, so a hover shot and a press shot each show a move; the text-link secondary of the `arrow` and `block` button looks keeps its underline and does not step (its press scales .985 only); fine pointer only; page CSS never sets a `.btn`'s `transform` or `transition` | 150ms in, 120ms out, 90ms press |
+| Arrow                               | `svg.m-arrow` moves 3px right and settles back; one arrow style a page                                                                                                                                                                                                                                                                                                                                                                                                | 150 / 120ms                     |
+| Link                                | one underline style at regular weight: running text and `.link` rest on a faint 1px hairline and an ink line draws left to right, leaving to the right; nav and footer words rest bare, darken and draw a 1px line 4px under the word                                                                                                                                                                                                                                 | 150 / 120ms                     |
+| Nav                                 | the words take the drawn underline (no gliding pill on any kind); the panel opens after 150ms of intent, fades in with a 6px drop with its columns together (one surface, never column after column), closes in 120ms; with one open the next word swaps it at once; the chevron turns 180 degrees on tech, flips at once on other                                                                                                                                    | 200ms, 120ms                    |
+| Current page                        | a 2px bar under its nav word (`aria-current="page"`)                                                                                                                                                                                                                                                                                                                                                                                                                  | still                           |
+| Tabs (software, click only)         | one indicator slides to the clicked tab by transform alone (it takes the new tab's size at once, starts scaled to the old one and settles to scale 1): the ink pill `system.css` draws, its label in the ground colour; the panel swaps (200ms at most); every panel one fixed height; on other no tabs                                                                                                                                                               | 240ms                           |
+| Card with a link                    | lifts 2px, its border darkens a step, an optional soft shadow (blur 24px, 10% ink at most, only on hover)                                                                                                                                                                                                                                                                                                                                                             | 180ms in, 120ms out             |
+| Card without a link                 | nothing (`.m-nolift`)                                                                                                                                                                                                                                                                                                                                                                                                                                                 |                                 |
+| Photograph in a linked card or link | scales 1.02 to 1.03 inside its frame (`overflow: hidden`); the frame, card and boxes never grow; never dims, fades or takes an overlay; a product card's name underlines with it (`.m-zoom` for any other wrapper)                                                                                                                                                                                                                                                    | 600ms in, 400ms out             |
+| Focus                               | a 2px ring in the action colour, 2px off the control, drawn in full in the frame the focus lands; no transition                                                                                                                                                                                                                                                                                                                                                       | none                            |
+| Field                               | the action border and a 3px soft ring                                                                                                                                                                                                                                                                                                                                                                                                                                 | 140ms                           |
+| `.m-switch`, `.m-check` (tech)      | the knob slides 16px and stretches 4px while pressed, both by transform; the tick fades in as it grows from 70% to full size; on other they jump                                                                                                                                                                                                                                                                                                                      | 180, 90, 160ms                  |
+| Copy button (tech)                  | the glyph swaps to a check in place, holds 1.5 to 2 s, returns                                                                                                                                                                                                                                                                                                                                                                                                        | 150ms                           |
 
 FAQs show every answer open (`system.css`): no accordion, and nothing ever animates height,
 max-height or padding. Hooks: `[data-m-loop]` (your own CSS loop, tech), `data-ui-loop` (a card
-group's one fragment loop, tech), `data-m-count` (tech hero only), `.m-link`, `.m-zoom`, `.m-nolift`.
+group's one fragment loop, tech), `data-m-count` (tech hero only), `.m-link`, `.m-zoom`,
+`.m-nolift`.
 
 ## The hero's entrance (every kind)
 
@@ -112,16 +119,18 @@ The builder writes two things, and nothing else (`starter.html` has both):
 <section class="hero hero--split" data-enter aria-labelledby="hero-h">
 ```
 
-Optional: `data-enter-media` on the hero's picture when it is none of the layouts' own
-(`.hero__bg`, `.hero__media`, `.hero__stage`, `.hero__art`, `.hero__window`, `.hero-visual`,
+Optional: `data-enter-media` on the hero's picture when it is none of the layouts' own (`.hero__bg`,
+`.hero__media`, `.hero__stage`, `.hero__art`, `.hero__window`, `.hero-visual`,
 `.ly-collage`); `data-enter-whole` on an h1 that must rise as one; `data-enter="off"` on a hero
-that holds a big scene with its own load motion (the checker takes the scene as the entrance, and only
+that holds a big scene with its own load motion (the checker takes the scene as the entrance, and
+only
 inside such a hero). `motion.js` does the rest (`enter()`): it lends
 the h1 its word masks for the length of the entrance and gives the h1 its own nodes back afterwards
 (`.is-entering` while it runs, `.is-entered` after). Only the words are hidden, and only while
 `html.m-enter` is on and before `motion.js` takes over or the 700ms mark passes: without script,
 under reduced motion, in print and with `data-motion="off"` the hero stands as written; when the
-script is later than the mark, the words fade in over 400ms and the picture settles by CSS alone. A headless screenshot sees the hero at rest (as it sees a count's final number)
+script is later than the mark, the words fade in over 400ms and the picture settles by CSS alone. A
+headless screenshot sees the hero at rest (as it sees a count's final number)
 unless `<html data-motion="live">`. Never a loader, a gate, a delay before reading, or a second
 entrance (`headline-arrives` is retired for it).
 
@@ -193,13 +202,16 @@ House rule: a bit faster, and repeating.
   (`data-moment`; on tech also the big scene, `data-big-scene` with `{"hold": 1}`), which stays 1H
   or 2H (`scenes.md`, Its height; `photo-chapters` is 3H or 4H live, about two thirds of a screen a
   chapter, `moments.md`), pinned only with `position: sticky` inside that box. A scroll
-  moment is scrubbed to the scrollbar (it runs back on the way up) and shows a finished state at both
-  ends; an enter moment (`picture-develops`) runs once, 1.6 to 1.8 s. Its text is live and visible without the motion (opacity 1,
+  moment is scrubbed to the scrollbar (it runs back on the way up) and shows a finished state at
+  both
+  ends; an enter moment (`picture-develops`) runs once, 1.6 to 1.8 s. Its text is live and visible
+  without the motion (opacity 1,
   4.5:1 at every step); reduced motion and no script show the finished still; phones run the light
   ones (`word-highlight`, the film develop, `photo-chapters`: transform, clip, filter or colour, no
   WebGL) and get the still of the rest; `perf.mjs` passes. It never moves a card, a
   photograph, pricing, an FAQ, a quote block or the footer. Driven by native `animation-timeline`, a
-  passive scroll read written to a custom property once a frame, or GSAP ScrollTrigger scoped to that
+  passive scroll read written to a custom property once a frame, or GSAP ScrollTrigger scoped to
+  that
   section without its pin (tech only). No smooth-scroll library (Lenis, Locomotive, ScrollSmoother)
   on any page, no animation library at all on other: the kit's moments need none.
 - The header and the phone bar look the same at every scroll position; the bar only comes up once
@@ -212,10 +224,12 @@ Colours still change; menus fade; a press shows as a deeper tone instead of a mo
 indicator and the switch knob jump to their place; the tick appears at full size; the underline
 appears without travelling (`motion.css`, reduced motion: `transition-property` limited to
 opacity and colours on links, `.m-tab-ind`, `.m-switch::before`, `.m-check::before`). The hero
-stands as written. Every loop, effect, moment and scene shows its finished frame, marquees stand as a still row, numbers show their final text, pause buttons are hidden. On a
+stands as written. Every loop, effect, moment and scene shows its finished frame, marquees stand as
+a still row, numbers show their final text, pause buttons are hidden. On a
 phone card loops and effects hold their finished picture or poster, heavy canvases become stills,
 there are no hover states and no pointer simulations; the hero still enters, and the moments light
-enough for a phone run there (`moments.md`, The still rule), so a phone page moves in two places too.
+enough for a phone run there (`moments.md`, The still rule), so a phone page moves in two places
+too.
 
 ## Never
 

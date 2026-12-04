@@ -3,7 +3,8 @@
 How a feature card is built so it looks like x.ai's and Figma's, not a template. Measured from
 the reference recording (x.ai Grok Bot 2x2, Figma's tile wall) and a study of 41 company sites.
 Showcase: `assets/ui/cards.html` (nine layouts: 2x2, bento, split, stat, integrations,
-testimonial, pricing, tall cards, developer tools; light and dark). Every fragment on its own: `assets/ui/index.html`.
+testimonial, pricing, tall cards, developer tools; light and dark). Every fragment on its own:
+`assets/ui/index.html`.
 Styles: `assets/ui/cards.css` (card, panel, placements) and `assets/ui/base.css` (fragments).
 Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/object-card.html`.
 
@@ -36,11 +37,14 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
   never under 24, and the text always inside it. A filled split panel pads 48.
 - Title one line at the card-title token (20/18), weight 500. 8px, then at most two lines at 16/24
   in the ink (`--c-text`, 84% ink: never small grey text), at most 46ch. All running text in a card
-  is 16/24 in that ink: points, the line under a stat, plan lines and lists, a quote's name and role, a
+  is 16/24 in that ink: points, the line under a stat, plan lines and lists, a quote's name and
+  role, a
   result's bar labels. Muted small text is for labels only (a price's "/ month", a section tag).
   `.card--row` holds the lines at 2 from 1024px so titles and panels line up across a row.
-- 32px from the last line to the panel. One `--p-h` per card group (page CSS), and a phone value beside it when
-  the group's tiles stack into a two-screen section (`@media (max-width: 639px) { #features .panel { --p-h: 180px } }`
+- 32px from the last line to the panel. One `--p-h` per card group (page CSS), and a phone value
+  beside it when
+  the group's tiles stack into a two-screen section
+  (`@media (max-width: 639px) { #features .panel { --p-h: 180px } }`
   holds four tiles of two lines each in two phone screens).
 
 ## Two levels, never three
@@ -76,24 +80,29 @@ A card holds a picture, and the picture holds the product. That is all:
 - **The product's own subject**: the fragment shows what this product works on, as its
   users see it. A code-review tool shows a real diff, red and green, with the comment and its
   Accept or Apply action (`diff-review`); an invoicing app an invoice; a booking app its calendar; a
-  CI product its pipeline (`pipeline-board`, `terminal-run`). Never a generic dashboard, chat or stat
+  CI product its pipeline (`pipeline-board`, `terminal-run`). Never a generic dashboard, chat or
+  stat
   card standing in for it; when no fragment shows the subject, build it from the client's screens.
   Cards show parts; the product is shown whole once, big, in an `app-frame` (`sections-library.md`:
   `window` as the list beside the open item, one window across the `.wrap`). A software page whose
   product appears only as small fragments centred on coloured panels reads as fragments, not as
   the product (in testing: about 3.5 points under Linear).
-  A gaming page takes no fragment at all: it shows the game (`sections.md`, Gaming). Its feature cards are open cards for what you do in it, one verb each (sail, salvage, rebuild), each holding an in-engine shot, else the still render of the object that verb uses (`data-product-place="card"`).
+  A gaming page takes no fragment at all: it shows the game (`sections.md`, Gaming). Its feature
+  cards are open cards for what you do in it, one verb each (sail, salvage, rebuild), each holding
+  an in-engine shot, else the still render of the object that verb uses
+  (`data-product-place="card"`).
 - The product's real UI as live HTML at true size, complete and legible, never a flat picture:
   13px text, 12px meta, never under 11px; weights 400 and 500. Real data (names, amounts, order
   numbers, times) and real app marks (`icons.md`). Each fragment keeps its minimum width (chat
   140, checklist 160, slider 215, toggles 230, search 240, terminal-run 280, calendar 280, stat 285,
-  cursor 290, files 300, diff-review 280, pipeline-board 280, notify 340, code 365, doc 400, window 456).
+  cursor 290, files 300, diff-review 280, pipeline-board 280, notify 340, code 365, doc 400, window
+  456).
   A phone mock or UI card runs past its panel
   only where the panel clips it, never past `.wrap`.
 - Surface white on light, `#1c1d20` on dark (one step lighter than the `#151517` card; `--frag`
   sets it); 1px border at 12%; radius 12; the layered shadow lives only inside the panel.
-- The primary button is the ink; switches that are on are ink; the product's own mark
-  (`.ui-agent`) is ink. **The accent appears once per fragment**: the row being worked on, the
+- The primary button is the ink; switches that are on are ink; the product's own mark (`.ui-agent`)
+  is ink. **The accent appears once per fragment**: the row being worked on, the
   marked date, the marked line's bar, the last bar, the slider being dragged. A range, keywords,
   numbers, today's dot and status chips are ink tints. Never a row of green dots.
 - **Real icons in their own colours** (house rule: "more colour, more official"): a mark on a
@@ -101,51 +110,66 @@ A card holds a picture, and the picture holds the product. That is all:
   its brand colours: a colour file from `assets/icons` (`icons.mjs fetch` or `scan`,
   `references/icons.md`) as `<img>`. The kit's sample marks are local files in `assets/ui/icons`
   (`<img src="assets/ui/icons/x.svg">`): after pasting, write each as the client's tool,
-  `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and `icons.mjs scan --colour` fetches it; no page calls a CDN for an icon. One treatment per set: never colour marks beside ink marks. A small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
+  `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and `icons.mjs scan --colour` fetches
+  it; no page calls a CDN for an icon. One treatment per set: never colour marks beside ink marks. A
+  small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
   Glyph marks only; a wordmark (Zoom's) is illegible at tile size.
 - Placement (`.stage` holds them, absolute in the panel; each `meta.json` has its own `place`):
-  - `.at-corner`: 28-40px from the top-left, cut by the right and bottom (19 of 41 sites).
-  - `.at-rise`: starts 24-56px down and leaves through the bottom (chat, voice, a calendar).
-  - `.at-right`: anchored top-right; it narrows on a small panel rather than cut its text.
-  - A short stack (notify) sits low: `--ay` and `--ay-sm` `calc(100% - 180px)`, its last row cut.
-  - `.at-over`: a second fragment over the first one's lower-right edge. The `cursor` dialog only
-    ever sits here, over a window: never alone on a ground, never centred.
-  - `.at-center`: only a small control (at most about 250 x 130) on a focal tile: the compact
-    slider driving its ground (Figma's Texture tile). Never a window or a dialog. It never runs
-    past the panel (cards.css caps it at the panel less 24px a side, 16px on a phone).
-  - `.fit` + `--fit-max: <true width>`: keeps its width on a wide panel, centred between the
-    insets (even ground at both sides), and narrows on a small one, so 1024 never shows a 1-23px
-    sliver or cut. `window` lays itself out for the width it gets
-    (rows stack under 540px, the sidebar goes under 420px), so it may sit in a `.fit`.
-  - `.wide` + `--w`: a fluid grid (files) set wider than the panel, so it is cut by the right
-    edge like a window; it always runs 64px or more past it.
-  - `.to-edge`: the wrapper reaches 72px past the bottom, whatever the panel's height; `chat`,
-    `doc`, `stat` (`fill`) and `voice` grow into it, so they are always cut, never a few px short.
-  - Developer tools (tech and software pages only; all three lay themselves out for the width they
-    get, so none is ever sliced):
-    - `diff-review` (a code review on a diff): `.at-corner.fit` (or `.at-rise.fit` in a wide panel)
-      with `--fit-max: 480px` (up to 760px wide), 32-40px in, cut by the bottom with `.stage--fade-b`:
-      the reviewed line, its suggestion, the comment and the Apply button stay in the top 250px, and
-      the diff runs two context lines further, so a 352px panel at 36px down cuts it by 32px or more
-      at every width (never leave less than 24px of it past the edge). Never cut it by the right edge.
-      Under 440px it keeps one gutter and drops the function name from the hunk header; on a phone give
-      its panel 340px or more. The file's real mark (TypeScript) sits on a light tile in its header.
-      The accent is the short bar beside the comment's text, set in from the comment's edge.
-    - `terminal-run` (a test run in a terminal): `.at-rise.fit` with `--fit-max: 440px`, 32-40px in
-      and 32-40px down, always whole with 24px or more of ground under it (a 352px panel at 40px
-      down). Never cut or faded: the status line with its green check sits one row above the bottom.
-      In a wide panel or a split card `--fit-max` goes up to 560px (the path column stops at 28
-      characters). The counts go under 380px; the branch and the repo's parent folder under 300px.
-      The status check is the one green and the strongest mark; the meter's thin bar is the one
-      accent; the per-file ticks stay ink.
-    - `pipeline-board` (a CI run on a rail of steps) sits whole: `.at-rise.fit` with
-      `--fit-max: 420px`, 32-40px down, 24px or more of ground under it and no fade, since the
-      running step reaches the last row. In a large panel or a split card it goes `.at-corner.fit`
-      at its full width (680px or more), where it becomes a row of nodes with a log about 300px
-      tall, and the bottom-right corner stays clear for the pause button. Waiting steps say
-      "Queued" in the markup, so no node is an empty box. Each step names the real mark of its tool
-      (Git, npm, Node.js, Docker, Kubernetes) on a light tile, one treatment for all five. The cycle
-      starts and ends on the markup as written, so write the picture to rest on (the run part done).
+    - `.at-corner`: 28-40px from the top-left, cut by the right and bottom (19 of 41 sites).
+    - `.at-rise`: starts 24-56px down and leaves through the bottom (chat, voice, a calendar).
+    - `.at-right`: anchored top-right; it narrows on a small panel rather than cut its text.
+    - A short stack (notify) sits low: `--ay` and `--ay-sm` `calc(100% - 180px)`, its last row cut.
+    - `.at-over`: a second fragment over the first one's lower-right edge. The `cursor` dialog only
+      ever sits here, over a window: never alone on a ground, never centred.
+    - `.at-center`: only a small control (at most about 250 x 130) on a focal tile: the compact
+      slider driving its ground (Figma's Texture tile). Never a window or a dialog. It never runs
+      past the panel (cards.css caps it at the panel less 24px a side, 16px on a phone).
+    - `.fit` + `--fit-max: <true width>`: keeps its width on a wide panel, centred between the
+      insets (even ground at both sides), and narrows on a small one, so 1024 never shows a 1-23px
+      sliver or cut. `window` lays itself out for the width it gets (rows stack under 540px, the
+      sidebar goes under 420px), so it may sit in a `.fit`.
+    - `.wide` + `--w`: a fluid grid (files) set wider than the panel, so it is cut by the right
+      edge like a window; it always runs 64px or more past it.
+    - `.to-edge`: the wrapper reaches 72px past the bottom, whatever the panel's height; `chat`,
+      `doc`, `stat` (`fill`) and `voice` grow into it, so they are always cut, never a few px short.
+    - Developer tools (tech and software pages only; all three lay themselves out for the width they
+      get, so none is ever sliced):
+        - `diff-review` (a code review on a diff): `.at-corner.fit` (or `.at-rise.fit` in a wide
+          panel)
+          with `--fit-max: 480px` (up to 760px wide), 32-40px in, cut by the bottom with
+          `.stage--fade-b`:
+          the reviewed line, its suggestion, the comment and the Apply button stay in the top 250px,
+          and
+          the diff runs two context lines further, so a 352px panel at 36px down cuts it by 32px or
+          more
+          at every width (never leave less than 24px of it past the edge). Never cut it by the right
+          edge.
+          Under 440px it keeps one gutter and drops the function name from the hunk header; on a
+          phone give
+          its panel 340px or more. The file's real mark (TypeScript) sits on a light tile in its
+          header.
+          The accent is the short bar beside the comment's text, set in from the comment's edge.
+        - `terminal-run` (a test run in a terminal): `.at-rise.fit` with `--fit-max: 440px`, 32-40px
+          in
+          and 32-40px down, always whole with 24px or more of ground under it (a 352px panel at 40px
+          down). Never cut or faded: the status line with its green check sits one row above the
+          bottom.
+          In a wide panel or a split card `--fit-max` goes up to 560px (the path column stops at 28
+          characters). The counts go under 380px; the branch and the repo's parent folder under
+          300px.
+          The status check is the one green and the strongest mark; the meter's thin bar is the one
+          accent; the per-file ticks stay ink.
+        - `pipeline-board` (a CI run on a rail of steps) sits whole: `.at-rise.fit` with
+          `--fit-max: 420px`, 32-40px down, 24px or more of ground under it and no fade, since the
+          running step reaches the last row. In a large panel or a split card it goes
+          `.at-corner.fit`
+          at its full width (680px or more), where it becomes a row of nodes with a log about 300px
+          tall, and the bottom-right corner stays clear for the pause button. Waiting steps say
+          "Queued" in the markup, so no node is an empty box. Each step names the real mark of its
+          tool (Git, npm, Node.js, Docker, Kubernetes) on a light tile, one treatment for all five.
+          The cycle
+          starts and ends on the markup as written, so write the picture to rest on (the run part
+          done).
 - Vary the placements across a group: a 2x2 shows at least three (rise, corner or device, a low
   stack, right). Never one card layout four times.
 
@@ -156,7 +180,8 @@ A card holds a picture, and the picture holds the product. That is all:
   `--fade-h` (64px; 40px on a short panel such as the tall cards) into the ground.
 - **A fade never crops the point.** It only covers context: the row below the one that changes,
   a chat's input, a page's later paragraphs, a list's last rows. The thing the card is about (the
-  row being worked on, the connecting app, the number, the button, the orb and its transcript line) sits
+  row being worked on, the connecting app, the number, the button, the orb and its transcript line)
+  sits
   above `100% - --fade-h`. Put the moving row near the top (the integrations target third, not
   last), or lower the fragment's start, or shorten the fade.
 - A fade only where an edge cuts: a fragment that keeps 24px of ground on a side has no fade on
@@ -184,20 +209,22 @@ Other tech card groups take a flat panel, the lit ground plain, a photograph or 
   own, the same in light and dark. On the dark page it is clearly lighter than the card (3:1 or
   more), so page, card, panel and UI are never four near-black layers; on the light page it is a
   clear step darker than the white UI. The palettes in the showcase:
-  - painting: `{"bg":"#a3b0b6","accent":"#c49a6c"}` with params `"blur":1,"brush":0.35,"slope":0,
+    - painting: `{"bg":"#a3b0b6","accent":"#c49a6c"}` with params `"blur":1,"brush":0.35,"slope":0,
     "hillY":0.3,"horizon":0.62` (a level mist over warm sand, fully soft). Never a blue sky over a
-    green hill with a diagonal crest: it reads as a stock desktop wallpaper, not a crafted ground.
-    At most one painted panel in a card group (one per page is better); the others take the sand, sky
-    or sage palette on grain, mesh or silk.
-  - sand: `{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}`
-  - sky: `{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}` (silk-folds
-    takes a softer accent, `#7f9fbd`, with `"tone":1`)
-  - sage: `{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}`
+      green hill with a diagonal crest: it reads as a stock desktop wallpaper, not a crafted ground.
+      At most one painted panel in a card group (one per page is better); the others take the sand,
+      sky
+      or sage palette on grain, mesh or silk.
+    - sand: `{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}`
+    - sky: `{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}` (silk-folds
+      takes a softer accent, `#7f9fbd`, with `"tone":1`)
+    - sage: `{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}`
 - A calm hue of its own keeps the page's accent rare. Never violet or lavender.
 - Hold every ground still in a card: `speed` 0 or `drift` 0, and `grainMotion` 0 on
   grain-gradient (its film grain moves otherwise). Where the bottom fade shows the ground, calm it
   there (`calmY` near 1) so the fade meets a quiet field, not a bright highlight.
-- A ground shows something behind something. A strip of effect under a stat or a line of text, holding
+- A ground shows something behind something. A strip of effect under a stat or a line of text,
+  holding
   nothing, is decoration: leave the card plain (Figma's "64%" is a number and one line).
 
 ## Light on a laptop GPU
@@ -249,8 +276,10 @@ every other fragment holds its finished picture.**
 - Anything else that moves on its own for more than 5 s (an object, a moving ground) gets the
   same button: `ui.pausable(panel, ctrl)`, where `ctrl` has `pause()` and `resume()`.
 - Loops start on the finished picture and never show an empty window or greyed text: the chat
-  writes only its answer's last sentence again, and the voice its transcript line, each in under 0.8 s
-  with no word below 72% ink (4.5:1 on white), then hold the finished text for the rest of the cycle. The files
+  writes only its answer's last sentence again, and the voice its transcript line, each in under 0.8
+  s
+  with no word below 72% ink (4.5:1 on white), then hold the finished text for the rest of the
+  cycle. The files
   status line shows only the page's words (`data-reading="Reading {n} of {total}"` on the root,
   in the page's language; without it only the line's number counts). A tile the panel cuts
   hides its name, never half a word. They stop off screen and hold still under
@@ -280,8 +309,10 @@ every other fragment holds its finished picture.**
   `--card`.
 - **A live object in the UI**: on a dark surface `voice` mounts `orb-sphere` as the call's orb, a
   pale nebula with specks of light (x.ai's voice orb); on a light surface it is a pearl drawn in
-  CSS with clouds of the accent and the ink turning slowly inside it and a few specks of light, never
-  a plain white disc. The accent is only the thin ring round it. Never a dark glass ball on a light card.
+  CSS with clouds of the accent and the ink turning slowly inside it and a few specks of light,
+  never
+  a plain white disc. The accent is only the thin ring round it. Never a dark glass ball on a light
+  card.
 - **A real object, no photograph** (tech only): an object from `assets/objects` is the whole
   picture of a `.panel--top` on one of the lit palettes above, centred because it is the subject;
   how to mount, print and pause it is in `effects-objects.md`. It turns, never tilts the card.

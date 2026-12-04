@@ -42,19 +42,24 @@ export default function (root, opts, lib) {
   const list = root.querySelector('.mo-ph__list');
   const chapters = [...root.querySelectorAll('.mo-ph__ch')];
   const pics = chapters.map(c => c.querySelector('.mo-ph__pic'));
-  if (!list || chapters.length < 2 || pics.some(p => !p)) return {};
+  if (!list || chapters.length < 2 || pics.some(p => !p)) {
+    return {};
+  }
   const homes = pics.map(p => p.parentElement);
-  const listHome = { parent: list.parentElement, next: list.nextSibling };
+  const listHome = {parent: list.parentElement, next: list.nextSibling};
   const zoom = lib.clamp(+opts.zoom || 1.06, 1, 1.1);
   const n = chapters.length;
   // about two thirds of a screen of scroll a chapter, in whole screens so the section stays on the grid
   const hold = n <= 3 ? 2 : 3;
   // each chapter's words in a box of their own, so the live panel can stack them in one place
   chapters.forEach(c => {
-    if (c.querySelector(':scope > .mo-ph__words')) return;
+    if (c.querySelector(':scope > .mo-ph__words')) {
+      return;
+    }
     const w = document.createElement('div');
     w.className = 'mo-ph__words';
-    [...c.children].filter(el => !el.classList.contains('mo-ph__pic')).forEach(el => w.append(el));
+    [...c.children].filter(el => !el.classList.contains('mo-ph__pic')).forEach(
+        el => w.append(el));
     c.append(w);
   });
   const stage = document.createElement('div');
@@ -69,7 +74,9 @@ export default function (root, opts, lib) {
   let live = false, scrubber = null, on = -1;
   const fits = () => !lib.reduced() && innerHeight >= 600;
   const show = k => {
-    if (k === on) return;
+    if (k === on) {
+      return;
+    }
     on = k;
     chapters.forEach((c, i) => c.classList.toggle('is-on', i === k));
     count.textContent = `${pad(k + 1)} / ${pad(n)}`;
@@ -85,12 +92,16 @@ export default function (root, opts, lib) {
       const e = lib.ease.out(u);
       pic.style.setProperty('--mo-c', `${((1 - e) * 100).toFixed(2)}%`);
       pic.style.setProperty('--mo-z', (zoom - (zoom - 1) * e).toFixed(4));
-      if (u >= 0.5) k = i;
+      if (u >= 0.5) {
+        k = i;
+      }
     });
     show(k);
   };
   const go = () => {
-    if (live) return;
+    if (live) {
+      return;
+    }
     live = true;
     root.style.setProperty('--mo-hold', String(hold));
     pics.forEach(p => stage.append(p));
@@ -103,14 +114,21 @@ export default function (root, opts, lib) {
     scrubber = lib.scrub(root, draw);
   };
   const rest = () => {
-    if (!live) return;
+    if (!live) {
+      return;
+    }
     live = false;
-    scrubber?.destroy(); scrubber = null;
+    scrubber?.destroy();
+    scrubber = null;
     root.classList.remove('is-live');
     root.style.removeProperty('--mo-hold');
     box.removeAttribute('data-edge-free');
     listHome.parent.insertBefore(list, listHome.next);
-    pics.forEach((p, i) => { homes[i].prepend(p); p.style.removeProperty('--mo-c'); p.style.removeProperty('--mo-z'); });
+    pics.forEach((p, i) => {
+      homes[i].prepend(p);
+      p.style.removeProperty('--mo-c');
+      p.style.removeProperty('--mo-z');
+    });
     chapters.forEach(c => c.classList.remove('is-on'));
     stage.remove();
     on = -1;
@@ -118,9 +136,18 @@ export default function (root, opts, lib) {
   const sync = () => (fits() ? go() : rest());
   sync();
   let t = 0;
-  const onResize = () => { clearTimeout(t); t = setTimeout(sync, 120); };
+  const onResize = () => {
+    clearTimeout(t);
+    t = setTimeout(sync, 120);
+  };
   addEventListener('resize', onResize);
   const rq = matchMedia('(prefers-reduced-motion: reduce)');
   rq.addEventListener('change', sync);
-  return { destroy() { removeEventListener('resize', onResize); rq.removeEventListener('change', sync); rest(); } };
+  return {
+    destroy() {
+      removeEventListener('resize', onResize);
+      rq.removeEventListener('change', sync);
+      rest();
+    }
+  };
 }

@@ -13,28 +13,28 @@ Decide to use either the HTML `<install>` element or the JavaScript
 `navigator.install()` method based on the following considerations.
 
 * `<install>` element:
-  * Pros:
-    * The browser provides the install control, ensuring a consistent and
-      trustworthy installation experience.
-    * Installing another app does not trigger a separate permission prompt
-      before the installation confirmation dialog.
-    * No JavaScript is required to trigger the installation.
-  * Cons:
-    * Visual customization of the button is restricted.
-    * The number of `<install>` elements on a page is capped by user-agent
-      anti-spam limits, making `navigator.install()` a better fit for large app
-      catalogs.
+    * Pros:
+        * The browser provides the install control, ensuring a consistent and
+          trustworthy installation experience.
+        * Installing another app does not trigger a separate permission prompt
+          before the installation confirmation dialog.
+        * No JavaScript is required to trigger the installation.
+    * Cons:
+        * Visual customization of the button is restricted.
+        * The number of `<install>` elements on a page is capped by user-agent
+          anti-spam limits, making `navigator.install()` a better fit for large app
+          catalogs.
 
 * JavaScript `navigator.install()` method:
 
-  * Pros:
-    * The installation UI can be fully customized to match the look and feel of
-      the website.
-    * The number of installation UI elements is not limited by the browser.
-  * Cons:
-    * Requires JavaScript to trigger the installation.
-    * Installing another app triggers an initial `web-app-installation`
-      permission prompt before the installation confirmation dialog.
+    * Pros:
+        * The installation UI can be fully customized to match the look and feel of
+          the website.
+        * The number of installation UI elements is not limited by the browser.
+    * Cons:
+        * Requires JavaScript to trigger the installation.
+        * Installing another app triggers an initial `web-app-installation`
+          permission prompt before the installation confirmation dialog.
 
 ## Prepare the web app
 
@@ -251,23 +251,26 @@ The promise rejects with the following errors if the installation fails or is
 canceled:
 
 * `AbortError`:
-  * The user aborted the installation.
-  * The permission was denied.
-  * The environment doesn't support installation.
-  * Multiple concurrent installation attempts.
-  * A page navigation occurred during the installation process.
+    * The user aborted the installation.
+    * The permission was denied.
+    * The environment doesn't support installation.
+    * Multiple concurrent installation attempts.
+    * A page navigation occurred during the installation process.
 * `DataError`:
-  * Missing linked manifest, invalid or unreachable manifest URL, redirect, or non-JSON `Content-Type` header.
-  * Missing required manifest fields, or `start_url` is not same-origin with `manifest`.
-  * The manifest omits `id` and no `manifestId` was provided, or `manifestId` does not match the manifest's processed ID.
+    * Missing linked manifest, invalid or unreachable manifest URL, redirect, or non-JSON
+      `Content-Type` header.
+    * Missing required manifest fields, or `start_url` is not same-origin with `manifest`.
+    * The manifest omits `id` and no `manifestId` was provided, or `manifestId` does not match the
+      manifest's processed ID.
 * `NotAllowedError`:
-  * Missing transient user activation.
+    * Missing transient user activation.
 * `TypeError`:
-  * An options argument omits `manifest`, or `manifest` or `manifestId` is empty or cannot be parsed as a URL.
+    * An options argument omits `manifest`, or `manifest` or `manifestId` is empty or cannot be
+      parsed as a URL.
 * `InvalidStateError`:
-  * The API was called from a detached document, subframe, or fenced frame.
+    * The API was called from a detached document, subframe, or fenced frame.
 * `SecurityError`:
-  * The `web-app-installation` Permissions Policy is disabled or the document is sandboxed.
+    * The `web-app-installation` Permissions Policy is disabled or the document is sandboxed.
 
 ## Fallback strategies
 
@@ -278,7 +281,8 @@ web apps.
 ### Web app manifest fallback
 
 Browser support for Web app manifest: Limited availability.
-Supported by: Chrome 53 (Aug 2016), Edge 79 (Jan 2020), Safari 17 (Sep 2023), and Safari iOS 15.4 (Mar 2022).
+Supported by: Chrome 53 (Aug 2016), Edge 79 (Jan 2020), Safari 17 (Sep 2023), and Safari iOS 15.4
+(Mar 2022).
 Unsupported in: Firefox.
 
 Browsers that do not use web app manifests can still present the application as

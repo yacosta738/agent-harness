@@ -9,8 +9,8 @@ checker or a reviewer catches. A place page follows `sections.md` section 4 wher
 - **Frame.** `system.css` at 1440: `.wrap` 1280 at x 80 (a place 1200 at x 120), gutter 24, h1 72,
   h2 48; at 390: 342 at x 24. Every section is one or two screens, its h2 first, `--padt` under its
   top (`layout-v4.md`). Never add a number the system lacks; a missing value becomes a token.
-- **Splits** are the page's one split pair, text left and the visual right, top-aligned
-  (`.grid`, never `.grid--middle` on a split), never mirrored; on a phone text first.
+- **Splits** are the page's one split pair, text left and the visual right, top-aligned (`.grid`,
+  never `.grid--middle` on a split), never mirrored; on a phone text first.
 - **Cards.** `cards.md` builds the card, its panel, the ground and the UI on it, and wins over
   anything here except the depth rule: two boxes at most. A card whose panel holds UI is
   `.card--open` (no box: its words on the page ground, the panel under them with four round
@@ -35,7 +35,8 @@ checker or a reviewer catches. A place page follows `sections.md` section 4 wher
   frame carries `data-ui-loop` and its pause button; below the hero two loops are never on one
   screen; nothing moves because the page scrolled. Every timing: `motion.md`. Other kinds: no loops.
 - **Classes.** Only the system's, cards.css's and the kit's. Where a recipe needs one more rule it
-  says "page CSS"; that only ever sits inside a visual, plus a place's visit panel (`sections.md` section 4).
+  says "page CSS"; that only ever sits inside a visual, plus a place's visit panel (`sections.md`
+  section 4).
 - **Photographs** lead every main section of a product, place or service page: the client's own,
   else picked with `photos.mjs` (`photos.md`), one look, shown plain, credited in the one footer
   line. No caption, name, price or link line under a bare picture: a sold item's name and price sit
@@ -45,7 +46,8 @@ checker or a reviewer catches. A place page follows `sections.md` section 4 wher
   and figures come only from the brief (`copy.md`).
 - **Logo, buttons, links.** `.nav__logo` holds the client's SVG, else the dealt mark and the name
   (the same in the footer). Buttons take the dealt look from `<html data-buttons>`; the nav's main
-  action is `.btn.btn--primary` at the one button height (`system.md` Nav). Nav words, buttons and footer links go to `#ids`, the logo
+  action is `.btn.btn--primary` at the one button height (`system.md` Nav). Nav words, buttons and
+  footer links go to `#ids`, the logo
   to `#top`, Contact to `#contact`; Privacy and Imprint to pages you write, or left out.
 
 # Navigation
@@ -103,7 +105,8 @@ from, no fragment, ground or shadow.
 
 **At 390.** The sheet shows each menu card as a row, its title over its line, the picture hidden.
 
-**Copy.** Card title: the product's name or plain job; the line what it does. Example, Ferrow: Online
+**Copy.** Card title: the product's name or plain job; the line what it does. Example, Ferrow:
+Online
 booking / Patients book a free slot from your website; Patient notes / Notes from your own
 templates.
 
@@ -129,7 +132,8 @@ nav-mega's small menus.
 short words on the left, the main action on the right. One word (Rooms, Menu, Classes, Shop) opens
 the panel with photograph cards of what is offered.
 
-**At 1440.** `header.nav.nav--split`: system.css puts the links in the left third, the logo (mark and
+**At 1440.** `header.nav.nav--split`: system.css puts the links in the left third, the logo (mark
+and
 name, 28px in the display face) on the page's centre line and the actions in the right third.
 Four words, the low end of `system.md` Nav's four to six, since they share the left third; at
 1024 a word never wraps.
@@ -162,11 +166,13 @@ pictures. What the recipes add:
   online, most visits within a week."; "Book a check-up", "See prices".
 - **Pictures** are the work: a photograph of the product in use, the place or the people (product,
   place, service); a phone for an app (a `.device` 280x570 built in page CSS, an 8px bezel, radius
-  32, one fragment in its phone layout, `role="img"`); one window for a web app (`.frame--split` with
+  32, one fragment in its phone layout, `role="img"`); one window for a web app (`.frame--split`
+  with
   `window` `.at-corner.to-edge` 56/56 and `cursor` or `notify` `.at-over` its lower-right edge); a
   technical product's object (`<div data-print="print-…">` on the lit ground, tech only). App
   buttons in text ("Download for iPhone"), never store badges beside the system buttons.
-- **Window heroes** (`centred`, `collage`, a split window): the fragments pasted and rewritten to the
+- **Window heroes** (`centred`, `collage`, a split window): the fragments pasted and rewritten to
+  the
   client's names; the main one may loop (tech, with the frame's pause button), the second holds
   still; never more than two pieces, never tilted or scaled, never the kit's sample text, never a
   lone fragment floating in the middle of the frame.
@@ -176,7 +182,8 @@ pictures. What the recipes add:
   width over height), two or three dimension lines (`.dim`) with their figures as
   `span.drawing__dim`. Never the hero, never the product's only picture, never on hardware (a
   technical product shows its photographs or the client's render), never on a page without
-  photographs: that page shows stand-in photographs of its kind (`sections.md`, Product; in testing: a drawn SVG
+  photographs: that page shows stand-in photographs of its kind (`sections.md`, Product; in testing:
+  a drawn SVG
   arm as a robot maker's hero).
 
 # Proof
@@ -198,7 +205,8 @@ marquee, light band, fade or tiles; a logo never moves (MO-57).
 
 **Copy.** The line over the row: who uses it, plain ("Clinics using Ferrow").
 
-**Mistakes.** Logos of non-customers or invented wordmarks; a marquee; mono or dimmed marks; a boasting line; a logo
+**Mistakes.** Logos of non-customers or invented wordmarks; a marquee; mono or dimmed marks; a
+boasting line; a logo
 row on a service or place page.
 
 ## quote-stat
@@ -210,7 +218,8 @@ it up. Merged into the section above when it would hold under 495px (`sections.m
 `.grid`: `figure.quote.span-8` and a `div.stat-aside.span-3.start-10`, both from one top line. The
 `blockquote` (28px, at most 40 words), then 32px under it `div.person` (a `div`, never a
 `figcaption`): a 40px photograph of the person (a quote needs a face) or the company's logo, the
-name over role and company. The stat: `p.t-stat` (38 at 1440, 28 at 390) and a grey line of up to eight words.
+name over role and company. The stat: `p.t-stat` (38 at 1440, 28 at 390) and a grey line of up to
+eight words.
 
 **At 390.** Quote, person, then the stat, a 1px hairline and 24px above it.
 
@@ -289,6 +298,7 @@ When one feature matters more, use the bento.
 on the page ground, the panel under them), on a dark page the card's box with `.panel.panel--flush`
 (x.ai's cards). Each card: the title, two lines in ink (16 to 20 words), then the panel (page CSS
 `#<section> .panel { --p-h: 336px }`) holding a `.stage.stage--fade-b` with one pasted fragment:
+
 - `chat` `.at-rise.fit` (`--fit-max: 400px; --ax: max(24px, 50% - 200px)`, `--ay` and `--ay-sm`
   56px): out through the bottom by 24px or more; `search` or `stat` the same with `.to-edge`
   (`stat` with `data-ui-opts='{"fill":true}'`);
@@ -298,10 +308,10 @@ on the page ground, the panel under them), on a dark page the card's box with `.
 - `window` (`{"compact":true}`) `.at-corner` 24/28 on a flush `.panel--device` whose bar names the
   app and its status;
 - a diagram card (`diagrams.md`): `<div class="dg" data-diagram="<preset>">` filling the panel.
-Not `calendar` (its month must show whole), `doc` or `code` (wider than the 324px slot at 1024).
+  Not `calendar` (its month must show whole), `doc` or `code` (wider than the 324px slot at 1024).
 
-**At 1024.** The panels are 372 wide: a `.fit` fragment narrows to 324, the others stay cut.
-**At 768 and 390.** One card per row; each fragment at its corner in its own layout.
+**At 1024.** The panels are 372 wide: a `.fit` fragment narrows to 324, the others stay cut. **At
+768 and 390.** One card per row; each fragment at its corner in its own layout.
 
 **Copy.** The h2 at most 12 words with its grey part. Titles: a verb and a concrete object. Lines:
 one or two sentences with one concrete detail. No buttons in the cards. Example, Ferrow: "Run your
@@ -334,8 +344,8 @@ bottom, `.stage--fade-br`), or `files` `.at-corner.wide` (`--w: 680px`). Small c
 (`--ax: 24px; --ay: 40px`), cut by the right and bottom. A `voice` call goes where its `meta.json`
 says and is then the group's loop.
 
-**At 1024 to 1279.** The wide card across the row, the four small ones two by two.
-**At 768 and 390.** One card per row.
+**At 1024 to 1279.** The wide card across the row, the four small ones two by two. **At 768
+and 390.** One card per row.
 
 **Copy.** Wide card: the main feature as a verb and an object; small ones 2 to 4 words. Example,
 Ledgewick (bookkeeping for freelance designers): "Reads every receipt" / "Drop in PDFs or phone
@@ -358,19 +368,20 @@ that shows exactly that. The workhorse for software, products and studios.
 24px; up to three short facts as plain lines; 24px; one `.link`) and
 `.frame.frame--split.span-6.start-7` (5:4, square on a phone) holding a `.stage.stage--fade-br`. The
 main piece is cut by the bottom, never floating with ground on all four sides:
+
 - `window` or the client's screenshot `.at-corner.to-edge` at `--ax`/`--ay` 56px, cut by the right
   and bottom; `files` the same with `.wide` (`--w: 680px`);
 - a narrower piece (`doc`, `code`, `chat`, `search`, `checklist`) `.at-rise.to-edge`, centred by
   `--w` and 56px down; a short one (`slider`, `toggles`) `.at-rise.fit` 40px down, cut below its
   second row.
-One small piece that shows the result (`cursor`, `notify`) only over a `window` or screenshot:
-`.at-over` its lower-right edge (`--bx: 24px; --by: -40px`), never over its first rows (Figma's
-panel with a small card over the product UI).
-A product or service: the frame holds the photograph of the part or the work the text names
-(`.frame--photo`, 628x471), never UI.
+  One small piece that shows the result (`cursor`, `notify`) only over a `window` or screenshot:
+  `.at-over` its lower-right edge (`--bx: 24px; --by: -40px`), never over its first rows (Figma's
+  panel with a small card over the product UI).
+  A product or service: the frame holds the photograph of the part or the work the text names
+  (`.frame--photo`, 628x471), never UI.
 
-**At 1024 to 1279.** The frame is 436 to 564 wide: the main piece alone.
-**At 768 and 390.** Text first, the frame 48px below, full width.
+**At 1024 to 1279.** The frame is 436 to 564 wide: the main piece alone. **At 768 and 390.** Text
+first, the frame 48px below, full width.
 
 **Copy.** Heading: the job and its result. Sentences in the order the picture plays. Example,
 Clausewise (contract review for small law firms): "Finds risky clauses in contracts"; "Upload a
@@ -442,13 +453,13 @@ product, service or place.
 
 **The two panes** (kit fragments, rewritten to the client's names; the list is always `window`):
 
-| Product | List pane | Open pane |
-|---|---|---|
-| Code review | `window`: pull requests | `diff-review` (the comment and Apply in its top 250px) |
-| Support, inbox, CRM, agents | `window`: conversations | `chat` (the open thread) |
-| Docs, contracts, knowledge | `window`: documents | `doc` (the page with its marked phrase) |
-| CI, deploys | `window`: runs | `pipeline-board` (wide: nodes and log) or `terminal-run` |
-| Booking, scheduling | `window`: bookings | `calendar` |
+| Product                     | List pane               | Open pane                                                |
+|-----------------------------|-------------------------|----------------------------------------------------------|
+| Code review                 | `window`: pull requests | `diff-review` (the comment and Apply in its top 250px)   |
+| Support, inbox, CRM, agents | `window`: conversations | `chat` (the open thread)                                 |
+| Docs, contracts, knowledge  | `window`: documents     | `doc` (the page with its marked phrase)                  |
+| CI, deploys                 | `window`: runs          | `pipeline-board` (wide: nodes and log) or `terminal-run` |
+| Booking, scheduling         | `window`: bookings      | `calendar`                                               |
 
 The `window`'s rows: `.ui-win__who` the person (author, customer, owner), `.ui-win__sub` the item
 and its detail ("Retry settle jobs · +4 −3"), the status chip the product's own states (`data-open`,
@@ -498,8 +509,8 @@ the frame is the window, the panes are its columns, no panel, card or ground beh
 the section's ground; on a `dark-band` the kit's dark surface). A second piece over it (`cursor`,
 `notify`) only `.at-over` the open pane's lower-right, never over the list.
 
-**At 1024 to 1279.** The list narrows to 4 columns (its sidebar goes); the open item takes 8.
-**At 768 to 1023.** The list on top (its bar, column heads and four whole rows, 252px), the open
+**At 1024 to 1279.** The list narrows to 4 columns (its sidebar goes); the open item takes 8. **At
+768 to 1023.** The list on top (its bar, column heads and four whole rows, 252px), the open
 item under it to the section's foot. **At 390.** The open item alone, its own header as the chrome.
 
 **Copy.** The h2 names what the window shows ("Every pull request, reviewed in one place"); the
@@ -644,7 +655,8 @@ on what they do.
 ## integrations-grid
 
 **Job and use.** Which tools and file types the product works with, by their real full-colour icons
-(house rule). When the point is what feeds the product, a `fanin-warehouse` or `hub-tools` diagram card
+(house rule). When the point is what feeds the product, a `fanin-warehouse` or `hub-tools` diagram
+card
 with the real icons on its spokes, inside a feature section. Up to eight tools: four cards. The big
 grid only for 9 or more tools the brief lists.
 
@@ -681,7 +693,8 @@ second piece.
 **Copy.** A heading that says what the dates are for. Example, Keelday (booking for sailing
 schools): "Plan the season's courses".
 
-**Visual.** Set the month label, `data-month`, the leading `.is-out` days for the weekday of the 1st,
+**Visual.** Set the month label, `data-month`, the leading `.is-out` days for the weekday of the
+1st,
 `data-d` on every real day, `data-start`/`data-end`, one `is-mark`, the three `[data-ev]` rows, as
 the calendar's `meta.json` says; `is-today` only in the current month.
 
@@ -720,10 +733,12 @@ PDF or an image; tabs or an accordion.
 door; on a place the visit section is `sections.md` section 4 (Visit) and this recipe gives only
 the map.
 
-**At 1440.** The page's split: the text (h2, the `<address>` as street and district (no street in the brief: the district, `copy.md`), the hours as
+**At 1440.** The page's split: the text (h2, the `<address>` as street and district (no street in
+the brief: the district, `copy.md`), the hours as
 `dl.hours` with `data-tz`, the phone and email only when the brief gives them, the main action and
-Get directions (with a street from the brief; a district only: "See the area"; a town only: no map link)); on the right the street map: `fx-map` baked from OpenStreetMap
-(`effects-creative.md`) only for a street the brief gives, the pin on the street line, still on
+Get directions (with a street from the brief; a district only: "See the area"; a town only: no map
+link)); on the right the street map: `fx-map` baked from OpenStreetMap (`effects-creative.md`) only
+for a street the brief gives, the pin on the street line, still on
 other kinds; otherwise a photograph of the shopfront.
 
 **At 390.** Text first; the map or photograph 342 wide.
@@ -773,30 +788,41 @@ assets/client/trailer.jpg (its poster); stand-in poster: <spec>-<view>.webp -->`
 each slot: its name, file, ratio and stand-in.
 
 **Trailer or motion video frame.** Its own section after the hero (or the world's section), the
-h2 above it, the frame across the wrap: `figure.frame.frame--photo.fit-screen` (page CSS `--ratio: 56.25%`; at 16:9 the frame across
-the wrap is about 700px tall at 1440x900, taller than one screen with its heading, so `fit-screen` (`layout.css`: the height one
-screen leaves under the heading, 720px at most, `auto` under 1024px so a tablet and a phone keep 16:9) or a `max-height` on the
+h2 above it, the frame across the wrap: `figure.frame.frame--photo.fit-screen` (page CSS
+`--ratio: 56.25%`; at 16:9 the frame across
+the wrap is about 700px tall at 1440x900, taller than one screen with its heading, so `fit-screen`
+(`layout.css`: the height one
+screen leaves under the heading, 720px at most, `auto` under 1024px so a tablet and a phone keep 16:
+9) or a `max-height` on the
 frame keeps the section one screen; the contained poster then sits letterboxed on the dark ground)
 holding `<video class="frame__img" playsinline preload="none" poster="<the stand-in still>">`, the
 poster a stand-in photograph that already reads as the film's first frame (a game: the widest
-photograph of its setting; hardware: the same kind of machine at work). The play control is real or absent, never
+photograph of its setting; hardware: the same kind of machine at work). The play control is real or
+absent, never
 dead. With the file: `controls`, `preload="metadata"`, `<source src="assets/client/trailer.mp4"
 type="video/mp4">`, the client's poster. Without it: no `<source>` and no `controls` (a missing
 file or a dead control bar is a broken frame); a photograph poster covers the frame. A render
 still (only when the brief asks for 3D) is transparent, so the video
 also takes `.slot__poster` and page CSS `.frame > .frame__img.slot__poster { object-fit: contain }`
 (the kit's `cover` crops the still to a fragment of the product), the frame the world's or the
-page's dark ground, its stills made on that ground (`make-posters.mjs --grounds dark`: a light-ground still keeps a pale floor patch on dark). The play control is `<a
+page's dark ground, its stills made on that ground (`make-posters.mjs --grounds dark`: a
+light-ground still keeps a pale floor patch on dark). The play control is `<a
 class="ly-play" href="<the trailer's page the brief gives: the store page>"
-aria-label="Watch the trailer">` with its `.ly-play__disc`: the `.frame` is a centring flex box, but system.css's rule `.frame > :not(canvas, .stage, .loop-pause, .frame__fx, .frame__img, [data-print], [data-scene], .print3d)` makes the
-control `position: relative`, so `.ly-play`'s `left` and `bottom` (`--s-6` each) move the disc 32px right and up of dead centre, not
-to a corner; page CSS `.frame > .ly-play { left: auto; bottom: auto }` centres it; with no such page,
+aria-label="Watch the trailer">` with its `.ly-play__disc`: the `.frame` is a centring flex box, but
+system.css's rule
+`.frame > :not(canvas, .stage, .loop-pause, .frame__fx, .frame__img, [data-print], [data-scene], .print3d)`
+makes the
+control `position: relative`, so `.ly-play`'s `left` and `bottom` (`--s-6` each) move the disc 32px
+right and up of dead centre, not
+to a corner; page CSS `.frame > .ly-play { left: auto; bottom: auto }` centres it; with no such
+page,
 no control: the poster stands as the section's still until the file lands. With its file, a
 motion video on tech may play muted and looped instead (`autoplay muted loop`), with its pause
 button (`motion.md`), the poster alone under reduced motion and on a phone; never with sound.
 
 **Screenshot strip.** The world shown as the game is played: three to five frames framed like
-captures, 16:9, the same size (a `trio` or a row of four on the `.wrap`; a phone: one column), square
+captures, 16:9, the same size (a `trio` or a row of four on the `.wrap`; a phone: one column),
+square
 corners or the page radius, no device chrome, no shadow, no caption. With the files: each
 `<img class="frame__img">` in `figure.frame.frame--photo`. Without them: each frame holds one
 stand-in photograph of the game's setting from a live search (`sections.md`, Gaming; `photos.md`,
@@ -904,7 +930,8 @@ its own. It asks for the main action once more, word for word.
 **Job and use.** One big line and one big primary button. Any kind; no picture: the button is the
 picture.
 
-**At 1440.** `.closing__cta.close--type`: the h2 (at most eight words, on the left line), an optional
+**At 1440.** `.closing__cta.close--type`: the h2 (at most eight words, on the left line), an
+optional
 `.t-small.muted` line (the trial terms, the opening hours), then `a.btn.btn--primary.btn--xl`
 across the `.wrap` (88px tall, its label in the display face at 32px) on software, 640 wide and 72
 tall on product and service (a slab that wide reads blunt on a clinic).
@@ -986,9 +1013,11 @@ row. On a dark page system.css keeps it a step darker than the page with a hairl
 and the hours, so a visitor needs nothing else.
 
 **At 1440.** `footer.closing.footer--visit` as `starter.html` (`links-visit`): on `span-7`
-`address.footer__address` (street and district on two lines, the district alone when the brief names no street, 32/40 on a place, 48px elsewhere, in the
+`address.footer__address` (street and district on two lines, the district alone when the brief names
+no street, 32/40 on a place, 48px elsewhere, in the
 display face), one line on the way there (the stop, minutes on foot) and `a.link` "Get directions"
-(the OpenStreetMap search, `copy.md`; "See the area" with a district only, none with a town only); on
+(the OpenStreetMap search, `copy.md`; "See the area" with a district only, none with a town only);
+on
 `span-4 start-9` "Opening hours" over `dl.hours` with
 `data-tz` (system.js marks today). Then the nav row (the logo, the nav's words, Contact), the legal
 row with the credits line last; then on a place the name set wide across the `.wrap` in the display
@@ -1014,7 +1043,8 @@ and bottom with `--r-lg` corners. The close as close-type's, 96px to the columns
 
 # Page plans
 
-Five worked deals, one per kind (a game apart from software). Yours comes from the dealers, so the same kind looks different
+Five worked deals, one per kind (a game apart from software). Yours comes from the dealers, so the
+same kind looks different
 every time. Neighbours never share a layout, splits keep one side, a calm section follows at most
 two visual ones, a card layout shows at most twice.
 
@@ -1030,7 +1060,8 @@ app-frame (the invoice list in `window` beside the open invoice's thread with it
 features-2x2 (the card ground; `notify` payments matched, `toggles` reminder rules, a lanes
 diagram for one invoice split to three ledgers, `chat` a client's question), the statement with
 `word-highlight` (its own one-screen section), split-text-left (`files` with real receipts, the lit
-ground plain), tabs-tour on the dark band, integrations (a `fanin-warehouse` diagram card with the real icons on its spokes, beside its text),
+ground plain), tabs-tour on the dark band, integrations (a `fanin-warehouse` diagram card with the
+real icons on its spokes, beside its text),
 pricing-three, faq, footer.closing. No logo row: the brief names no
 customers; no quote either.
 
@@ -1044,7 +1075,8 @@ height 65 to 130 cm, delivery in 3 weeks), line-up (three sizes from €1,290), 
 oak top: a photograph of the grain), photo-band ("Built to order in Porto"), split-text-left again
 (the handset with its presets: a photograph, since a product never shows UI it does not have),
 specs (`rows--spec` beside a photograph of the frame), proof (a review the brief gives, merged),
-faq (four questions), footer.closing. Flat grounds, no effect; the hero's entrance and one dealt moment in its own section.
+faq (four questions), footer.closing. Flat grounds, no effect; the hero's entrance and one dealt
+moment in its own section.
 
 **With no photographs yet** (*Pellum, a desk lamp*): the lamp is shown in photographs, never
 hidden and never a render by default. `photos.mjs search "desk lamp"` and `"desk lamp detail"`
@@ -1094,18 +1126,20 @@ The report names every stand-in and the art to replace it. A rendered sloop and 
 ## Place
 
 *Fenn: a pottery studio and shop on Karl-Heine-Straße, Leipzig-Plagwitz.* Dealt: `nav-split`,
-`footer-visit`, rhythm `surface-pairs`, buttons `block`, mark `arc`, the offer `tall-small`, the place
+`footer-visit`, rhythm `surface-pairs`, buttons `block`, mark `arc`, the offer `tall-small`, the
+place
 `trio`, the type moment `address`, rooms none.
 
 Order: the place hero (the workshop in morning light; "Pottery classes in Leipzig-Plagwitz";
-"Wheel classes on Saturdays, open studio Tuesday to Sunday from 10."; "Book a class"), visit
-(screen 2: "Karl-Heine-Straße, Plagwitz" set large across the `.wrap`, linked to the map; the week's
+"Wheel classes on Saturdays, open studio Tuesday to Sunday from 10."; "Book a class"), visit (screen
+2: "Karl-Heine-Straße, Plagwitz" set large across the `.wrap`, linked to the map; the week's
 hours; step-free entrance; the shopfront 4:3), the offer on the surface band (classes and prices as
 two open groups beside `tall-small`: a class at the wheel tall, a glazed bowl small, each linking to
 its class), the place (`trio`: the workshop, a shelf of drying pots, a hand trimming a foot ring,
 tops on one line), booking (a photograph of the class room beside the form), footer.closing
 (`footer-visit`, the name capped at 12vw, the one credits line, `data-tz="Europe/Berlin"`).
-Fourteen photographs, all the studio's own; no effect; the hero's entrance and one dealt moment; every linked photograph zooms
+Fourteen photographs, all the studio's own; no effect; the hero's entrance and one dealt moment;
+every linked photograph zooms
 1.03 under the pointer.
 
 ## Service

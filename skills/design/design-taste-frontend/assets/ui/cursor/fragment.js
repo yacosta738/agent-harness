@@ -3,22 +3,31 @@
 // The words for the busy and done states are the page's own, written beside the text they replace:
 // data-busy and data-done on the button, data-done on the state chip and on the line under the item
 // (or opts.busy, opts.done, opts.state, opts.sub). Without them a text stays as written.
-import { loop, POINTER_SVG } from '../ui.js';
+import {loop, POINTER_SVG} from '../ui.js';
 
 export default function init(root, opts = {}) {
-  const btn = root.querySelector('[data-cur-btn]'), label = root.querySelector('[data-cur-label]');
-  if (!btn) return null;
-  const state = root.querySelector('[data-cur-state]'), sub = root.querySelector('[data-cur-sub]');
+  const btn = root.querySelector('[data-cur-btn]'),
+      label = root.querySelector('[data-cur-label]');
+  if (!btn) {
+    return null;
+  }
+  const state = root.querySelector('[data-cur-state]'),
+      sub = root.querySelector('[data-cur-sub]');
   const two = (el, a, b) => {
     const idle = el ? el.textContent : '';
-    return { idle, busy: a != null ? a : idle, done: b != null ? b : idle };
+    return {idle, busy: a != null ? a : idle, done: b != null ? b : idle};
   };
   const words = {
-    label: two(label, opts.busy ?? btn.dataset.busy, opts.done ?? btn.dataset.done),
+    label: two(label, opts.busy ?? btn.dataset.busy,
+        opts.done ?? btn.dataset.done),
     state: two(state, null, opts.state ?? state?.dataset.done),
     sub: two(sub, null, opts.sub ?? sub?.dataset.done),
   };
-  const text = (el, s) => { if (el && el.textContent !== s) el.textContent = s; };
+  const text = (el, s) => {
+    if (el && el.textContent !== s) {
+      el.textContent = s;
+    }
+  };
   const pointer = document.createElement('span');
   pointer.className = 'ui-pointer';
   pointer.innerHTML = POINTER_SVG;
@@ -27,25 +36,37 @@ export default function init(root, opts = {}) {
   ring.className = 'ui-ring';
   root.append(ring, pointer);
   const at = (x, y, instant) => {
-    if (instant) pointer.style.transition = 'none';
+    if (instant) {
+      pointer.style.transition = 'none';
+    }
     pointer.style.transform = `translate(${x}px, ${y}px)`;
-    if (instant) { pointer.getBoundingClientRect(); pointer.style.transition = ''; }
+    if (instant) {
+      pointer.getBoundingClientRect();
+      pointer.style.transition = '';
+    }
   };
   const target = () => {
     const r = root.getBoundingClientRect(), b = btn.getBoundingClientRect();
     return [b.left - r.left + b.width * 0.5, b.top - r.top + b.height * 0.55];
   };
+
   function reset() {
     root.classList.remove('is-live');
     btn.classList.remove('is-busy', 'is-done');
-    text(label, words.label.idle); text(state, words.state.idle); text(sub, words.sub.idle);
+    text(label, words.label.idle);
+    text(state, words.state.idle);
+    text(sub, words.sub.idle);
   }
+
   function done() {
     btn.classList.remove('is-busy');
     btn.classList.add('is-done');
-    text(label, words.label.done); text(state, words.state.done); text(sub, words.sub.done);
+    text(label, words.label.done);
+    text(state, words.state.done);
+    text(sub, words.sub.done);
     root.classList.add('is-live');
   }
+
   return loop(root, async api => {
     reset();
     const [tx, ty] = target();
@@ -58,7 +79,9 @@ export default function init(root, opts = {}) {
     pointer.classList.add('is-down');
     btn.classList.add('is-pressed');
     ring.style.setProperty('--at', `translate(${tx - 4}px, ${ty - 2}px)`);
-    ring.classList.remove('is-on'); void ring.offsetWidth; ring.classList.add('is-on');
+    ring.classList.remove('is-on');
+    void ring.offsetWidth;
+    ring.classList.add('is-on');
     await api.wait(140);
     pointer.classList.remove('is-down');
     btn.classList.remove('is-pressed');
@@ -70,5 +93,11 @@ export default function init(root, opts = {}) {
     at(tx + 50, ty + 80);
     pointer.style.opacity = '0';
     await api.wait(400);
-  }, { still: () => { pointer.style.opacity = '0'; pointer.classList.remove('is-down'); done(); } });
+  }, {
+    still: () => {
+      pointer.style.opacity = '0';
+      pointer.classList.remove('is-down');
+      done();
+    }
+  });
 }

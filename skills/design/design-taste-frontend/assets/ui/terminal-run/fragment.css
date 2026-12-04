@@ -6,13 +6,38 @@
    mixed with the ink (as .ui-avatar mixes its tones), so it follows any palette, light or dark; the
    per-file ticks stay ink (never a row of green checks). */
 .ui-term {
-  --t-ok: color-mix(in oklab, oklch(0.63 0.15 150) 84%, var(--u-ink));
-  width: 440px; overflow: hidden;
   container: ui-term / inline-size;
+  --t-ok: color-mix(in oklab, oklch(0.63 0.15 150) 84%, var(--u-ink));
+  overflow: hidden;
+  width: 440px;
 }
-.ui-term__head { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--u-line); background: var(--u-fill); min-width: 0; }
-.ui-term__title { min-width: 0; margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 16px; }
-.ui-term__branch { font-family: var(--ui-mono, ui-monospace, monospace); font-weight: 400; }
+
+.ui-term__head {
+  align-items: center;
+  background: var(--u-fill);
+  border-bottom: 1px solid var(--u-line);
+  display: flex;
+  gap: 10px;
+  height: 40px;
+  min-width: 0;
+  padding: 0 12px 0 14px;
+}
+
+.ui-term__title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  margin-left: 4px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-term__branch {
+  font-family: var(--ui-mono, ui-monospace, monospace);
+  font-weight: 400;
+}
 
 /* the screen: its height is the finished picture's; while a run streams in it is held at that height
    and the track scrolls up under it, a whole 20px row at a time (every line, the blank one too, is one
@@ -20,78 +45,269 @@
    it scrolls; the 12px mask only softens its passage through the track's own top padding, so no line
    ever rests half-cut under the header's rule */
 .ui-term__screen {
-  position: relative; overflow: hidden;
-  -webkit-mask: linear-gradient(to bottom, transparent, #000 12px); mask: linear-gradient(to bottom, transparent, #000 12px);
+  -webkit-mask: linear-gradient(to bottom, transparent, #000 12px);
+  mask: linear-gradient(to bottom, transparent, #000 12px);
+  overflow: hidden;
+  position: relative;
 }
+
 .ui-term__track {
-  position: relative; padding: 12px 0;
+  color: var(--u-text-2);
   font: 13px/20px var(--ui-mono, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);
-  color: var(--u-text-2); letter-spacing: 0; font-feature-settings: normal;
+  font-feature-settings: normal;
+  letter-spacing: 0;
+  padding: 12px 0;
+  position: relative;
   transition: transform 120ms var(--u-ease);
 }
+
 /* every line is one row: it ellipsizes on a narrow pane, never wraps */
-.ui-term__ln { display: flex; align-items: center; gap: 10px; height: 20px; padding: 0 16px; min-width: 0; white-space: pre; transition: opacity 120ms var(--u-ease); }
-.ui-term__ln > * { flex: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.ui-term__ln.is-gone { opacity: 0; }
+.ui-term__ln {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  height: 20px;
+  min-width: 0;
+  padding: 0 16px;
+  transition: opacity 120ms var(--u-ease);
+  white-space: pre;
+}
+
+.ui-term__ln > * {
+  flex: none;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-term__ln.is-gone {
+  opacity: 0;
+}
 
 /* the prompt: the repo's parent folder goes first on a narrow pane, so the prompt still names it */
-.ui-term__cmd { gap: 0; }
-.ui-term__cwd { margin-right: 8px; color: var(--u-muted); }
-.ui-term__sig { margin-right: 8px; color: var(--u-muted); }
-.ui-term__typed { flex: 0 1 auto; color: var(--u-ink); font-weight: 500; }
-.ui-term__caret { display: block; width: 7px; height: 15px; margin-left: 1px; border-radius: 1px; background: var(--u-ink); animation: ui-term-caret 1s steps(1) infinite; }
+.ui-term__cmd {
+  gap: 0;
+}
+
+.ui-term__cwd {
+  color: var(--u-muted);
+  margin-right: 8px;
+}
+
+.ui-term__sig {
+  color: var(--u-muted);
+  margin-right: 8px;
+}
+
+.ui-term__typed {
+  color: var(--u-ink);
+  flex: 0 1 auto;
+  font-weight: 500;
+}
+
+.ui-term__caret {
+  animation: ui-term-caret 1s steps(1) infinite;
+  background: var(--u-ink);
+  border-radius: 1px;
+  display: block;
+  height: 15px;
+  margin-left: 1px;
+  width: 7px;
+}
+
 /* typing, paused or off screen: a solid caret (a paused blink could stop in its hidden half) */
-.ui-term.is-typing .ui-term__caret, .is-ui-paused .ui-term__caret { animation: none; }
-.ui-term__cmd.is-ran .ui-term__caret { display: none; }
-@keyframes ui-term-caret { 50% { opacity: 0; } }
+.ui-term.is-typing .ui-term__caret, .is-ui-paused .ui-term__caret {
+  animation: none;
+}
+
+.ui-term__cmd.is-ran .ui-term__caret {
+  display: none;
+}
+
+@keyframes ui-term-caret {
+  50% {
+    opacity: 0;
+  }
+}
 
 /* the meter: its thin bar is the accent touch, quieter than the status check; the count's first
    figure follows the files */
-.ui-term__bar { display: block; width: 96px; height: 3px; border-radius: 2px; background: var(--u-fill-3); overflow: hidden; }
-.ui-term__bar i { display: block; height: 100%; background: var(--u-accent); transform-origin: left center; transform: scaleX(var(--p, 1)); transition: transform 180ms var(--u-ease); }
-.ui-term__count { color: var(--u-text-2); }
+.ui-term__bar {
+  background: var(--u-fill-3);
+  border-radius: 2px;
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  width: 96px;
+}
+
+.ui-term__bar i {
+  background: var(--u-accent);
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--p, 1));
+  transform-origin: left center;
+  transition: transform 180ms var(--u-ease);
+}
+
+.ui-term__count {
+  color: var(--u-text-2);
+}
 
 /* a file's line: tick (the kit's .ui-spin while the file runs), path, count, time */
-.ui-term__tick { width: 14px; height: 14px; fill: none; stroke: var(--u-muted); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.ui-term__wait { display: grid; place-items: center; width: 14px; height: 14px; color: var(--u-text-2); }
-.ui-term__wait .ui-spin { width: 12px; height: 12px; border-width: 1.75px; animation-duration: 1s; }
+.ui-term__tick {
+  fill: none;
+  height: 14px;
+  stroke: var(--u-muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  width: 14px;
+}
+
+.ui-term__wait {
+  color: var(--u-text-2);
+  display: grid;
+  height: 14px;
+  place-items: center;
+  width: 14px;
+}
+
+.ui-term__wait .ui-spin {
+  animation-duration: 1s;
+  border-width: 1.75px;
+  height: 12px;
+  width: 12px;
+}
+
 /* the path takes up to 28 characters, so on a card-size pane the count and time stay beside it */
-.ui-term__path { flex: 0 1 28ch; color: var(--u-text-2); }
-.ui-term__n { color: var(--u-muted); }
-.ui-term__t { width: 48px; text-align: right; color: var(--u-muted); }
+.ui-term__path {
+  color: var(--u-text-2);
+  flex: 0 1 28ch;
+}
+
+.ui-term__n {
+  color: var(--u-muted);
+}
+
+.ui-term__t {
+  color: var(--u-muted);
+  text-align: right;
+  width: 48px;
+}
 
 /* the summary, a blank row above it (one row, so the track stays on the 20px grid) */
-.ui-term__key { width: 88px; color: var(--u-muted); }
-.ui-term__val { color: var(--u-ink); }
-.ui-term__dim { flex: 0 1 auto; color: var(--u-muted); }
+.ui-term__key {
+  color: var(--u-muted);
+  width: 88px;
+}
+
+.ui-term__val {
+  color: var(--u-ink);
+}
+
+.ui-term__dim {
+  color: var(--u-muted);
+  flex: 0 1 auto;
+}
 
 /* the status: a green check, the word in ink, the duration */
-.ui-term__done { gap: 8px; }
-.ui-term__done b { font-weight: 500; color: var(--u-ink); }
-.ui-term__ok { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--t-ok); color: var(--u-bg); overflow: visible; }
-.ui-term__ok svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui-term__done {
+  gap: 8px;
+}
+
+.ui-term__done b {
+  color: var(--u-ink);
+  font-weight: 500;
+}
+
+.ui-term__ok {
+  background: var(--t-ok);
+  border-radius: 50%;
+  color: var(--u-bg);
+  display: grid;
+  height: 16px;
+  overflow: visible;
+  place-items: center;
+  width: 16px;
+}
+
+.ui-term__ok svg {
+  fill: none;
+  height: 12px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 12px;
+}
 
 /* a line arriving in a run (the script marks it is-new): a short rise; a file's tick and the status
    check settle in. Nothing here runs in the finished picture, held, or under reduced motion (base.css) */
-.ui-term__ln.is-new { animation: ui-term-in 140ms var(--u-ease) 110ms backwards; }
-.ui-term__ln.is-new .ui-term__ok { animation: ui-term-pop 240ms var(--u-ease) 110ms both; }
-.ui-term__tick.is-new { animation: ui-term-pop 200ms var(--u-ease) both; }
-@keyframes ui-term-in { from { opacity: 0; transform: translateY(4px); } }
-@keyframes ui-term-pop { from { opacity: 0; transform: scale(0.6); } }
+.ui-term__ln.is-new {
+  animation: ui-term-in 140ms var(--u-ease) 110ms backwards;
+}
+
+.ui-term__ln.is-new .ui-term__ok {
+  animation: ui-term-pop 240ms var(--u-ease) 110ms both;
+}
+
+.ui-term__tick.is-new {
+  animation: ui-term-pop 200ms var(--u-ease) both;
+}
+
+@keyframes ui-term-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes ui-term-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
 
 /* narrow: the pane's own width decides (a container query), so a .fit wrapper or a phone panel never
    slices a column: the test counts go first, then the branch and the repo's parent folder
    (the prompt reads ~/api) */
 @container ui-term (max-width: 379px) {
-  .ui-term .ui-term__n { display: none; }
-  .ui-term .ui-term__bar { width: 80px; }
+  .ui-term .ui-term__n {
+    display: none;
+  }
+
+  .ui-term .ui-term__bar {
+    width: 80px;
+  }
 }
+
 @container ui-term (max-width: 299px) {
-  .ui-term .ui-term__branch, .ui-term .ui-term__up { display: none; }
-  .ui-term .ui-term__t { width: 44px; }
-  .ui-term .ui-term__path { flex: 1 1 0; }
-  .ui-term .ui-term__ln { padding: 0 12px; }
-  .ui-term .ui-term__key { width: 80px; }
+  .ui-term .ui-term__branch, .ui-term .ui-term__up {
+    display: none;
+  }
+
+  .ui-term .ui-term__t {
+    width: 44px;
+  }
+
+  .ui-term .ui-term__path {
+    flex: 1 1 0;
+  }
+
+  .ui-term .ui-term__ln {
+    padding: 0 12px;
+  }
+
+  .ui-term .ui-term__key {
+    width: 80px;
+  }
 }
+
 /* phone: the pane takes the panel's width (cards.css); the queries above lay it out */
-@media (max-width: 639px) { .ui-term { width: 100%; } }
+@media (max-width: 639px) {
+  .ui-term {
+    width: 100%;
+  }
+}

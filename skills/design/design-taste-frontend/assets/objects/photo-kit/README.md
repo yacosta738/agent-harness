@@ -4,11 +4,11 @@ A photograph printed whole by a shader in the page's ink on its own sheet: a hal
 or a dither. Hover (a tap on a phone) shows the photograph itself under the print. A print is one
 crafted moment on a page, never the way a page shows its photographs.
 
-| Object | Looks like | Hover |
-|---|---|---|
-| `photo-halftone` | a one-ink halftone: round dots on a 45° screen, clean paper in the light, solid ink in the deepest shadow | a loupe (round lens, hairline rim, soft shadow) shows the photograph in its own colours |
-| `photo-engraving` | an engraved plate: diagonal lines that swell in shadow and bend over the forms, over a light wash of the photograph's colour | the lines part around the cursor and the photograph shows through |
-| `photo-dither` | a three-colour grain: the photograph's deepest and most colourful colours on the paper | the photograph develops through the grain in a soft circle |
+| Object            | Looks like                                                                                                                   | Hover                                                                                   |
+|-------------------|------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| `photo-halftone`  | a one-ink halftone: round dots on a 45° screen, clean paper in the light, solid ink in the deepest shadow                    | a loupe (round lens, hairline rim, soft shadow) shows the photograph in its own colours |
+| `photo-engraving` | an engraved plate: diagonal lines that swell in shadow and bend over the forms, over a light wash of the photograph's colour | the lines part around the cursor and the photograph shows through                       |
+| `photo-dither`    | a three-colour grain: the photograph's deepest and most colourful colours on the paper                                       | the photograph develops through the grain in a soft circle                              |
 
 Each folder's `demo.html` (served over http) shows it in the light, dark and colour palettes.
 `meta.json` lists its params, touch behaviour, fallback and cost.
@@ -80,15 +80,19 @@ line, "Photographs via ...", that opens the list). The client's own photograph n
 
 Before the first frame, while the canvas is released off screen, and whenever WebGL is missing, the
 shader fails to compile or link, or the photograph's host sends no CORS headers, the photograph
-itself shows, greyed into the palette: a still picture, never an empty frame. The runtime also refuses
-a shader that uses a GLSL ES reserved word (`flat`, `smooth`, `sample`, `filter`, `input`...) and shows
+itself shows, greyed into the palette: a still picture, never an empty frame. The runtime also
+refuses
+a shader that uses a GLSL ES reserved word (`flat`, `smooth`, `sample`, `filter`, `input`...) and
+shows
 the still, because a laptop's GPU rejects what CPU WebGL (SwiftShader) compiles. `glslLint(src)` and
 `photoShader(object)` in `photo.js` check a shader from Node.
 
 ## Cost
 
-One canvas and one WebGL context per print, paused off screen and with the tab hidden, released 1.5 s
-after it leaves the screen. At most 3 prints hold a context; a fourth waits (showing its still) until
+One canvas and one WebGL context per print, paused off screen and with the tab hidden, released 1.5
+s
+after it leaves the screen. At most 3 prints hold a context; a fourth waits (showing its still)
+until
 one leaves, and a frame scrolling away gives way to one coming in. Count them with the page's other
 WebGL effects (keep a page to 3 live contexts). The halftone and engraving render up to 2 canvas px
 per CSS px so dots and lines stay sharp; every print stays under 1.5 MP of canvas. Each pixel reads

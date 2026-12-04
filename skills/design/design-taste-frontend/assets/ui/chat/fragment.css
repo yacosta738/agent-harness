@@ -1,52 +1,241 @@
 /* chat: a customer asks, the assistant answers word by word with the sources it used */
 /* in a .to-edge wrapper the body grows to fill it, so the input always sits past the panel's edge */
-.ui-chat { width: 400px; overflow: hidden; display: flex; flex-direction: column; }
-.ui-chat > .ui-head, .ui-chat__input { flex: none; }
-.ui-chat .ui-head .ui-agent { width: 20px; height: 20px; }
-.ui-chat__online { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--u-muted); }
+.ui-chat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 400px;
+}
+
+.ui-chat > .ui-head, .ui-chat__input {
+  flex: none;
+}
+
+.ui-chat .ui-head .ui-agent {
+  height: 20px;
+  width: 20px;
+}
+
+.ui-chat__online {
+  align-items: center;
+  color: var(--u-muted);
+  display: inline-flex;
+  font-size: 13px;
+  gap: 5px;
+}
+
 /* a quiet ink dot, as every status in the kit: no off-palette green */
-.ui-chat__online::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.7; }
-.ui-chat__tool { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; color: var(--u-muted); }
+.ui-chat__online::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 6px;
+  opacity: 0.7;
+  width: 6px;
+}
+
+.ui-chat__tool {
+  border-radius: 6px;
+  color: var(--u-muted);
+  display: grid;
+  height: 28px;
+  place-items: center;
+  width: 28px;
+}
+
 /* --chat-body sets the empty room above the input, so a placement can push the input past the panel's
    edge by a clear margin (cut on purpose) or keep it in view */
-.ui-chat__body { flex: 1 0 auto; display: grid; gap: 12px; padding: 12px 16px 16px; min-height: var(--chat-body, 216px); align-content: start; }
-.ui-chat__day { justify-self: center; font-size: 13px; line-height: 16px; color: var(--u-muted); }
-.ui-msg { font-size: 13px; line-height: 20px; transition: opacity 260ms var(--u-ease), transform 360ms var(--u-ease); }
+.ui-chat__body {
+  align-content: start;
+  display: grid;
+  flex: 1 0 auto;
+  gap: 12px;
+  min-height: var(--chat-body, 216px);
+  padding: 12px 16px 16px;
+}
+
+.ui-chat__day {
+  color: var(--u-muted);
+  font-size: 13px;
+  justify-self: center;
+  line-height: 16px;
+}
+
+.ui-msg {
+  font-size: 13px;
+  line-height: 20px;
+  transition: opacity 260ms var(--u-ease), transform 360ms var(--u-ease);
+}
+
 .ui-msg--me {
-  justify-self: end; max-width: 280px; padding: 8px 12px; border-radius: 14px 14px 4px 14px;
-  background: var(--u-fill-2); color: var(--u-ink); box-shadow: inset 0 0 0 1px var(--u-line);
+  background: var(--u-fill-2);
+  border-radius: 14px 14px 4px 14px;
+  box-shadow: inset 0 0 0 1px var(--u-line);
+  color: var(--u-ink);
+  justify-self: end;
+  max-width: 280px;
+  padding: 8px 12px;
 }
-.ui-msg--bot { display: flex; gap: 10px; align-items: flex-start; max-width: 340px; }
-.ui-msg__av { width: 22px; height: 22px; margin-top: 1px; }
-.ui-msg__col { display: grid; gap: 10px; min-width: 0; color: var(--u-text-2); }
-.ui-msg--bot b { font-weight: 500; color: var(--u-ink); }
-.ui-msg.is-hidden { opacity: 0; transform: translateY(6px); }
-.ui-chat__srcs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.ui-msg--bot {
+  align-items: flex-start;
+  display: flex;
+  gap: 10px;
+  max-width: 340px;
+}
+
+.ui-msg__av {
+  height: 22px;
+  margin-top: 1px;
+  width: 22px;
+}
+
+.ui-msg__col {
+  color: var(--u-text-2);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ui-msg--bot b {
+  color: var(--u-ink);
+  font-weight: 500;
+}
+
+.ui-msg.is-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.ui-chat__srcs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .ui-chat__src {
-  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px 0 6px;
-  border-radius: 6px; font-size: 13px; font-weight: 500; line-height: 16px; color: var(--u-muted);
-  background: var(--u-bg); box-shadow: inset 0 0 0 1px var(--u-line-2);
+  align-items: center;
+  background: var(--u-bg);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--u-line-2);
+  color: var(--u-muted);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 6px;
+  height: 24px;
+  line-height: 16px;
+  padding: 0 8px 0 6px;
 }
-.ui-chat__src :is(.ui-icon, .ui-brand) { width: 13px; height: 13px; }
+
+.ui-chat__src :is(.ui-icon, .ui-brand) {
+  height: 13px;
+  width: 13px;
+}
+
 /* the answer's last sentence is written again in place: its words never drop below 72% ink */
-.ui-chat__w { transition: opacity 180ms var(--u-ease); }
-.ui-chat__w.is-off { opacity: 0.72; }
-.ui-chat__srcs.is-hidden { opacity: 0; }
-.ui-chat__src { transition: opacity 240ms var(--u-ease, ease), transform 240ms var(--u-ease, ease); }
-.ui-chat__src.is-wait { opacity: 0; transform: translateY(3px); }
-/* the typing dots: under the answer where its sources sit, only while the next words are on their way */
-.ui-msg__col { position: relative; }
-.ui-chat__typing { position: absolute; left: 0; bottom: 4px; display: flex; gap: 4px; opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
-.ui-chat__typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--u-muted, #6b6b6b); animation: ui-chat-dot 900ms ease-in-out infinite; }
-.ui-chat__typing i:nth-child(2) { animation-delay: 150ms; } .ui-chat__typing i:nth-child(3) { animation-delay: 300ms; }
-.ui-chat.is-typing .ui-chat__typing { opacity: 1; }
-@keyframes ui-chat-dot { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .ui-chat__typing { display: none; } }
-.ui-chat__srcs { transition: opacity 320ms var(--u-ease); }
-.ui-chat__input {
-  display: flex; align-items: center; gap: 8px; height: 40px; margin: 0 12px 12px; padding: 0 4px 0 12px;
-  border-radius: 10px; background: var(--u-fill); box-shadow: inset 0 0 0 1px var(--u-line-2);
-  font-size: 13px; color: var(--u-soft);
+.ui-chat__w {
+  transition: opacity 180ms var(--u-ease);
 }
-.ui-chat__ph { flex: 1; }
-.ui-chat__send { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--u-ink); color: var(--u-bg); }
+
+.ui-chat__w.is-off {
+  opacity: 0.72;
+}
+
+.ui-chat__srcs.is-hidden {
+  opacity: 0;
+}
+
+.ui-chat__src {
+  transition: opacity 240ms var(--u-ease, ease), transform 240ms var(--u-ease, ease);
+}
+
+.ui-chat__src.is-wait {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+/* the typing dots: under the answer where its sources sit, only while the next words are on their way */
+.ui-msg__col {
+  position: relative;
+}
+
+.ui-chat__typing {
+  bottom: 4px;
+  display: flex;
+  gap: 4px;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 160ms ease;
+}
+
+.ui-chat__typing i {
+  animation: ui-chat-dot 900ms ease-in-out infinite;
+  background: var(--u-muted, #6b6b6b);
+  border-radius: 50%;
+  height: 5px;
+  width: 5px;
+}
+
+.ui-chat__typing i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.ui-chat__typing i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.ui-chat.is-typing .ui-chat__typing {
+  opacity: 1;
+}
+
+@keyframes ui-chat-dot {
+  0%, 60%, 100% {
+    transform: none;
+    opacity: .45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-chat__typing {
+    display: none;
+  }
+}
+
+.ui-chat__srcs {
+  transition: opacity 320ms var(--u-ease);
+}
+
+.ui-chat__input {
+  align-items: center;
+  background: var(--u-fill);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--u-line-2);
+  color: var(--u-soft);
+  display: flex;
+  font-size: 13px;
+  gap: 8px;
+  height: 40px;
+  margin: 0 12px 12px;
+  padding: 0 4px 0 12px;
+}
+
+.ui-chat__ph {
+  flex: 1;
+}
+
+.ui-chat__send {
+  background: var(--u-ink);
+  border-radius: 7px;
+  color: var(--u-bg);
+  display: grid;
+  height: 30px;
+  place-items: center;
+  width: 30px;
+}

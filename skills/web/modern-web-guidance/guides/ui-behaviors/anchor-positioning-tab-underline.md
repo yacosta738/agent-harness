@@ -1,10 +1,16 @@
 # Anchor Positioning Tab Underline
 
-In a tab menu, provide a visual indicator showing users which tab is active by underlining the active tab item. With anchor positioning, you can create a smooth animation between the positions of the underline as the active tab changes. This does not work when changing the active tab loads a new web page.
+In a tab menu, provide a visual indicator showing users which tab is active by underlining the
+active tab item. With anchor positioning, you can create a smooth animation between the positions of
+the underline as the active tab changes. This does not work when changing the active tab loads a new
+web page.
 
-You can also use this effect to add an animated dot to indicate the active tab in a vertical tab bar.
+You can also use this effect to add an animated dot to indicate the active tab in a vertical tab
+bar.
 
-Create the underline using a `::before` pseudo-element on the `<ul>` that contains the `<li>` elements. **Using a pseudo-element is the preferred approach as it keeps the DOM clean and avoids adding extra elements for purely decorative effects.**
+Create the underline using a `::before` pseudo-element on the `<ul>` that contains the `<li>`
+elements. **Using a pseudo-element is the preferred approach as it keeps the DOM clean and avoids
+adding extra elements for purely decorative effects.**
 
 ```css
 ul::before {
@@ -13,7 +19,8 @@ ul::before {
 }
 ```
 
-Make the active list item an anchor by adding the `anchor-name` property, which has a value that starts with `--`.
+Make the active list item an anchor by adding the `anchor-name` property, which has a value that
+starts with `--`.
 
 ```css
 li.active {
@@ -22,7 +29,8 @@ li.active {
 }
 ```
 
-Tether the underline to the active item anchor with a `position-anchor` that matches the `anchor-name` on the anchor, and making it `position: absolute`.
+Tether the underline to the active item anchor with a `position-anchor` that matches the
+`anchor-name` on the anchor, and making it `position: absolute`.
 
 ```css
 ul::before {
@@ -32,7 +40,11 @@ ul::before {
 }
 ```
 
-Position the underline with logical insets and `anchor(self-start)` or `anchor(self-end)`. Unlike `start` and `end`, these keywords use the underline's own writing mode rather than its containing block's. This keeps the anchor sides consistent with the logical insets when an RTL tab list is inside an LTR page and no ancestor of the underline establishes a containing block within the RTL section.
+Position the underline with logical insets and `anchor(self-start)` or `anchor(self-end)`. Unlike
+`start` and `end`, these keywords use the underline's own writing mode rather than its containing
+block's. This keeps the anchor sides consistent with the logical insets when an RTL tab list is
+inside an LTR page and no ancestor of the underline establishes a containing block within the RTL
+section.
 
 ```css
 ul::before {
@@ -44,7 +56,8 @@ ul::before {
 }
 ```
 
-Draw the underline with a border. DO NOT use a background or `box-shadow`: forced colors mode removes both, leaving no indicator.
+Draw the underline with a border. DO NOT use a background or `box-shadow`: forced colors mode
+removes both, leaving no indicator.
 
 ```css
 ul::before {
@@ -64,7 +77,8 @@ ul::before {
 }
 ```
 
-This is only a visual indicator, and must not be a replacement for setting the appropriate `aria-current="page"` or `aria-selected` aria values.
+This is only a visual indicator, and must not be a replacement for setting the appropriate
+`aria-current="page"` or `aria-selected` aria values.
 
 ```html
 <!-- MANDATORY: Provide explicit assistive technology state alongside the visual tab underline -->
@@ -84,10 +98,13 @@ This is only a visual indicator, and must not be a replacement for setting the a
 
 ### Anchor positioning
 
-Baseline status for the css.types.anchor capability: Newly available. It's been Baseline since 2026-01-13.
-Supported by: Chrome 125 (May 2024), Edge 125 (May 2024), Firefox 147 (Jan 2026), and Safari 26 (Sep 2025).
+Baseline status for the css.types.anchor capability: Newly available. It's been Baseline since
+2026-01-13.
+Supported by: Chrome 125 (May 2024), Edge 125 (May 2024), Firefox 147 (Jan 2026), and Safari 26 (Sep
+2025).
 
-If the browser lacks the anchor positioning used here, hide the pseudo-element and draw a static `border-block-end` on the active tab. The border follows the tab's writing mode.
+If the browser lacks the anchor positioning used here, hide the pseudo-element and draw a static
+`border-block-end` on the active tab. The border follows the tab's writing mode.
 
 ```css
 @supports not (position-anchor: --active) {
@@ -108,4 +125,5 @@ Browser support for Anchor positioning animations and transitions: Limited avail
 Supported by: Chrome 125 (May 2024), Edge 125 (May 2024), and Safari 26 (Sep 2025).
 Unsupported in: Firefox.
 
-If the browser can position the underline but cannot transition `anchor()` values, keep the anchored underline. It moves directly to the new active tab when selection changes.
+If the browser can position the underline but cannot transition `anchor()` values, keep the anchored
+underline. It moves directly to the new active tab when selection changes.

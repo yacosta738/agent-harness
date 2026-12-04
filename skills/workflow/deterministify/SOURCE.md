@@ -1,7 +1,9 @@
 # Fuente
 
 -
+
 Origen: https://github.com/CodelyTV/agent-harness/tree/4ed0d10b27cbb89bb2d39188f3d7f6771ced653c/.agents/skills/deterministify
+
 - Revisión: `4ed0d10b27cbb89bb2d39188f3d7f6771ced653c`
 - Licencia: MIT, según los metadatos upstream de `SKILL.md`. El snapshot upstream no contiene un
   archivo `LICENSE` separado.

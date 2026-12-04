@@ -12,7 +12,8 @@
 */
 
 export const VERSION = '1.0.0';
-const HAS_DOM = typeof window !== 'undefined' && typeof document !== 'undefined';
+const HAS_DOM = typeof window !== 'undefined' && typeof document
+    !== 'undefined';
 
 export const config = {
   maxDpr: 1.75,        // device-pixel-ratio cap for shader canvases (crisp effects may pass their own)
@@ -27,23 +28,37 @@ export const config = {
 /* ------------------------------------------------------------------ colour (OKLab) */
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const toLin = v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-const toGam = v => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
+const toLin = v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055,
+    2.4));
+const toGam = v => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4)
+    - 0.055);
 
 function hexToRgb(hex) {
   let h = String(hex).trim().replace(/^#/, '');
-  if (h.length === 3 || h.length === 4) h = h.split('').map(c => c + c).join('');
+  if (h.length === 3 || h.length === 4) {
+    h = h.split('').map(c => c + c).join(
+        '');
+  }
   const n = parseInt(h.slice(0, 6), 16);
-  if (!Number.isFinite(n)) throw new Error(`fx: not a hex colour: ${hex}`);
+  if (!Number.isFinite(n)) {
+    throw new Error(`fx: not a hex colour: ${hex}`);
+  }
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
+
 function rgbToHex(c) {
-  return '#' + c.slice(0, 3).map(v => Math.round(clamp(v, 0, 1) * 255).toString(16).padStart(2, '0')).join('');
+  return '#' + c.slice(0, 3).map(
+      v => Math.round(clamp(v, 0, 1) * 255).toString(16).padStart(2, '0')).join(
+      '');
 }
+
 function toRgb(c) {
-  if (Array.isArray(c) || ArrayBuffer.isView(c)) return [c[0], c[1], c[2]];
+  if (Array.isArray(c) || ArrayBuffer.isView(c)) {
+    return [c[0], c[1], c[2]];
+  }
   return hexToRgb(c);
 }
+
 function rgbToLab(rgb) {
   const [r, g, b] = rgb.map(toLin);
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
@@ -55,6 +70,7 @@ function rgbToLab(rgb) {
     0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
   ];
 }
+
 function labToLinear([L, a, b]) {
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
@@ -65,7 +81,9 @@ function labToLinear([L, a, b]) {
     -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
   ];
 }
+
 const inGamut = lin => lin.every(v => v >= -1e-4 && v <= 1 + 1e-4);
+
 // OKLab -> sRGB 0..1, keeping lightness and hue and reducing chroma until it fits the gamut
 function labToRgb(lab) {
   let lin = labToLinear(lab);
@@ -74,22 +92,31 @@ function labToRgb(lab) {
     let lo = 0, hi = 1;
     for (let i = 0; i < 18; i++) {
       const k = (lo + hi) / 2;
-      if (inGamut(labToLinear([L, a * k, b * k]))) lo = k; else hi = k;
+      if (inGamut(labToLinear([L, a * k, b * k]))) {
+        lo = k;
+      } else {
+        hi = k;
+      }
     }
     lin = labToLinear([L, a * lo, b * lo]);
   }
   return lin.map(v => toGam(clamp(v, 0, 1)));
 }
+
 const lab = c => rgbToLab(toRgb(c));
 const fromLab = L => rgbToHex(labToRgb(L));
+
 function lch(c) {
   const [L, a, b] = lab(c);
-  return [L, Math.hypot(a, b), ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360];
+  return [L, Math.hypot(a, b),
+    ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360];
 }
+
 function fromLch([L, C, h]) {
   const r = (h * Math.PI) / 180;
   return fromLab([L, C * Math.cos(r), C * Math.sin(r)]);
 }
+
 function relLum(c) {
   const [r, g, b] = toRgb(c).map(toLin);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -117,14 +144,16 @@ export const color = {
     const [L, a, b] = lab(c);
     return fromLab([clamp(L + d, 0, 1), a, b]);
   },
-  darken(c, d = 0.08) { return color.lighten(c, -d); },
+  darken(c, d = 0.08) {
+    return color.lighten(c, -d);
+  },
   /** multiply OKLCH chroma */
   saturate(c, k = 1.2) {
     const [L, C, h] = lch(c);
     return fromLch([L, C * k, h]);
   },
   /** OKLCH adjust: l adds lightness, c multiplies chroma, h adds hue degrees */
-  adjust(c, { l = 0, c: ck = 1, h = 0 } = {}) {
+  adjust(c, {l = 0, c: ck = 1, h = 0} = {}) {
     const [L, C, H] = lch(c);
     return fromLch([clamp(L + l, 0, 1), C * ck, (H + h + 360) % 360]);
   },
@@ -144,13 +173,17 @@ export const color = {
   /** shortest hue distance in degrees; 0 when either colour is near grey */
   hueDistance(a, b) {
     const A = lch(a), B = lch(b);
-    if (A[1] < 0.03 || B[1] < 0.03) return 0;
+    if (A[1] < 0.03 || B[1] < 0.03) {
+      return 0;
+    }
     const d = Math.abs(A[2] - B[2]) % 360;
     return d > 180 ? 360 - d : d;
   },
   /** the candidate with the best contrast on bg */
   readable(bg, ...candidates) {
-    return candidates.reduce((best, c) => (color.contrast(bg, c) > color.contrast(bg, best) ? c : best));
+    return candidates.reduce(
+        (best, c) => (color.contrast(bg, c) > color.contrast(bg, best) ? c
+            : best));
   },
   /** shader-ready vectors */
   vec3: c => toRgb(c),
@@ -159,13 +192,21 @@ export const color = {
 
 /* ------------------------------------------------------------------ palette */
 
-const DEFAULT_PALETTE = { bg: '#ffffff', surface: '#f4f4f4', ink: '#111111', muted: '#6b6b6b', accent: '#1a4be0', accentInk: '#ffffff' };
+const DEFAULT_PALETTE = {
+  bg: '#ffffff',
+  surface: '#f4f4f4',
+  ink: '#111111',
+  muted: '#6b6b6b',
+  accent: '#1a4be0',
+  accentInk: '#ffffff'
+};
 
 /** fill a partial palette; accepts accentInk or accent-ink */
 export function normalizePalette(p) {
   p = p || {};
   const bg = color.hex(p.bg || p.paper || DEFAULT_PALETTE.bg);
-  const ink = color.hex(p.ink || p.text || (color.isDark(bg) ? '#f2f2f2' : '#111111'));
+  const ink = color.hex(
+      p.ink || p.text || (color.isDark(bg) ? '#f2f2f2' : '#111111'));
   return {
     bg,
     surface: color.hex(p.surface || color.mix(bg, ink, 0.05)),
@@ -179,17 +220,27 @@ export function normalizePalette(p) {
 /** 'light' | 'dark' | 'colour' from the background */
 export function paletteKind(p) {
   const [L, C] = lch(normalizePalette(p).bg);
-  if (C > 0.07) return 'colour';
+  if (C > 0.07) {
+    return 'colour';
+  }
   return L < 0.55 ? 'dark' : 'light';
 }
 
 let probe = null;
+
 function cssToHex(value) {
   value = (value || '').trim();
-  if (!value) return null;
-  if (/^#[0-9a-f]{3,8}$/i.test(value)) return color.hex(value);
-  if (!HAS_DOM) return null;
-  probe = probe || document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  if (!value) {
+    return null;
+  }
+  if (/^#[0-9a-f]{3,8}$/i.test(value)) {
+    return color.hex(value);
+  }
+  if (!HAS_DOM) {
+    return null;
+  }
+  probe = probe || document.createElement('canvas').getContext('2d',
+      {willReadFrequently: true});
   probe.canvas.width = probe.canvas.height = 1;
   probe.clearRect(0, 0, 1, 1);
   probe.fillStyle = '#000';
@@ -201,12 +252,16 @@ function cssToHex(value) {
 
 /** read the palette from CSS custom properties on (or inherited by) el */
 export function readPalette(el) {
-  if (!HAS_DOM) return normalizePalette();
+  if (!HAS_DOM) {
+    return normalizePalette();
+  }
   const cs = getComputedStyle(el || document.documentElement);
   const get = (...names) => {
     for (const n of names) {
       const v = cssToHex(cs.getPropertyValue(n));
-      if (v) return v;
+      if (v) {
+        return v;
+      }
     }
     return undefined;
   };
@@ -223,11 +278,18 @@ export function readPalette(el) {
 /* ------------------------------------------------------------------ random */
 
 export function hashSeed(s) {
-  if (typeof s === 'number' && Number.isFinite(s)) return Math.abs(Math.floor(s)) % 10000;
+  if (typeof s === 'number' && Number.isFinite(s)) {
+    return Math.abs(
+        Math.floor(s)) % 10000;
+  }
   let h = 2166136261;
-  for (const ch of String(s ?? '')) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  for (const ch of String(s ?? '')) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
   return (h >>> 0) % 10000;
 }
+
 /** seeded random 0..1 (mulberry32) */
 export function rng(seed) {
   let a = (hashSeed(seed) * 2654435761) >>> 0 || 1;
@@ -246,11 +308,21 @@ export function rng(seed) {
 export function resolveParams(schema, given) {
   const out = {};
   for (const [k, d] of Object.entries(schema || {})) {
-    let v = given && given[k] != null && given[k] !== '' ? Number(given[k]) : d.default;
-    if (!Number.isFinite(v)) v = d.default;
-    if (d.min != null) v = Math.max(d.min, v);
-    if (d.max != null) v = Math.min(d.max, v);
-    if (d.step) v = Math.round((v - (d.min || 0)) / d.step) * d.step + (d.min || 0);
+    let v = given && given[k] != null && given[k] !== '' ? Number(given[k])
+        : d.default;
+    if (!Number.isFinite(v)) {
+      v = d.default;
+    }
+    if (d.min != null) {
+      v = Math.max(d.min, v);
+    }
+    if (d.max != null) {
+      v = Math.min(d.max, v);
+    }
+    if (d.step) {
+      v = Math.round((v - (d.min || 0)) / d.step) * d.step + (d.min
+          || 0);
+    }
     out[k] = +v.toFixed(6);
   }
   return out;
@@ -263,17 +335,28 @@ export function resolveParams(schema, given) {
   side) and the effect's own focal point. A page that puts text on the effect (the closing call to
   action, hero text over a frame) sets calmX/calmY to where the text is, and the seed leaves them.
 */
-const CALM_SPOTS = [[0.18, 0.78], [0.82, 0.78], [0.18, 0.22], [0.82, 0.22], [0.5, 0.85], [0.5, 0.15], [0.12, 0.5], [0.88, 0.5], [0.5, 0.5]];
+const CALM_SPOTS = [[0.18, 0.78], [0.82, 0.78], [0.18, 0.22], [0.82, 0.22],
+  [0.5, 0.85], [0.5, 0.15], [0.12, 0.5], [0.88, 0.5], [0.5, 0.5]];
 const FOCAL = {
-  orbX: [0.3, 0.7], orbY: [0.35, 0.65], originX: [0.05, 0.95], x: [0.25, 0.75], splitX: [0.25, 0.75], splitY: [0.3, 0.7],
+  orbX: [0.3, 0.7],
+  orbY: [0.35, 0.65],
+  originX: [0.05, 0.95],
+  x: [0.25, 0.75],
+  splitX: [0.25, 0.75],
+  splitY: [0.3, 0.7],
 };
 const FOCAL_BY_ID = {
-  ridgeline: { focus: [0.4, 0.6] }, 'gradient-mesh': { angle: [-60, 60] }, 'silk-folds': { angle: [-60, 60] },
-  'line-engraving': { angle: [0, 180] }, 'halftone-screen': { angle: [15, 75] }, 'painterly-landscape': { horizon: [0.4, 0.5], hillY: [0.04, 0.22] },
+  ridgeline: {focus: [0.4, 0.6]},
+  'gradient-mesh': {angle: [-60, 60]},
+  'silk-folds': {angle: [-60, 60]},
+  'line-engraving': {angle: [0, 180]},
+  'halftone-screen': {angle: [15, 75]},
+  'painterly-landscape': {horizon: [0.4, 0.5], hillY: [0.04, 0.22]},
 };
+
 export function compose(effect, given, seed) {
   const schema = effect.params || {};
-  const g = { ...(given || {}) };
+  const g = {...(given || {})};
   const has = k => g[k] != null && g[k] !== '';
   const r = rng(`compose:${effect.id}:${seed}`);
   if (schema.calmX && schema.calmY && !has('calmX') && !has('calmY')) {
@@ -281,9 +364,11 @@ export function compose(effect, given, seed) {
     g.calmX = Math.min(1, Math.max(0, x + (r() - 0.5) * 0.08));
     g.calmY = Math.min(1, Math.max(0, y + (r() - 0.5) * 0.08));
   }
-  const focal = { ...FOCAL, ...(FOCAL_BY_ID[effect.id] || {}) };
+  const focal = {...FOCAL, ...(FOCAL_BY_ID[effect.id] || {})};
   for (const [k, [lo, hi]] of Object.entries(focal)) {
-    if (schema[k] && !has(k)) g[k] = lo + r() * (hi - lo);
+    if (schema[k] && !has(k)) {
+      g[k] = lo + r() * (hi - lo);
+    }
   }
   return g;
 }
@@ -292,40 +377,59 @@ export function compose(effect, given, seed) {
 
 /** an SVG film-grain tile as a CSS url(), for pages and fallbacks */
 export function grainCSS(opacity = 0.08, frequency = 0.85) {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${frequency}' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 ${opacity * 2.2} 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>`;
-  return `url("data:image/svg+xml,${svg.replace(/"/g, "'").replace(/</g, '%3C').replace(/>/g, '%3E').replace(/ /g, '%20')}")`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${frequency}' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 ${opacity
+  * 2.2} 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>`;
+  return `url("data:image/svg+xml,${svg.replace(/"/g, "'").replace(/</g,
+      '%3C').replace(/>/g, '%3E').replace(/ /g, '%20')}")`;
 }
 
 /** a calm CSS stand-in drawn from the palette, used when WebGL is missing */
-export function fallbackCSS(palette, { at = '78% 18%', tint = 0.32 } = {}) {
+export function fallbackCSS(palette, {at = '78% 18%', tint = 0.32} = {}) {
   const p = normalizePalette(palette);
   const a = color.mix(p.bg, p.accent, tint);
   const b = color.mix(p.bg, p.ink, color.isDark(p.bg) ? 0.1 : 0.06);
-  return `${grainCSS(color.isDark(p.bg) ? 0.05 : 0.07)}, radial-gradient(70% 90% at ${at}, ${a}, transparent 72%), radial-gradient(80% 100% at 12% 96%, ${b}, transparent 70%), ${p.bg}`;
+  return `${grainCSS(color.isDark(p.bg) ? 0.05
+      : 0.07)}, radial-gradient(70% 90% at ${at}, ${a}, transparent 72%), radial-gradient(80% 100% at 12% 96%, ${b}, transparent 70%), ${p.bg}`;
 }
 
 /* ------------------------------------------------------------------ lifecycle */
 
 const lifecycles = new Set();
-const reducedQuery = HAS_DOM && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+const reducedQuery = HAS_DOM && window.matchMedia ? window.matchMedia(
+    '(prefers-reduced-motion: reduce)') : null;
 
 /**
-  Runs draw(t, dt) on animation frames while el is on screen, the tab is visible, nothing paused it
-  and motion is allowed. Under prefers-reduced-motion (or a frozen config.clock) it draws one still
-  frame at `still` seconds. Use it for canvas-2D or DOM effects; fx.shader uses it internally.
-*/
-export function lifecycle(el, { draw, still = 3, fps = 60, rootMargin = '12% 0px', onShow, onHide, idle } = {}) {
-  if (!HAS_DOM) throw new Error('fx.lifecycle needs a browser');
-  let userPaused = false, inView = false, destroyed = false, raf = 0, last = 0, sinceDraw = 1e9, t = 0;
+ Runs draw(t, dt) on animation frames while el is on screen, the tab is visible, nothing paused it
+ and motion is allowed. Under prefers-reduced-motion (or a frozen config.clock) it draws one still
+ frame at `still` seconds. Use it for canvas-2D or DOM effects; fx.shader uses it internally.
+ */
+export function lifecycle(el, {
+  draw,
+  still = 3,
+  fps = 60,
+  rootMargin = '12% 0px',
+  onShow,
+  onHide,
+  idle
+} = {}) {
+  if (!HAS_DOM) {
+    throw new Error('fx.lifecycle needs a browser');
+  }
+  let userPaused = false, inView = false, destroyed = false, raf = 0, last = 0,
+      sinceDraw = 1e9, t = 0;
   const reduced = () => !!(reducedQuery && reducedQuery.matches);
-  const now = () => (config.clock != null ? +config.clock : reduced() ? still : t);
+  const now = () => (config.clock != null ? +config.clock : reduced() ? still
+      : t);
   // idle(): true while there is nothing to animate (a shader showing its CSS fallback), so no frames run
-  const running = () => !destroyed && !userPaused && inView && !document.hidden && config.clock == null && !reduced() && !(idle && idle());
+  const running = () => !destroyed && !userPaused && inView && !document.hidden
+      && config.clock == null && !reduced() && !(idle && idle());
   const minGap = 1 / Math.max(1, fps) - 0.004;
 
   function loop(ts) {
     raf = 0;
-    if (!running()) return;
+    if (!running()) {
+      return;
+    }
     const dt = last ? Math.min((ts - last) / 1000, 0.1) : 0;
     last = ts;
     t += dt;
@@ -336,43 +440,81 @@ export function lifecycle(el, { draw, still = 3, fps = 60, rootMargin = '12% 0px
     }
     raf = requestAnimationFrame(loop);
   }
+
   function sync() {
-    if (destroyed) return;
+    if (destroyed) {
+      return;
+    }
     if (running()) {
-      if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
+      if (!raf) {
+        last = 0;
+        raf = requestAnimationFrame(loop);
+      }
     } else {
-      if (raf) { cancelAnimationFrame(raf); raf = 0; }
-      if (inView && !document.hidden) draw(now(), 0);
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      if (inView && !document.hidden) {
+        draw(now(), 0);
+      }
     }
   }
+
   const io = new IntersectionObserver(entries => {
     const e = entries[entries.length - 1];
     const was = inView;
     inView = e.isIntersecting;
-    if (inView && !was && onShow) onShow();
-    if (!inView && was && onHide) onHide();
+    if (inView && !was && onShow) {
+      onShow();
+    }
+    if (!inView && was && onHide) {
+      onHide();
+    }
     sync();
-  }, { rootMargin });
+  }, {rootMargin});
   io.observe(el);
   const onVis = () => sync();
   document.addEventListener('visibilitychange', onVis);
-  if (reducedQuery) reducedQuery.addEventListener?.('change', onVis);
+  if (reducedQuery) {
+    reducedQuery.addEventListener?.('change', onVis);
+  }
   const api = {
     sync,
-    pause() { userPaused = true; sync(); },
-    resume() { userPaused = false; sync(); },
-    redraw() { if (inView && !destroyed) draw(now(), 0); },
+    pause() {
+      userPaused = true;
+      sync();
+    },
+    resume() {
+      userPaused = false;
+      sync();
+    },
+    redraw() {
+      if (inView && !destroyed) {
+        draw(now(), 0);
+      }
+    },
     destroy() {
       destroyed = true;
-      if (raf) cancelAnimationFrame(raf);
+      if (raf) {
+        cancelAnimationFrame(raf);
+      }
       io.disconnect();
       document.removeEventListener('visibilitychange', onVis);
-      if (reducedQuery) reducedQuery.removeEventListener?.('change', onVis);
+      if (reducedQuery) {
+        reducedQuery.removeEventListener?.('change', onVis);
+      }
       lifecycles.delete(api);
     },
-    get time() { return now(); },
-    get visible() { return inView; },
-    get running() { return running(); },
+    get time() {
+      return now();
+    },
+    get visible() {
+      return inView;
+    },
+    get running() {
+      return running();
+    },
   };
   lifecycles.add(api);
   return api;
@@ -381,7 +523,9 @@ export function lifecycle(el, { draw, still = 3, fps = 60, rootMargin = '12% 0px
 /** freeze every effect at time t (seconds); null lets them run again */
 export function setClock(t) {
   config.clock = t == null || t === '' ? null : +t;
-  for (const l of lifecycles) l.sync();
+  for (const l of lifecycles) {
+    l.sync();
+  }
 }
 
 /* ------------------------------------------------------------------ GLSL library */
@@ -492,15 +636,21 @@ float fx_calm(vec2 uv, vec2 at, float r) {
 `;
 
 function glslType(v) {
-  if (typeof v === 'number' || typeof v === 'boolean') return 'float';
+  if (typeof v === 'number' || typeof v === 'boolean') {
+    return 'float';
+  }
   const n = v && v.length;
-  if (n >= 1 && n <= 4) return ['float', 'vec2', 'vec3', 'vec4'][n - 1];
-  throw new Error('fx: uniform values must be numbers or arrays of 2 to 4 numbers');
+  if (n >= 1 && n <= 4) {
+    return ['float', 'vec2', 'vec3', 'vec4'][n - 1];
+  }
+  throw new Error(
+      'fx: uniform values must be numbers or arrays of 2 to 4 numbers');
 }
 
 const VERT2 = '#version 300 es\nin vec2 a_pos;\nvoid main() { gl_Position = vec4(a_pos, 0.0, 1.0); }';
 const VERT1 = 'attribute vec2 a_pos;\nvoid main() { gl_Position = vec4(a_pos, 0.0, 1.0); }';
-const BASE_UNIFORMS = ['u_time', 'u_res', 'u_seed', 'u_dpr', 'u_mouse', 'u_c0', 'u_c1', 'u_c2', 'u_c3', 'u_c4', 'u_c5'];
+const BASE_UNIFORMS = ['u_time', 'u_res', 'u_seed', 'u_dpr', 'u_mouse', 'u_c0',
+  'u_c1', 'u_c2', 'u_c3', 'u_c4', 'u_c5'];
 const PALETTE_KEYS = ['bg', 'surface', 'ink', 'muted', 'accent', 'accentInk'];
 
 function head(gl2, paramKeys, custom) {
@@ -508,8 +658,13 @@ function head(gl2, paramKeys, custom) {
   s += '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
   s += 'uniform float u_time;\nuniform vec2 u_res;\nuniform float u_seed;\nuniform float u_dpr;\nuniform vec3 u_mouse;\n';
   s += 'uniform vec3 u_c0, u_c1, u_c2, u_c3, u_c4, u_c5;\n';
-  for (const k of paramKeys) s += `uniform float u_${k};\n`;
-  for (const [k, v] of Object.entries(custom)) s += `uniform ${glslType(v)} ${k};\n`;
+  for (const k of paramKeys) {
+    s += `uniform float u_${k};\n`;
+  }
+  for (const [k, v] of Object.entries(custom)) {
+    s += `uniform ${glslType(
+        v)} ${k};\n`;
+  }
   return s;
 }
 
@@ -527,13 +682,20 @@ function compile(gl, type, src, label) {
 
 // true when this browser can make a WebGL context at all (checked once, the probe context is freed)
 let webglProbe = null;
+
 function HAS_WEBGL() {
   if (webglProbe == null) {
     webglProbe = false;
     try {
-      const g = window.WebGLRenderingContext && (document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'));
-      if (g) { webglProbe = true; g.getExtension('WEBGL_lose_context')?.loseContext(); }
-    } catch (_) { /* no WebGL */ }
+      const g = window.WebGLRenderingContext && (document.createElement(
+          'canvas').getContext('webgl2') || document.createElement(
+          'canvas').getContext('webgl'));
+      if (g) {
+        webglProbe = true;
+        g.getExtension('WEBGL_lose_context')?.loseContext();
+      }
+    } catch (_) { /* no WebGL */
+    }
   }
   return webglProbe;
 }
@@ -544,32 +706,60 @@ function HAS_WEBGL() {
 // more than the cap. A gallery or lab that shows many at once sets window.__tpGlMax before the scripts load.
 const tpHeld = () => (typeof window !== 'undefined' && window.__tpGl) || 0;
 const tpMax = () => (typeof window !== 'undefined' && window.__tpGlMax) || 4;
-const tpAdd = n => { if (typeof window !== 'undefined') window.__tpGl = Math.max(0, tpHeld() + n); };
+const tpAdd = n => {
+  if (typeof window !== 'undefined') {
+    window.__tpGl = Math.max(0, tpHeld() + n);
+  }
+};
+
 class LiveSet extends Set {
-  add(x) { if (!this.has(x)) tpAdd(1); return super.add(x); }
-  delete(x) { const r = super.delete(x); if (r) tpAdd(-1); return r; }
-  clear() { tpAdd(-this.size); super.clear(); }
+  add(x) {
+    if (!this.has(x)) {
+      tpAdd(1);
+    }
+    return super.add(x);
+  }
+
+  delete(x) {
+    const r = super.delete(x);
+    if (r) {
+      tpAdd(-1);
+    }
+    return r;
+  }
+
+  clear() {
+    tpAdd(-this.size);
+    super.clear();
+  }
 }
+
 const liveGL = new LiveSet();
 // the contexts effects may hold now: config.maxLive, less what the page's other users (a scene, an object, a moment) hold
-const glCap = () => Math.min(config.maxLive, tpMax() - Math.max(0, tpHeld() - liveGL.size));
+const glCap = () => Math.min(config.maxLive,
+    tpMax() - Math.max(0, tpHeld() - liveGL.size));
 // room: contexts about to be made. Freeing idle ones before a new context is made keeps the page under
 // the browser's own limit (about 16), which otherwise drops the oldest context with a console warning.
 function enforceBudget(self, room = 0) {
-  if (liveGL.size + room <= glCap()) return;
-  const idle = [...liveGL].filter(i => i !== self && !i.visible).sort((a, b) => a.seen - b.seen);
+  if (liveGL.size + room <= glCap()) {
+    return;
+  }
+  const idle = [...liveGL].filter(i => i !== self && !i.visible).sort(
+      (a, b) => a.seen - b.seen);
   for (const i of idle) {
-    if (liveGL.size + room <= glCap()) break;
+    if (liveGL.size + room <= glCap()) {
+      break;
+    }
     i.release();
   }
 }
 
 /**
-  For an effect that makes its own WebGL context (not through fx.shader): call this just before
-  creating it, so the context counts in the page's budget. holder = { seen, visible, release() }:
-  keep `seen` at performance.now() while drawing; release() frees the context when the budget needs
-  room and the holder is off screen. Returns done(), to call once the context is gone.
-*/
+ For an effect that makes its own WebGL context (not through fx.shader): call this just before
+ creating it, so the context counts in the page's budget. holder = { seen, visible, release() }:
+ keep `seen` at performance.now() while drawing; release() frees the context when the budget needs
+ room and the holder is off screen. Returns done(), to call once the context is gone.
+ */
 export function glBudget(holder) {
   enforceBudget(holder, 1);
   liveGL.add(holder);
@@ -579,10 +769,15 @@ export function glBudget(holder) {
 // returns true when it set the element's background colour itself
 function prepareHost(el, palette) {
   const cs = getComputedStyle(el);
-  if (cs.position === 'static') el.style.position = 'relative';
-  if (cs.isolation !== 'isolate') el.style.isolation = 'isolate';
+  if (cs.position === 'static') {
+    el.style.position = 'relative';
+  }
+  if (cs.isolation !== 'isolate') {
+    el.style.isolation = 'isolate';
+  }
   const bg = cs.backgroundColor;
-  if (el.dataset.fxOwnBg || !bg || bg === 'transparent' || /rgba\(.*,\s*0\)$/.test(bg)) {
+  if (el.dataset.fxOwnBg || !bg || bg === 'transparent'
+      || /rgba\(.*,\s*0\)$/.test(bg)) {
     el.style.backgroundColor = palette.bg;
     el.dataset.fxOwnBg = '1';
     return true;
@@ -591,26 +786,28 @@ function prepareHost(el, palette) {
 }
 
 /**
-  Mount a full-screen fragment shader on el.
-  spec = {
-    frag,              GLSL body (no version, precision or uniform lines; write fxColor)
-    schema, params,    the effect's params schema and the given values (u_<name> floats)
-    palette, seed,
-    uniforms(ctx),     optional: extra uniforms { u_name: number | [2..4 numbers] }, recomputed on
-                       set(), resize and palette change; ctx = { params, palette, seed, rng, dpr,
-                       width, height, kind, color }
-    fallback(ctx),     optional: CSS background used when WebGL is missing
-    still,             seconds used for the reduced-motion still frame (default 3)
-    fps,               frame cap (default 60)
-    maxDpr,            DPR cap (default config.maxDpr)
-    crisp,             true: never scale the canvas (pixel-exact effects), CSS pixelated upscaling
-    pointer,           true: track the pointer into u_mouse (xy canvas px, y up; z 0..1 hover)
-    alpha,             true: transparent canvas (premultiplied output)
-  }
-  Returns { destroy, pause, resume, set(params), setPalette(p), redraw, canvas, info }.
-*/
+ Mount a full-screen fragment shader on el.
+ spec = {
+ frag,              GLSL body (no version, precision or uniform lines; write fxColor)
+ schema, params,    the effect's params schema and the given values (u_<name> floats)
+ palette, seed,
+ uniforms(ctx),     optional: extra uniforms { u_name: number | [2..4 numbers] }, recomputed on
+ set(), resize and palette change; ctx = { params, palette, seed, rng, dpr,
+ width, height, kind, color }
+ fallback(ctx),     optional: CSS background used when WebGL is missing
+ still,             seconds used for the reduced-motion still frame (default 3)
+ fps,               frame cap (default 60)
+ maxDpr,            DPR cap (default config.maxDpr)
+ crisp,             true: never scale the canvas (pixel-exact effects), CSS pixelated upscaling
+ pointer,           true: track the pointer into u_mouse (xy canvas px, y up; z 0..1 hover)
+ alpha,             true: transparent canvas (premultiplied output)
+ }
+ Returns { destroy, pause, resume, set(params), setPalette(p), redraw, canvas, info }.
+ */
 export function shader(el, spec) {
-  if (!HAS_DOM) throw new Error('fx.shader needs a browser');
+  if (!HAS_DOM) {
+    throw new Error('fx.shader needs a browser');
+  }
   const schema = spec.schema || {};
   const paramKeys = Object.keys(schema);
   let params = resolveParams(schema, spec.params);
@@ -619,15 +816,30 @@ export function shader(el, spec) {
   const crisp = !!spec.crisp;
   const maxDpr = spec.maxDpr ?? config.maxDpr;
   // released: no WebGL context right now (before the element is first seen, or freed by the budget)
-  let canvas = null, gl = null, gl2 = false, prog = null, buf = null, locs = {}, lost = false, released = true;
-  let width = 0, height = 0, dpr = 1, scale = 1, dirty = true, shown = false, fallbackOn = false;
+  let canvas = null, gl = null, gl2 = false, prog = null, buf = null, locs = {},
+      lost = false, released = true;
+  let width = 0, height = 0, dpr = 1, scale = 1, dirty = true, shown = false,
+      fallbackOn = false;
   let custom = {};
   const mouse = [0, 0, 0], mouseTarget = [0, 0, 0];
-  const perf = { n: 0, sum: 0, warm: 0 };
+  const perf = {n: 0, sum: 0, warm: 0};
 
   const ownBg = prepareHost(el, palette);
-  const ctx = () => ({ params, palette, seed, rng: rng(seed), dpr: dpr * (crisp ? 1 : scale), width, height, kind: paletteKind(palette), color });
-  const computeCustom = () => { custom = spec.uniforms ? spec.uniforms(ctx()) || {} : {}; dirty = true; };
+  const ctx = () => ({
+    params,
+    palette,
+    seed,
+    rng: rng(seed),
+    dpr: dpr * (crisp ? 1 : scale),
+    width,
+    height,
+    kind: paletteKind(palette),
+    color
+  });
+  const computeCustom = () => {
+    custom = spec.uniforms ? spec.uniforms(ctx()) || {} : {};
+    dirty = true;
+  };
   computeCustom();
   const customKeys = Object.keys(custom);
 
@@ -644,37 +856,73 @@ export function shader(el, spec) {
     liveGL.delete(inst);
     if (gl && !gl.isContextLost()) {
       try {
-        if (prog) gl.deleteProgram(prog);
-        if (buf) gl.deleteBuffer(buf);
+        if (prog) {
+          gl.deleteProgram(prog);
+        }
+        if (buf) {
+          gl.deleteBuffer(buf);
+        }
         gl.getExtension('WEBGL_lose_context')?.loseContext();
-      } catch (_) { /* ignore */ }
+      } catch (_) { /* ignore */
+      }
     }
-    if (canvas) canvas.remove();
+    if (canvas) {
+      canvas.remove();
+    }
     canvas = gl = prog = buf = null;
     locs = {};
     shown = false;
   }
 
   function init() {
-    if (fallbackOn) return;
-    if (config.forceFallback) return useFallback('forced');
+    if (fallbackOn) {
+      return;
+    }
+    if (config.forceFallback) {
+      return useFallback('forced');
+    }
     enforceBudget(inst, 1);
-    if (liveGL.size + 1 > glCap()) return useFallback('gl-budget');   // the page already holds its WebGL contexts: the CSS fallback
+    if (liveGL.size + 1 > glCap()) {
+      return useFallback('gl-budget');
+    }   // the page already holds its WebGL contexts: the CSS fallback
     canvas = document.createElement('canvas');
     canvas.className = 'fx-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     Object.assign(canvas.style, {
-      position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block', zIndex: '-1',
-      pointerEvents: 'none', opacity: '0', transition: 'opacity .5s ease', borderRadius: 'inherit',
+      position: 'absolute',
+      inset: '0',
+      width: '100%',
+      height: '100%',
+      display: 'block',
+      zIndex: '-1',
+      pointerEvents: 'none',
+      opacity: '0',
+      transition: 'opacity .5s ease',
+      borderRadius: 'inherit',
       imageRendering: crisp ? 'pixelated' : 'auto',
     });
-    const attrs = { alpha: !!spec.alpha, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'default' };
+    const attrs = {
+      alpha: !!spec.alpha,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      premultipliedAlpha: true,
+      preserveDrawingBuffer: false,
+      powerPreference: 'default'
+    };
     gl = config.forceWebGL1 ? null : canvas.getContext('webgl2', attrs);
     gl2 = !!gl;
-    if (!gl) gl = canvas.getContext('webgl', attrs) || canvas.getContext('experimental-webgl', attrs);
-    if (!gl) { canvas = null; return useFallback('no-webgl'); }
+    if (!gl) {
+      gl = canvas.getContext('webgl', attrs) || canvas.getContext(
+          'experimental-webgl', attrs);
+    }
+    if (!gl) {
+      canvas = null;
+      return useFallback('no-webgl');
+    }
     try {
-      const fs = head(gl2, paramKeys, custom) + GLSL_LIB + '\n#line 1\n' + spec.frag;
+      const fs = head(gl2, paramKeys, custom) + GLSL_LIB + '\n#line 1\n'
+          + spec.frag;
       const v = compile(gl, gl.VERTEX_SHADER, gl2 ? VERT2 : VERT1, 'vertex');
       const f = compile(gl, gl.FRAGMENT_SHADER, fs, 'fragment');
       prog = gl.createProgram();
@@ -684,7 +932,11 @@ export function shader(el, spec) {
       gl.linkProgram(prog);
       gl.deleteShader(v);
       gl.deleteShader(f);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error('fx: link failed\n' + gl.getProgramInfoLog(prog));
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)
+          && !gl.isContextLost()) {
+        throw new Error(
+            'fx: link failed\n' + gl.getProgramInfoLog(prog));
+      }
     } catch (err) {
       console.error(err.message);
       teardown();
@@ -692,22 +944,33 @@ export function shader(el, spec) {
     }
     buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]),
+        gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    for (const n of [...BASE_UNIFORMS, ...paramKeys.map(k => 'u_' + k), ...customKeys]) locs[n] = gl.getUniformLocation(prog, n);
+    for (const n of [...BASE_UNIFORMS, ...paramKeys.map(k => 'u_' + k),
+      ...customKeys]) {
+      locs[n] = gl.getUniformLocation(prog, n);
+    }
     // a lost context (driver reset, or the browser's context limit) gets a fresh canvas when seen again
     const mine = canvas;
     canvas.addEventListener('webglcontextlost', e => {
       e.preventDefault();
-      if (canvas !== mine) return;
+      if (canvas !== mine) {
+        return;
+      }
       lost = true;
       setTimeout(() => {
-        if (canvas !== mine) return;
+        if (canvas !== mine) {
+          return;
+        }
         teardown();
         released = true;
         lost = false;
-        if (lc.visible) { init(); fit(true); }
+        if (lc.visible) {
+          init();
+          fit(true);
+        }
       }, 60);
     });
     el.insertBefore(canvas, el.firstChild);
@@ -720,73 +983,125 @@ export function shader(el, spec) {
 
   function setU(name, v) {
     const l = locs[name];
-    if (!l) return;
-    if (typeof v === 'number' || typeof v === 'boolean') gl.uniform1f(l, +v);
-    else if (v.length === 2) gl.uniform2f(l, v[0], v[1]);
-    else if (v.length === 3) gl.uniform3f(l, v[0], v[1], v[2]);
-    else if (v.length === 4) gl.uniform4f(l, v[0], v[1], v[2], v[3]);
+    if (!l) {
+      return;
+    }
+    if (typeof v === 'number' || typeof v === 'boolean') {
+      gl.uniform1f(l, +v);
+    } else if (v.length === 2) {
+      gl.uniform2f(l, v[0], v[1]);
+    } else if (v.length === 3) {
+      gl.uniform3f(l, v[0], v[1], v[2]);
+    } else if (v.length === 4) {
+      gl.uniform4f(l, v[0], v[1], v[2], v[3]);
+    }
   }
 
   function draw(t, dt) {
-    if (fallbackOn) return;
-    if (released) { if (!lc.visible) return; init(); fit(false); }
-    if (!gl || lost || !prog) return;
+    if (fallbackOn) {
+      return;
+    }
+    if (released) {
+      if (!lc.visible) {
+        return;
+      }
+      init();
+      fit(false);
+    }
+    if (!gl || lost || !prog) {
+      return;
+    }
     inst.seen = performance.now();
     if (spec.pointer && dt > 0) {
       const k = 1 - Math.exp(-dt * 7);
-      for (let i = 0; i < 3; i++) mouse[i] += (mouseTarget[i] - mouse[i]) * k;
+      for (let i = 0; i < 3; i++) {
+        mouse[i] += (mouseTarget[i] - mouse[i]) * k;
+      }
     }
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.useProgram(prog);
     if (dirty) {
       PALETTE_KEYS.forEach((k, i) => setU('u_c' + i, color.vec3(palette[k])));
-      for (const k of paramKeys) setU('u_' + k, params[k]);
-      for (const k of customKeys) if (custom[k] != null) setU(k, custom[k]);
+      for (const k of paramKeys) {
+        setU('u_' + k, params[k]);
+      }
+      for (const k of customKeys) {
+        if (custom[k] != null) {
+          setU(k, custom[k]);
+        }
+      }
       setU('u_seed', seed);
       dirty = false;
     }
     setU('u_time', t);
     setU('u_res', [canvas.width, canvas.height]);
     setU('u_dpr', dpr * (crisp ? 1 : scale));
-    setU('u_mouse', [mouse[0] * canvas.width, (1 - mouse[1]) * canvas.height, mouse[2]]);
+    setU('u_mouse',
+        [mouse[0] * canvas.width, (1 - mouse[1]) * canvas.height, mouse[2]]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!shown) { shown = true; canvas.style.opacity = '1'; }
-    if (config.adaptive && !crisp && dt > 0 && lc.running) adapt(dt);
+    if (!shown) {
+      shown = true;
+      canvas.style.opacity = '1';
+    }
+    if (config.adaptive && !crisp && dt > 0 && lc.running) {
+      adapt(dt);
+    }
   }
 
   function adapt(dt) {
-    if (perf.warm < 60) { perf.warm++; return; }
+    if (perf.warm < 60) {
+      perf.warm++;
+      return;
+    }
     perf.n++;
     perf.sum += dt;
-    if (perf.n < 90) return;
+    if (perf.n < 90) {
+      return;
+    }
     const avg = perf.sum / perf.n;
     perf.n = perf.sum = 0;
     // dt is the gap between draws, so a capped effect (fps 30: about 33 ms on an idle GPU) is slow only
     // when that gap clearly exceeds its own frame interval
-    const slow = Math.max(1 / 42, 1.4 / Math.min(60, Math.max(1, spec.fps ?? 60)));
-    if (avg > slow && scale > 0.55) { scale = Math.max(0.5, scale * 0.82); fit(false); }
+    const slow = Math.max(1 / 42,
+        1.4 / Math.min(60, Math.max(1, spec.fps ?? 60)));
+    if (avg > slow && scale > 0.55) {
+      scale = Math.max(0.5, scale * 0.82);
+      fit(false);
+    }
   }
 
   function fit(redraw) {
     if (fallbackOn) {
       // a fallback drawn in px (an orb, a ring) is rebuilt when the element changes size
       const fw = el.clientWidth, fh = el.clientHeight;
-      if (fw !== width || fh !== height) { width = fw; height = fh; useFallback(el.dataset.fxFallback || 'fallback'); }
+      if (fw !== width || fh !== height) {
+        width = fw;
+        height = fh;
+        useFallback(el.dataset.fxFallback || 'fallback');
+      }
       return;
     }
-    if (!canvas) return;
+    if (!canvas) {
+      return;
+    }
     const w = el.clientWidth, h = el.clientHeight;
-    width = w; height = h;
+    width = w;
+    height = h;
     dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     const s = crisp ? 1 : scale;
-    const W = Math.max(1, Math.round(w * dpr * s)), H = Math.max(1, Math.round(h * dpr * s));
+    const W = Math.max(1, Math.round(w * dpr * s)),
+        H = Math.max(1, Math.round(h * dpr * s));
     if (canvas.width !== W || canvas.height !== H) {
       canvas.width = W;
       canvas.height = H;
-      if (spec.uniforms) computeCustom();
+      if (spec.uniforms) {
+        computeCustom();
+      }
       dirty = true;
     }
-    if (redraw !== false) lc.redraw();
+    if (redraw !== false) {
+      lc.redraw();
+    }
   }
 
   const onMove = e => {
@@ -794,14 +1109,26 @@ export function shader(el, spec) {
     mouseTarget[0] = clamp((e.clientX - r.left) / r.width, 0, 1);
     mouseTarget[1] = clamp((e.clientY - r.top) / r.height, 0, 1);
     mouseTarget[2] = 1;
-    if (mouse[2] === 0) { mouse[0] = mouseTarget[0]; mouse[1] = mouseTarget[1]; }
+    if (mouse[2] === 0) {
+      mouse[0] = mouseTarget[0];
+      mouse[1] = mouseTarget[1];
+    }
   };
-  const onLeave = () => { mouseTarget[2] = 0; };
+  const onLeave = () => {
+    mouseTarget[2] = 0;
+  };
 
   const inst = {
     seen: 0,
-    get visible() { return lc.visible; },
-    release() { if (canvas && !released) { teardown(); released = true; } },
+    get visible() {
+      return lc.visible;
+    },
+    release() {
+      if (canvas && !released) {
+        teardown();
+        released = true;
+      }
+    },
   };
 
   const lc = lifecycle(el, {
@@ -809,18 +1136,26 @@ export function shader(el, spec) {
     still: spec.still ?? 3,
     fps: spec.fps ?? 60,
     idle: () => fallbackOn,
-    onShow() { inst.seen = performance.now(); if (released && !fallbackOn) { init(); fit(false); } },
+    onShow() {
+      inst.seen = performance.now();
+      if (released && !fallbackOn) {
+        init();
+        fit(false);
+      }
+    },
   });
 
   // the context is created when the element first comes near the viewport (lazy), so pages with many
   // effects never hold more contexts than they show; without WebGL the fallback applies at once
-  if (config.forceFallback || !HAS_WEBGL()) init();
+  if (config.forceFallback || !HAS_WEBGL()) {
+    init();
+  }
   const ro = new ResizeObserver(() => fit(true));
   ro.observe(el);
   fit(false);
   if (spec.pointer) {
-    el.addEventListener('pointermove', onMove, { passive: true });
-    el.addEventListener('pointerleave', onLeave, { passive: true });
+    el.addEventListener('pointermove', onMove, {passive: true});
+    el.addEventListener('pointerleave', onLeave, {passive: true});
   }
 
   return {
@@ -828,17 +1163,23 @@ export function shader(el, spec) {
     resume: () => lc.resume(),
     redraw: () => lc.redraw(),
     set(next) {
-      params = resolveParams(schema, { ...params, ...next });
+      params = resolveParams(schema, {...params, ...next});
       computeCustom();
-      if (fallbackOn) useFallback(el.dataset.fxFallback || 'fallback');
+      if (fallbackOn) {
+        useFallback(el.dataset.fxFallback || 'fallback');
+      }
       lc.redraw();
       return params;
     },
     setPalette(p) {
       palette = normalizePalette(p);
-      if (ownBg) el.style.backgroundColor = palette.bg;
+      if (ownBg) {
+        el.style.backgroundColor = palette.bg;
+      }
       computeCustom();
-      if (fallbackOn) useFallback(el.dataset.fxFallback || 'fallback');
+      if (fallbackOn) {
+        useFallback(el.dataset.fxFallback || 'fallback');
+      }
       lc.redraw();
     },
     destroy() {
@@ -847,11 +1188,27 @@ export function shader(el, spec) {
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerleave', onLeave);
       teardown();
-      if (fallbackOn) { el.style.background = ''; delete el.dataset.fxFallback; }
-      if (ownBg) el.style.backgroundColor = palette.bg;
+      if (fallbackOn) {
+        el.style.background = '';
+        delete el.dataset.fxFallback;
+      }
+      if (ownBg) {
+        el.style.backgroundColor = palette.bg;
+      }
     },
-    get canvas() { return canvas; },
-    get info() { return { webgl: gl ? (gl2 ? 2 : 1) : 0, fallback: fallbackOn ? el.dataset.fxFallback : null, scale, dpr, size: canvas ? [canvas.width, canvas.height] : null, running: lc.running }; },
+    get canvas() {
+      return canvas;
+    },
+    get info() {
+      return {
+        webgl: gl ? (gl2 ? 2 : 1) : 0,
+        fallback: fallbackOn ? el.dataset.fxFallback : null,
+        scale,
+        dpr,
+        size: canvas ? [canvas.width, canvas.height] : null,
+        running: lc.running
+      };
+    },
   };
 }
 
@@ -861,48 +1218,77 @@ const registry = new Map();
 const loading = new Map();
 
 export function register(effect) {
-  if (!effect || !effect.id || typeof effect.mount !== 'function') throw new Error('fx: an effect needs id and mount()');
+  if (!effect || !effect.id || typeof effect.mount
+      !== 'function') {
+    throw new Error('fx: an effect needs id and mount()');
+  }
   registry.set(effect.id, effect);
   return effect;
 }
 
 /** import <base>/<id>/effect.js once */
 export function load(id) {
-  if (registry.has(id)) return Promise.resolve(registry.get(id));
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) return Promise.reject(new Error(`fx: bad effect id "${id}"`));
+  if (registry.has(id)) {
+    return Promise.resolve(registry.get(id));
+  }
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) {
+    return Promise.reject(
+        new Error(`fx: bad effect id "${id}"`));
+  }
   if (!loading.has(id)) {
     const base = config.base || new URL('./', import.meta.url).href;
-    loading.set(id, import(new URL(`${id}/effect.js`, base).href).then(m => register(m.default)));
+    loading.set(id, import(new URL(`${id}/effect.js`, base).href).then(
+        m => register(m.default)));
   }
   return loading.get(id);
 }
 
 /**
-  Mount one effect on el. effect is an id or an effect object.
-  Returns a controller: { id, el, seed, params, palette, destroy, pause, resume, set(params), setPalette(p), info }
-*/
-export async function mount(el, effect, { palette, params, seed } = {}) {
+ Mount one effect on el. effect is an id or an effect object.
+ Returns a controller: { id, el, seed, params, palette, destroy, pause, resume, set(params), setPalette(p), info }
+ */
+export async function mount(el, effect, {palette, params, seed} = {}) {
   const e = typeof effect === 'string' ? await load(effect) : effect;
-  if (el.__fx) el.__fx.destroy();
+  if (el.__fx) {
+    el.__fx.destroy();
+  }
   const pal = normalizePalette(palette || readPalette(el));
-  const s = seed == null || seed === '' ? Math.floor(Math.random() * 10000) : seed;
+  const s = seed == null || seed === '' ? Math.floor(Math.random() * 10000)
+      : seed;
   const p = resolveParams(e.params, compose(e, params, s));
-  const c = e.mount(el, { palette: pal, params: p, seed: s });
+  const c = e.mount(el, {palette: pal, params: p, seed: s});
   const api = {
     id: e.id, effect: e, el, seed: s, params: p, palette: pal,
     pause: () => c.pause(),
     resume: () => c.resume(),
-    destroy() { c.destroy(); if (el.__fx === api) delete el.__fx; el.removeAttribute('data-fx-mounted'); },
+    destroy() {
+      c.destroy();
+      if (el.__fx === api) {
+        delete el.__fx;
+      }
+      el.removeAttribute('data-fx-mounted');
+    },
     set(next) {
-      if (c.set) { api.params = c.set(resolveParams(e.params, { ...api.params, ...next })) || resolveParams(e.params, { ...api.params, ...next }); return api; }
-      return mount(el, e, { palette: api.palette, params: { ...api.params, ...next }, seed: s });
+      if (c.set) {
+        api.params = c.set(resolveParams(e.params, {...api.params, ...next}))
+            || resolveParams(e.params, {...api.params, ...next});
+        return api;
+      }
+      return mount(el, e,
+          {palette: api.palette, params: {...api.params, ...next}, seed: s});
     },
     setPalette(next) {
-      const np = normalizePalette({ ...api.palette, ...next });
-      if (c.setPalette) { c.setPalette(np); api.palette = np; return api; }
-      return mount(el, e, { palette: np, params: api.params, seed: s });
+      const np = normalizePalette({...api.palette, ...next});
+      if (c.setPalette) {
+        c.setPalette(np);
+        api.palette = np;
+        return api;
+      }
+      return mount(el, e, {palette: np, params: api.params, seed: s});
     },
-    get info() { return c.info || null; },
+    get info() {
+      return c.info || null;
+    },
   };
   el.__fx = api;
   el.setAttribute('data-fx-mounted', e.id);
@@ -910,32 +1296,57 @@ export async function mount(el, effect, { palette, params, seed } = {}) {
 }
 
 function parseJSON(s) {
-  if (!s) return null;
-  try { return JSON.parse(s); } catch (_) { console.warn('fx: bad JSON in data attribute', s); return null; }
+  if (!s) {
+    return null;
+  }
+  try {
+    return JSON.parse(s);
+  } catch (_) {
+    console.warn('fx: bad JSON in data attribute', s);
+    return null;
+  }
 }
 
 /**
-  Mount every [data-fx] element under root. palette: a palette object for all of them; when left
-  out, each element reads its own CSS custom properties (--bg/--paper, --surface, --ink, --muted,
-  --accent, --accent-ink). data-fx-palette='{"accent":"#..."}' overrides single colours.
-*/
+ Mount every [data-fx] element under root. palette: a palette object for all of them; when left
+ out, each element reads its own CSS custom properties (--bg/--paper, --surface, --ink, --muted,
+ --accent, --accent-ink). data-fx-palette='{"accent":"#..."}' overrides single colours.
+ */
 export async function mountAll(root, palette) {
-  if (!HAS_DOM) return [];
+  if (!HAS_DOM) {
+    return [];
+  }
   root = root || document;
   const els = [...root.querySelectorAll('[data-fx]')];
-  if (root.matches && root.matches('[data-fx]')) els.unshift(root);
+  if (root.matches && root.matches('[data-fx]')) {
+    els.unshift(root);
+  }
   return Promise.all(els.filter(el => !el.__fx).map(el => {
     let pal = palette ? normalizePalette(palette) : readPalette(el);
     const over = parseJSON(el.dataset.fxPalette);
-    if (over) pal = normalizePalette({ ...pal, ...over });
-    return mount(el, el.dataset.fx, { palette: pal, params: parseJSON(el.dataset.fxParams), seed: el.dataset.fxSeed })
-      .catch(err => { console.warn(`fx: ${el.dataset.fx}:`, err); return null; });
+    if (over) {
+      pal = normalizePalette({...pal, ...over});
+    }
+    return mount(el, el.dataset.fx, {
+      palette: pal,
+      params: parseJSON(el.dataset.fxParams),
+      seed: el.dataset.fxSeed
+    })
+        .catch(err => {
+          console.warn(`fx: ${el.dataset.fx}:`, err);
+          return null;
+        });
   }));
 }
 
 export function unmountAll(root) {
-  if (!HAS_DOM) return;
-  for (const el of (root || document).querySelectorAll('[data-fx-mounted]')) el.__fx?.destroy();
+  if (!HAS_DOM) {
+    return;
+  }
+  for (const el of (root || document).querySelectorAll(
+      '[data-fx-mounted]')) {
+    el.__fx?.destroy();
+  }
 }
 
 /** the controller mounted on el, if any */
@@ -944,12 +1355,37 @@ export const get = el => el.__fx || null;
 // <script type="module" src=".../fx.js" data-fx-auto></script> mounts every [data-fx] on load
 if (HAS_DOM && document.querySelector('script[data-fx-auto]')) {
   const go = () => mountAll(document);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true });
-  else go();
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+        'DOMContentLoaded', go, {once: true});
+  } else {
+    go();
+  }
 }
 
 const fx = {
-  VERSION, config, color, normalizePalette, paletteKind, readPalette, hashSeed, rng, resolveParams, compose,
-  grainCSS, fallbackCSS, lifecycle, setClock, GLSL_LIB, shader, glBudget, register, load, mount, mountAll, unmountAll, get,
+  VERSION,
+  config,
+  color,
+  normalizePalette,
+  paletteKind,
+  readPalette,
+  hashSeed,
+  rng,
+  resolveParams,
+  compose,
+  grainCSS,
+  fallbackCSS,
+  lifecycle,
+  setClock,
+  GLSL_LIB,
+  shader,
+  glBudget,
+  register,
+  load,
+  mount,
+  mountAll,
+  unmountAll,
+  get,
 };
 export default fx;

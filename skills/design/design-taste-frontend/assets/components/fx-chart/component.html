@@ -10,14 +10,17 @@
       <span class="cx-chart__delta">+12.4% on the 14 days before</span>
     </div>
   </header>
-  <div class="cx-chart__plot" tabindex="0" role="img" aria-label="Area chart of requests per day for the last 14 days. Use the left and right arrow keys to read each day.">
-    <div class="cx-chart__grid" aria-hidden="true"></div>
-    <div class="cx-chart__area" aria-hidden="true"></div>
-    <svg class="cx-chart__line" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
-    <div class="cx-chart__cursor" aria-hidden="true"><span class="cx-chart__dot"></span></div>
-    <div class="cx-chart__tip" aria-live="polite"></div>
+  <div aria-label="Area chart of requests per day for the last 14 days. Use the left and right arrow keys to read each day." class="cx-chart__plot" role="img"
+       tabindex="0">
+    <div aria-hidden="true" class="cx-chart__grid"></div>
+    <div aria-hidden="true" class="cx-chart__area"></div>
+    <svg aria-hidden="true" class="cx-chart__line" preserveAspectRatio="none">
+      <path/>
+    </svg>
+    <div aria-hidden="true" class="cx-chart__cursor"><span class="cx-chart__dot"></span></div>
+    <div aria-live="polite" class="cx-chart__tip"></div>
   </div>
-  <div class="cx-chart__axis" aria-hidden="true"></div>
+  <div aria-hidden="true" class="cx-chart__axis"></div>
   <table class="cx-sr" data-table>
     <caption>Requests per day</caption>
     <tbody></tbody>

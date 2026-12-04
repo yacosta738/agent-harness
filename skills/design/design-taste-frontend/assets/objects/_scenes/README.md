@@ -4,13 +4,13 @@ Real things shown through a print effect, alive under the pointer. Four of them 
 own photographs (`src`); one models a generic thing in code. Each is the picture of one card or one
 hero frame: still or nearly still at rest, and it moves under the pointer, never on scroll.
 
-| id | what it shows | moves by itself | hover / touch |
-|---|---|---|---|
-| `split-reveal` | one photograph, half printed as a halftone, a line between | no | the line follows the pointer; drag on touch; a slider for the keyboard |
-| `dither-sequence` | 2 to 6 photographs that belong together, dithered, cut one to the next | yes: holds, then wipes (pause disc) | the pointer scrubs the frames; drag on touch |
-| `dot-object` | one object cut out of its photograph and set in dots | no | under the pointer the dots take the photograph's real colour, like a loupe |
-| `exploded-layers` | one photograph (or up to four) as four printed sheets in perspective | no | the sheets open apart; with `names` each gets a label; tap on touch |
-| `product-turntable` | a generic camera, chair, speaker or cup on a turntable, dithered | yes: one step every 1.7 s (pause disc) | moving across turns it step by step; drag on touch |
+| id                  | what it shows                                                          | moves by itself                        | hover / touch                                                              |
+|---------------------|------------------------------------------------------------------------|----------------------------------------|----------------------------------------------------------------------------|
+| `split-reveal`      | one photograph, half printed as a halftone, a line between             | no                                     | the line follows the pointer; drag on touch; a slider for the keyboard     |
+| `dither-sequence`   | 2 to 6 photographs that belong together, dithered, cut one to the next | yes: holds, then wipes (pause disc)    | the pointer scrubs the frames; drag on touch                               |
+| `dot-object`        | one object cut out of its photograph and set in dots                   | no                                     | under the pointer the dots take the photograph's real colour, like a loupe |
+| `exploded-layers`   | one photograph (or up to four) as four printed sheets in perspective   | no                                     | the sheets open apart; with `names` each gets a label; tap on touch        |
+| `product-turntable` | a generic camera, chair, speaker or cup on a turntable, dithered       | yes: one step every 1.7 s (pause disc) | moving across turns it step by step; drag on touch                         |
 
 `index.json` lists them; each folder's `meta.json` has every param (and its `for` and `never`), and
 `demo.html` (served, not from disk) shows the object in a hero and two cards with a palette switch.
@@ -28,18 +28,20 @@ fit tech or gaming sites, a local coffee shop never.
   photographs show plain; without photographs its object render (`assets/objects/print-*`,
   `_print-core/README.md`), never a scene and never stock of something else.
 - **On a software page**, a scene shows a real thing the product works on or with:
-  - `split-reveal`, `exploded-layers`: a photograph a photo, design or print tool works on, the
-    device a tech company makes, a game's key art. `exploded-layers` labels only with `names` in the
-    client's words (the layers its software works on); without names it opens without labels, and
-    never names the sheets after the techniques (halftone, dither).
-  - `dither-sequence`: two to six photographs that belong together (a device from several sides,
-    the stages of what the software makes, a game's scenes), never a random or mood set.
-  - `dot-object`: only an object shot on a seamless plain ground (lighter or darker than the object,
-    or another colour), or a cut-out PNG with a clear ground. A busy or sunlit background does not
-    cut out: use `split-reveal` instead.
-  - `product-turntable` draws a generic thing, never the client's product: a card about a kind of
-    thing the software handles (cameras in a rental platform's inventory, a chair in a furniture
-    marketplace, a speaker an audio app controls).
+    - `split-reveal`, `exploded-layers`: a photograph a photo, design or print tool works on, the
+      device a tech company makes, a game's key art. `exploded-layers` labels only with `names` in
+      the
+      client's words (the layers its software works on); without names it opens without labels, and
+      never names the sheets after the techniques (halftone, dither).
+    - `dither-sequence`: two to six photographs that belong together (a device from several sides,
+      the stages of what the software makes, a game's scenes), never a random or mood set.
+    - `dot-object`: only an object shot on a seamless plain ground (lighter or darker than the
+      object,
+      or another colour), or a cut-out PNG with a clear ground. A busy or sunlit background does not
+      cut out: use `split-reveal` instead.
+    - `product-turntable` draws a generic thing, never the client's product: a card about a kind of
+      thing the software handles (cameras in a rental platform's inventory, a chair in a furniture
+      marketplace, a speaker an audio app controls).
 - One scene per screen, at most two on a page, and the page's other WebGL counted with them.
 - No caption under a scene that explains it or apologises for it ("made in code", "a print of",
   "a stand-in"); the card's heading and text say what the thing is.
@@ -95,7 +97,8 @@ One per object, copy and change the `src` and the words:
   none.
 - **Script**: `import obj from 'assets/objects/split-reveal/object.js'; const ctrl = obj.mount(el,
   { src, params, palette })`. The controller has `pause()`, `resume()`, `setPalette(p | null)`,
-  `destroy()` and `ready` (a promise, once the photographs are in). `auto.js` exports `scenes`, a Map
+  `destroy()` and `ready` (a promise, once the photographs are in). `auto.js` exports `scenes`, a
+  Map
   from element to controller; after a theme change call `setPalette(null)` on each.
 
 ## Behaviour
@@ -106,8 +109,8 @@ One per object, copy and change the `src` and the words:
 - **Never on scroll**: nothing animates as it comes on screen; it is drawn finished.
 - **Reduced motion**: one still frame, no pause disc; the pointer still moves the line, the frame,
   the loupe and the turntable, at once.
-- **No WebGL, a shader that fails, or a photograph that fails**: the plain photograph
-  (cover-cropped at its focus) takes the panel and the overlays go; the turntable shows a still of
+- **No WebGL, a shader that fails, or a photograph that fails**: the plain photograph (cover-cropped
+  at its focus) takes the panel and the overlays go; the turntable shows a still of
   its form (`fallback-<form>-light|dark.png`, made by `make-fallbacks.html`). A sequence leaves a
   failed photograph out of the loop. The panel never stays empty: the still also goes in when a
   shader breaks a rule of GLSL ES 1.00 or 3.00 (`glslLint` in `kit.js` reads every shader before it
