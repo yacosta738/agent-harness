@@ -6,8 +6,8 @@
       "repository": "https://github.com/pbakaus/impeccable.git",
       "sourcePath": ".claude/skills/impeccable",
       "targetPath": "skills/design/impeccable",
-      "commit": "63469aab280ac4e0829ef97f85f7a224c85569ca",
-      "snapshotDate": "2026-12-04",
+      "commit": "d3c30a3d8602da7fb25bf684c211577174296b92",
+      "snapshotDate": "2026-12-07",
       "preservePaths": [
         "agents/"
       ],
@@ -1769,8 +1769,8 @@
       "repository": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "sourcePath": "skills/modern-web-guidance",
       "targetPath": "skills/web/modern-web-guidance",
-      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
-      "snapshotDate": "2026-12-04",
+      "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "snapshotDate": "2026-12-07",
       "preservePaths": [
         "PROVENANCE.md"
       ],
@@ -1917,7 +1917,6 @@
         "guides/ui-behaviors/highlight-text-ranges.md",
         "guides/ui-behaviors/interactive-content-reveal.md",
         "guides/ui-behaviors/interest-triggered-action-previews.md",
-        "guides/ui-behaviors/interest-triggered-tooltips.md",
         "guides/ui-behaviors/light-dismiss-a-dialog.md",
         "guides/ui-behaviors/motion.md",
         "guides/ui-behaviors/move-dom-element-without-losing-state.md",
@@ -1958,10 +1957,12 @@
         "guides/ui-components/progress-ring.md",
         "guides/ui-components/progress.md",
         "guides/ui-components/scrollspy.md",
+        "guides/ui-components/skeleton.md",
         "guides/ui-components/spinner.md",
         "guides/ui-components/stack-drill-down.md",
         "guides/ui-components/tabs.md",
         "guides/ui-components/toolbar.md",
+        "guides/ui-components/tooltip.md",
         "guides/user-experience/content-first-noise-reduction.md",
         "guides/user-experience/form-factor-adaptation.md",
         "guides/user-experience/natural-interactions.md",
@@ -1992,8 +1993,8 @@
         "guides/webmcp/agentic-javascript-tools.md",
         "guides/webmcp/webmcp.md"
       ],
-      "release": "1.0.3",
-      "skillVersionMarker": "2026_11_26-0b45137d"
+      "release": "1.0.4",
+      "skillVersionMarker": "2026_12_03-43a3eefc"
     }
   ]
 }

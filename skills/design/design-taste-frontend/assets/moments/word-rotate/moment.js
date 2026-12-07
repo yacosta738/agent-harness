@@ -12,11 +12,8 @@
 */
 export default function (root, opts, lib) {
   const first = root.textContent.trim();
-  const words = Array.isArray(opts.words) ? opts.words.map(
-      w => String(w).trim()).filter(Boolean) : [];
-  if (!words.includes(first)) {
-    words.unshift(first);
-  }
+  const words = Array.isArray(opts.words) ? opts.words.map(w => String(w).trim()).filter(Boolean) : [];
+  if (!words.includes(first)) words.unshift(first);
   root.setAttribute('aria-label', first);
   root.textContent = '';
   root.classList.add('mo-wr');
@@ -28,41 +25,26 @@ export default function (root, opts, lib) {
     root.append(s);
     return s;
   });
-  if (lib.reduced() || cells.length < 2) {
-    return {};
-  }
+  if (lib.reduced() || cells.length < 2) return {};
   const every = Math.max(1200, opts.every || 2200), cycles = opts.cycles ?? 3;
   let i = 0, timer = 0, visible = false, shown = 0;
   const rests = () => cycles && shown >= cycles * cells.length;
   const step = () => {
-    if (!visible || rests()) {
-      return;
-    }
+    if (!visible || rests()) return;
     const out = cells[i];
     i = (i + 1) % cells.length;
     const inn = cells[i];
-    out.classList.remove('is-on');
-    out.classList.add('is-out');
-    inn.classList.remove('is-out');
-    inn.classList.add('is-on');
+    out.classList.remove('is-on'); out.classList.add('is-out');
+    inn.classList.remove('is-out'); inn.classList.add('is-on');
     setTimeout(() => out.classList.remove('is-out'), 700);
     shown++;
-    if (!rests()) {
-      timer = setTimeout(step, every);
-    }
+    if (!rests()) timer = setTimeout(step, every);
   };
   const io = new IntersectionObserver(es => {
     visible = es[es.length - 1].isIntersecting;
     clearTimeout(timer);
-    if (visible && !rests()) {
-      timer = setTimeout(step, every);
-    }
+    if (visible && !rests()) timer = setTimeout(step, every);
   });
   io.observe(root);
-  return {
-    destroy() {
-      clearTimeout(timer);
-      io.disconnect();
-    }
-  };
+  return { destroy() { clearTimeout(timer); io.disconnect(); } };
 }

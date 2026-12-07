@@ -2,19 +2,19 @@
 // light gathers in bright creases; it is brightest at the hem, glows a little below it and fades upward
 // in long rays, and the sky around it is lit faintly. Two palette hues, mixed in as light.
 // On a light palette (not what it is made for) it turns into soft veils of the accent on the page ground.
-import {color, grainCSS, shader} from '../fx.js';
+import { shader, color, grainCSS } from '../fx.js';
 
 const params = {
-  speed: {default: 0.05, min: 0, max: 0.3, step: 0.01}, // sway speed
-  bands: {default: 3, min: 1, max: 4, step: 1},    // curtains
-  height: {default: 0.66, min: 0.3, max: 0.85, step: 0.01}, // where the lowest hem hangs, 0 top .. 1 bottom
-  rayDetail: {default: 0.6, min: 0, max: 1, step: 0.01}, // fine vertical rays inside the curtains
-  waviness: {default: 0.55, min: 0, max: 1, step: 0.01}, // how deeply the curtains fold
-  intensity: {default: 1.3, min: 0, max: 2, step: 0.01}, // brightness of the light
-  stars: {default: 0.25, min: 0, max: 1, step: 0.01}, // a few still stars, 0 for none
-  calm: {default: 0.6, min: 0, max: 1, step: 0.01}, // keep the text area dark
-  calmX: {default: 0.3, min: 0, max: 1, step: 0.01},
-  calmY: {default: 0.78, min: 0, max: 1, step: 0.01},
+  speed:     { default: 0.05, min: 0,    max: 0.3,  step: 0.01 }, // sway speed
+  bands:     { default: 3,    min: 1,    max: 4,    step: 1 },    // curtains
+  height:    { default: 0.66, min: 0.3,  max: 0.85, step: 0.01 }, // where the lowest hem hangs, 0 top .. 1 bottom
+  rayDetail: { default: 0.6,  min: 0,    max: 1,    step: 0.01 }, // fine vertical rays inside the curtains
+  waviness:  { default: 0.55, min: 0,    max: 1,    step: 0.01 }, // how deeply the curtains fold
+  intensity: { default: 1.3,  min: 0,    max: 2,    step: 0.01 }, // brightness of the light
+  stars:     { default: 0.25, min: 0,    max: 1,    step: 0.01 }, // a few still stars, 0 for none
+  calm:      { default: 0.6,  min: 0,    max: 1,    step: 0.01 }, // keep the text area dark
+  calmX:     { default: 0.3,  min: 0,    max: 1,    step: 0.01 },
+  calmY:     { default: 0.78, min: 0,    max: 1,    step: 0.01 },
 };
 
 const frag = /* glsl */ `
@@ -105,15 +105,14 @@ const at = (c, l) => color.withLightness(c, Math.min(0.97, Math.max(0.03, l)));
 // hem: the bright hue at the lower edge; top: the hue the light fades into; skyTop/skyLow: the ground;
 // glow: the faint light around the curtains
 function tones(P, kind) {
-  const {bg, surface, ink, muted, accent} = P;
+  const { bg, surface, ink, muted, accent } = P;
   const acc = color.chroma(accent) > 0.03 ? accent : color.mix(ink, muted, 0.3);
   if (kind === 'light') {
     // veils of the accent on the page ground: darker where they are dense
     return {
       skyTop: color.lighten(bg, 0.01),
       skyLow: color.mix(bg, acc, 0.05),
-      hem: color.saturate(at(acc, Math.min(0.62, Math.max(0.42, L(acc)))),
-          1.05),
+      hem: color.saturate(at(acc, Math.min(0.62, Math.max(0.42, L(acc)))), 1.05),
       top: color.saturate(color.mix(bg, acc, 0.4), 1.1),
       glow: color.mix(bg, acc, 0.12),
       star: bg,
@@ -136,15 +135,14 @@ function tones(P, kind) {
   return {
     skyTop: color.lighten(dark, -0.015),
     skyLow: color.mix(color.mix(dark, surface, 0.5), acc, 0.13),
-    hem: color.withLightness(color.saturate(acc, 1.15),
-        Math.max(0.78, L(acc) + 0.05)),
+    hem: color.withLightness(color.saturate(acc, 1.15), Math.max(0.78, L(acc) + 0.05)),
     top: color.saturate(color.mix(dark, acc, 0.66), 1.2),
     glow: color.saturate(color.mix(dark, acc, 0.4), 1.1),
     star: color.mix(dark, ink, 0.8),
   };
 }
 
-function uniforms({palette, params, rng, kind, width, height}) {
+function uniforms({ palette, params, rng, kind, width, height }) {
   const k = tones(palette, kind);
   const asp = width && height ? width / height : 1.6;
   const r = rng;
@@ -159,16 +157,12 @@ function uniforms({palette, params, rng, kind, width, height}) {
   };
   // curtains of different lengths and heights, spread across the frame, the nearest hanging lowest
   const spots = [-0.32, 0.3, -0.05, 0.42].map(v => v + (r() - 0.5) * 0.2);
-  if (r() < 0.5) {
-    spots.reverse();
-  }
+  if (r() < 0.5) spots.reverse();
   for (let i = 0; i < 4; i++) {
     const half = asp * (0.24 + 0.16 * r()) * (1 - 0.08 * i);
-    u['u_a' + i] = [spots[i] * asp, half, params.height - i * 0.1 - 0.06 * r(),
-      (0.2 + 0.08 * r()) * (1 + 0.15 * i)];
+    u['u_a' + i] = [spots[i] * asp, half, params.height - i * 0.1 - 0.06 * r(), (0.2 + 0.08 * r()) * (1 + 0.15 * i)];
     const freq = 5.5 + 5 * r();
-    u['u_b' + i] = [(0.85 + 0.35 * r()) / freq, freq, r() * 6.283,
-      [1, 0.82, 0.68, 0.58][i]];
+    u['u_b' + i] = [(0.85 + 0.35 * r()) / freq, freq, r() * 6.283, [1, 0.82, 0.68, 0.58][i]];
   }
   return u;
 }
@@ -178,7 +172,7 @@ export default {
   name: 'Aurora curtains',
   family: 'mesh',
   params,
-  mount(el, {palette, params: given, seed}) {
+  mount(el, { palette, params: given, seed }) {
     return shader(el, {
       frag,
       schema: params,
@@ -188,14 +182,10 @@ export default {
       uniforms,
       maxDpr: 1,
       still: 5,
-      fallback: ({palette: P, kind, params: prm}) => {
+      fallback: ({ palette: P, kind, params: prm }) => {
         const k = tones(P, kind);
         const h = prm.height * 100;
-        return `${grainCSS(0.04)}, radial-gradient(60% 40% at 32% ${h
-        - 14}%, ${color.mix(k.skyLow, k.hem,
-            0.38)}, transparent 70%), radial-gradient(50% 34% at 70% ${h
-        - 22}%, ${color.mix(k.skyLow, k.top,
-            0.5)}, transparent 70%), linear-gradient(${k.skyTop}, ${k.skyLow})`;
+        return `${grainCSS(0.04)}, radial-gradient(60% 40% at 32% ${h - 14}%, ${color.mix(k.skyLow, k.hem, 0.38)}, transparent 70%), radial-gradient(50% 34% at 70% ${h - 22}%, ${color.mix(k.skyLow, k.top, 0.5)}, transparent 70%), linear-gradient(${k.skyTop}, ${k.skyLow})`;
       },
     });
   },

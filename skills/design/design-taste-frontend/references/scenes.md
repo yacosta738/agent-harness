@@ -9,8 +9,7 @@ object render for the two object scenes.
 
 - **Tech pages only:** software (apps, AI, developer tools, fintech), tech (a technical product,
   hardware, a network) and gaming. A place, a service or a plain product (site-kind other: a cafe,
-  a guesthouse, a shop, a studio) never gets a scene: it gets photographs. The `types` in
-  `index.json` are exactly
+  a guesthouse, a shop, a studio) never gets a scene: it gets photographs. The `types` in `index.json` are exactly
   `software`, `tech` and `gaming`.
 - **At most one a page,** and only when the brief has what the scene `needs` (its own photographs,
   its own screen, its own words; a game's key art and in-engine shots are its photographs). No need
@@ -34,19 +33,19 @@ object render for the two object scenes.
   sections or more), never in the scene's section or the one beside it, never one in the scene's
   `avoidMoments` or its twin (`effects-usage.md`, Big scene).
 
-| id                                  | fits                 | types                  | needs                                               | WebGL | restH | phone |
-|-------------------------------------|----------------------|------------------------|-----------------------------------------------------|-------|-------|-------|
-| `descend-through-weather`           | hero (below it only) | tech, gaming           | two photographs of the client's world, high and low | -     | 2     | still |
-| `shaped-window-over-fixed-world`    | hero (below it only) | tech, gaming           | one wide photograph of the client's world           | -     | 2     | still |
-| `fixed-hero-object`                 | hero (below it only) | tech, gaming           | an object render or cut-out, 1-4 chapters           | 1     | 2     | still |
-| `powers-of-ten-pullback`            | product              | software, tech         | the product's UI at true size                       | -     | 1     | still |
-| `product-assembles-into-its-action` | product              | software, tech         | the screen as HTML, 4-6 steps                       | -     | 1     | still |
-| `parts-lock-into-the-whole`         | product              | software, tech         | the screen cut along its panels                     | -     | 1     | still |
-| `fly-into-the-shape`                | between, product     | software, tech, gaming | the mark as one path, one dark photograph           | -     | 1     | still |
-| `letter-physics`                    | statement            | software, tech, gaming | a claim and its answer                              | -     | 1     | light |
-| `object-through-giant-type`         | statement            | software, tech, gaming | a quote of 3-5 short lines, an object               | 1     | 1     | still |
-| `dot-becomes-the-full-stop`         | statement            | software, tech, gaming | one claim of 4-6 words                              | -     | 1     | light |
-| `letter-bar-floods-the-ground`      | between, statement   | software, tech, gaming | two statements, an inverse section after            | -     | 1     | still |
+| id | fits | types | needs | WebGL | restH | phone |
+| --- | --- | --- | --- | --- | --- | --- |
+| `descend-through-weather` | hero (below it only) | tech, gaming | two photographs of the client's world, high and low | - | 2 | still |
+| `shaped-window-over-fixed-world` | hero (below it only) | tech, gaming | one wide photograph of the client's world | - | 2 | still |
+| `fixed-hero-object` | hero (below it only) | tech, gaming | an object render or cut-out, 1-4 chapters | 1 | 2 | still |
+| `powers-of-ten-pullback` | product | software, tech | the product's UI at true size | - | 1 | still |
+| `product-assembles-into-its-action` | product | software, tech | the screen as HTML, 4-6 steps | - | 1 | still |
+| `parts-lock-into-the-whole` | product | software, tech | the screen cut along its panels | - | 1 | still |
+| `fly-into-the-shape` | between, product | software, tech, gaming | the mark as one path, one dark photograph | - | 1 | still |
+| `letter-physics` | statement | software, tech, gaming | a claim and its answer | - | 1 | light |
+| `object-through-giant-type` | statement | software, tech, gaming | a quote of 3-5 short lines, an object | 1 | 1 | still |
+| `dot-becomes-the-full-stop` | statement | software, tech, gaming | one claim of 4-6 words | - | 1 | light |
+| `letter-bar-floods-the-ground` | between, statement | software, tech, gaming | two statements, an inverse section after | - | 1 | still |
 
 `powers-of-ten-pullback` is never the hero: its first screen has no headline and no action.
 Every scene's header comment in `scene.js` holds its markup and options; `meta.json` holds its
@@ -120,12 +119,9 @@ node <skill>/assets/scenes/_demo/shoot.mjs shoot --out <dir> --profile <your own
 node <skill>/assets/scenes/_demo/shoot.mjs index [--out <file|dir>]   # from the project folder: its own index.json
 ```
 
-`index` writes the project's own `assets/scenes/index.json` when run from a project folder that has
-`assets/scenes` (or with `--out <file|dir>`).
-Inside the installed skill it refuses and writes nothing; `--in-skill` rewrites the skill's own
-index on purpose, which
-is not a page's work. A page needs it only after a scene's `meta.json` changes, so on a normal page
-skip it.
+`index` writes the project's own `assets/scenes/index.json` when run from a project folder that has `assets/scenes` (or with `--out <file|dir>`).
+Inside the installed skill it refuses and writes nothing; `--in-skill` rewrites the skill's own index on purpose, which
+is not a page's work. A page needs it only after a scene's `meta.json` changes, so on a normal page skip it.
 
 One headless Chrome with WebGL on the CPU, closed by its own PID: start, middle and end at 1440 and
 390, a contact sheet a scene. Read every sheet; shoot `--reduced` once.

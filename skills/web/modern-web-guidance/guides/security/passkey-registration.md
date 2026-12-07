@@ -1,7 +1,6 @@
 # Passkey Registration
 
-This guide details how to enable users to register a passkey for their account, providing a highly
-secure, phishing-resistant passwordless sign-in alternative.
+This guide details how to enable users to register a passkey for their account, providing a highly secure, phishing-resistant passwordless sign-in alternative.
 
 ## Database Requirements
 
@@ -29,32 +28,17 @@ export interface StoredPasskeyCredential {
 
 ### Options Generation
 
-Create an endpoint that generates WebAuthn creation parameters. Rely on a vetted library per
-category standards instead of hand-rolling cryptography.
+Create an endpoint that generates WebAuthn creation parameters. Rely on a vetted library per category standards instead of hand-rolling cryptography.
 
-1. **Use the predefined RP ID**: Use the predefined proper RP ID as a constant string in `rp.id` so
-   the client can pass `publicKey.rp.id` directly to Signal API calls.
-2. **Create a secure Challenge**: Generate a high-entropy, cryptographically secure random buffer on
-   the server, store it securely in the user's session, and encode it as Base64URL for options
-   delivery.
-3. **Avoid Duplicate Passkeys**: Map the user's existing pre-registered credential IDs to the
-   `excludeCredentials` options array. This prevents the authenticator from registering duplicate
-   credentials on the same passkey provider account.
-4. **Enforce Discoverable Credentials**: Set `requireResidentKey: true` and
-   `residentKey: "required"` in the `authenticatorSelection` options to request a discoverable
-   credential, which is necessary for discoverable sign-ins.
-5. **Configure User Verification**: Specify `userVerification: "preferred"` or
-   `userVerification: "required"`. Many compliance use cases (e.g., finance, healthcare) require
-   `'required'` to enforce user verification on creation.
-6. **Determine Attachment Scope**:
-    - **Promotion Flow**: When proposing passkey creation right after standard password sign-ins or
-      post-signup promotions, set `authenticatorAttachment: "platform"` to enforce platform
-      authenticator and bypass external security key prompts.
-    - **Management Flow**: When called from a dedicated settings or security panel where external
-      security keys are supported in addition to platform authenticator, omit the
-      `authenticatorAttachment` property entirely.
-    - _Tip_: Accept a `promotion: boolean` request flag to conditionally handle both flows with a
-      single endpoint.
+1.  **Use the predefined RP ID**: Use the predefined proper RP ID as a constant string in `rp.id` so the client can pass `publicKey.rp.id` directly to Signal API calls.
+2.  **Create a secure Challenge**: Generate a high-entropy, cryptographically secure random buffer on the server, store it securely in the user's session, and encode it as Base64URL for options delivery.
+3.  **Avoid Duplicate Passkeys**: Map the user's existing pre-registered credential IDs to the `excludeCredentials` options array. This prevents the authenticator from registering duplicate credentials on the same passkey provider account.
+4.  **Enforce Discoverable Credentials**: Set `requireResidentKey: true` and `residentKey: "required"` in the `authenticatorSelection` options to request a discoverable credential, which is necessary for discoverable sign-ins.
+5.  **Configure User Verification**: Specify `userVerification: "preferred"` or `userVerification: "required"`. Many compliance use cases (e.g., finance, healthcare) require `'required'` to enforce user verification on creation.
+6.  **Determine Attachment Scope**:
+    - **Promotion Flow**: When proposing passkey creation right after standard password sign-ins or post-signup promotions, set `authenticatorAttachment: "platform"` to enforce platform authenticator and bypass external security key prompts.
+    - **Management Flow**: When called from a dedicated settings or security panel where external security keys are supported in addition to platform authenticator, omit the `authenticatorAttachment` property entirely.
+    - _Tip_: Accept a `promotion: boolean` request flag to conditionally handle both flows with a single endpoint.
 
 ```javascript
 // Options generation example
@@ -92,41 +76,26 @@ const options = {
 
 ### Verification
 
-1. **Challenge Verification**: Securely verify the challenge against the expected session bound
-   challenge.
-2. **Verify User Presence**:
-    - Ensure that the User Present (UP) flag returned in the parsed authenticator data is `true` to
-      confirm physical user presence at the time of creation.
-3. **Relaxing Verification for 'preferred'**:
-    - When the creation options specified `userVerification: "preferred"`, the server-side
-      verification call MUST be configured with `requireUserVerification: false`. Otherwise,
-      authenticators that register without user verification (e.g., screen locks disabled) will
-      trigger spurious server verification failures.
+1.  **Challenge Verification**: Securely verify the challenge against the expected session bound challenge.
+2.  **Verify User Presence**:
+    - Ensure that the User Present (UP) flag returned in the parsed authenticator data is `true` to confirm physical user presence at the time of creation.
+3.  **Relaxing Verification for 'preferred'**:
+    - When the creation options specified `userVerification: "preferred"`, the server-side verification call MUST be configured with `requireUserVerification: false`. Otherwise, authenticators that register without user verification (e.g., screen locks disabled) will trigger spurious server verification failures.
 
 ## Client-Side Logic
 
-1. **Gate the UI on page load**:
-    - On page load, call `PublicKeyCredential.getClientCapabilities()` and **disable the "Create
-      passkey" button** if `conditionalGet` or `passkeyPlatformAuthenticator` is not available.
-2. **Invoke creation & Serialize**: Decode server options with
-   `PublicKeyCredential.parseCreationOptionsFromJSON()` and pass the resulting configuration to
-   `navigator.credentials.create()`.
-    - Call `credential.toJSON()` to encode the `AuthenticatorAttestationResponse` into a valid,
-      JSON-serializable object before fetching the verification endpoint.
-3. **Handle WebAuthn Exceptions**:
+1.  **Gate the UI on page load**:
+    - On page load, call `PublicKeyCredential.getClientCapabilities()` and **disable the "Create passkey" button** if `conditionalGet` or `passkeyPlatformAuthenticator` is not available.
+2.  **Invoke creation & Serialize**: Decode server options with `PublicKeyCredential.parseCreationOptionsFromJSON()` and pass the resulting configuration to `navigator.credentials.create()`.
+    - Call `credential.toJSON()` to encode the `AuthenticatorAttestationResponse` into a valid, JSON-serializable object before fetching the verification endpoint.
+3.  **Handle WebAuthn Exceptions**:
     - `InvalidStateError`: A matching passkey already exists (matched by `excludeCredentials`).
     - `NotAllowedError`: The user cancelled or timed out the authentication passkey dialog.
     - `AbortError`: The operation has been aborted.
     - `SecurityError`: Secure origins (HTTPS) or RP ID mismatch errors (configuration issues).
-4. **Try/Catch Segregation for Signal API**:
-    - Wrap server verification `fetch()` call in a try/catch block. Call
-      `PublicKeyCredential.signalUnknownCredential({ rpId: publicKey.rp.id, credentialId: encodedResponse.id })`
-      (gated on `if (PublicKeyCredential.signalUnknownCredential)`) when the server verification
-      fetch fails (any status `response.ok === false` or network throws).
-    - Always read `rpId` from `publicKey.rp.id` in the server's creation options. **DO NOT** derive
-      `rpId` from `window.location.hostname` on the client, as the server's configured RP ID may be
-      a registrable parent domain (such as `example.com` on `accounts.example.com`) or use Related
-      Origin Requests.
+4.  **Try/Catch Segregation for Signal API**:
+    - Wrap server verification `fetch()` call in a try/catch block. Call `PublicKeyCredential.signalUnknownCredential({ rpId: publicKey.rp.id, credentialId: encodedResponse.id })` (gated on `if (PublicKeyCredential.signalUnknownCredential)`) when the server verification fetch fails (any status `response.ok === false` or network throws).
+    - Always read `rpId` from `publicKey.rp.id` in the server's creation options. **DO NOT** derive `rpId` from `window.location.hostname` on the client, as the server's configured RP ID may be a registrable parent domain (such as `example.com` on `accounts.example.com`) or use Related Origin Requests.
 
 ```javascript
 // optionsFetch and registerVerifyFetch are app-defined HTTP methods
@@ -198,30 +167,20 @@ Browser support for Web authentication signal methods: Limited availability.
 Supported by: Chrome 132 (Jan 2025), Edge 132 (Jan 2025), and Safari 26 (Sep 2025).
 Unsupported in: Firefox.
 
-The WebAuthn Signal API (`webauthn-signals`) is a progressive optimization used to keep password
-managers in sync with the server credential state.
+The WebAuthn Signal API (`webauthn-signals`) is a progressive optimization used to keep password managers in sync with the server credential state.
 
-- **Fallback Experience**: If `PublicKeyCredential.signalUnknownCredential` is unsupported by the
-  browser, the call MUST be bypassed safely via feature detection gating
-  (`if (PublicKeyCredential.signalUnknownCredential)`), and the server-side verification simply logs
-  the failure without triggering manager updates.
+- **Fallback Experience**: If `PublicKeyCredential.signalUnknownCredential` is unsupported by the browser, the call MUST be bypassed safely via feature detection gating (`if (PublicKeyCredential.signalUnknownCredential)`), and the server-side verification simply logs the failure without triggering manager updates.
 
 ### Easy JSON Serialization Fallback
 
-Baseline status for the api.PublicKeyCredential.parseCreationOptionsFromJSON_static capability:
-Newly available. It's been Baseline since 2025-03-31.
-Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 119 (Oct 2023), and Safari 18.4
-(Mar 2025).
+Baseline status for the api.PublicKeyCredential.parseCreationOptionsFromJSON_static capability: Newly available. It's been Baseline since 2025-03-31.
+Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 119 (Oct 2023), and Safari 18.4 (Mar 2025).
 
-Load `webauthn-polyfills` so `PublicKeyCredential.parseCreationOptionsFromJSON()` and
-`PublicKeyCredential.prototype.toJSON()` are available whenever `PublicKeyCredential` is supported:
+Load `webauthn-polyfills` so `PublicKeyCredential.parseCreationOptionsFromJSON()` and `PublicKeyCredential.prototype.toJSON()` are available whenever `PublicKeyCredential` is supported:
 
 ```js
 // With a bundler (`npm install webauthn-polyfills`):
 import 'webauthn-polyfills';
 ```
 
-Without a bundler, serve the package from your own origin, or import it from a CDN such as
-`https://esm.sh/webauthn-polyfills@0.1.7` (pin the exact version). For third-party URLs, add
-Subresource Integrity: the `integrity` attribute on the `<script>` tag, or an import map's
-`integrity` field for `import` statements.
+Without a bundler, serve the package from your own origin, or import it from a CDN such as `https://esm.sh/webauthn-polyfills@0.1.7` (pin the exact version). For third-party URLs, add Subresource Integrity: the `integrity` attribute on the `<script>` tag, or an import map's `integrity` field for `import` statements.

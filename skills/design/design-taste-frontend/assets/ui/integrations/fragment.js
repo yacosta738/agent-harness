@@ -1,39 +1,25 @@
 // integrations: one cycle (about 3.4 s): the pointer clicks Connect on one app, it spins, then shows
 // Connected; it holds, then starts again. The count keeps the page's words: only its figure follows.
-import {loop, POINTER_SVG} from '../ui.js';
+import { loop, POINTER_SVG } from '../ui.js';
 
 export default function init(root) {
-  const row = root.querySelector('[data-apps-target]') || root.querySelector(
-      '.ui-app:not(.is-on)');
-  if (!row) {
-    return null;
-  }
+  const row = root.querySelector('[data-apps-target]') || root.querySelector('.ui-app:not(.is-on)');
+  if (!row) return null;
   const btn = row.querySelector('.ui-app__connect');
-  if (!btn) {
-    return null;
-  }
+  if (!btn) return null;
   const count = root.querySelector('[data-apps-count]');
   const count0 = count ? count.textContent : '';
   const total = () => root.querySelectorAll('.ui-app.is-on').length;
-  const tally = () => {
-    if (count) {
-      count.textContent = count0.replace(/\d+/, String(total()));
-    }
-  };
+  const tally = () => { if (count) count.textContent = count0.replace(/\d+/, String(total())); };
   const pointer = document.createElement('span');
   pointer.className = 'ui-pointer';
   pointer.innerHTML = POINTER_SVG;
   pointer.style.opacity = '0';
   root.appendChild(pointer);
   const at = (x, y, instant) => {
-    if (instant) {
-      pointer.style.transition = 'none';
-    }
+    if (instant) pointer.style.transition = 'none';
     pointer.style.transform = `translate(${x}px, ${y}px)`;
-    if (instant) {
-      pointer.getBoundingClientRect();
-      pointer.style.transition = '';
-    }
+    if (instant) { pointer.getBoundingClientRect(); pointer.style.transition = ''; }
   };
   const target = () => {
     const r = root.getBoundingClientRect(), b = btn.getBoundingClientRect();
@@ -61,12 +47,5 @@ export default function init(root) {
     at(tx + 40, ty + 60);
     pointer.style.opacity = '0';
     await api.wait(400);
-  }, {
-    still: () => {
-      pointer.style.opacity = '0';
-      row.classList.remove('is-busy');
-      row.classList.add('is-on');
-      tally();
-    }
-  });
+  }, { still: () => { pointer.style.opacity = '0'; row.classList.remove('is-busy'); row.classList.add('is-on'); tally(); } });
 }
