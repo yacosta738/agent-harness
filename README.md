@@ -173,7 +173,7 @@ control
 plane re-checks the tree when it captures the review and rejects changes; for a read-only guarantee
 against concurrent local processes, use a Unix environment.
 
-## Commands (24)
+## Commands (25)
 
 Two standards are used, separated on purpose:
 
@@ -188,7 +188,7 @@ Two standards are used, separated on purpose:
 | SDD (13)          | `sdd-init`, `sdd-explore`, `sdd-propose`, `sdd-spec`, `sdd-design`, `sdd-tasks`, `sdd-apply`, `sdd-verify`, `sdd-qa`, `sdd-archive`, `sdd-new`, `sdd-ff`, `sdd-continue` |
 | SDD Companion (1) | `spec-from-code`                                                                                                                                                         |
 | Diagrams (3)      | `diagram-export`, `diagram-import-drawio`, `diagram-import-mermaid`                                                                                                      |
-| Assorted (7)      | `a11y-expert`, `build-and-run-macos-app`, `deterministify`, `fix-codesign-error`, `test-macos-app`, `pr-watch`, `review`                                                 |
+| Assorted (8)      | `a11y-expert`, `build-and-run-macos-app`, `deterministify`, `fix-codesign-error`, `test-macos-app`, `pr-watch`, `review`, `security-audit`                               |
 
 The five Vercel commands were retired from the active catalog. They are preserved, together with the
 Vercel skills, in the local canonical ZIP `~/Documents/vercel.zip`, outside the repository. The ZIP
@@ -270,7 +270,7 @@ Also in `adapters/opencode/opencode.json`:
 ```
 agent-harness/
 ├── prompts/                  ← ORCHESTRATOR.md (kerrigan), acs/, team/ (10), sdd/ (10), linear-pm, lens/mirror/scalpel
-├── commands/                ← 24 comandos (13 SDD + 3 diagramas + 7 varios + 1 spec-from-code)
+├── commands/                ← 25 comandos (13 SDD + 3 diagramas + 8 varios + 1 spec-from-code)
 ├── skills/                  ← 128 skills in 19 groups (filesystem = truth)
 ├── docs/                    ← Platform-specific setup guides
 │   ├── WINDOWS.md          ← Windows: Node 18+ only, no WSL required
