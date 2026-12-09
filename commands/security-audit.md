@@ -37,10 +37,12 @@ read-only, scoped source-code security review of those paths in the current loca
 - **`--quick` | `--standard` (default) | `--deep`**: maps directly to the `security-audit` run
   profile (`quick`, `standard`, `deep`).
 - **`--focus=<domains>`**: optional comma-separated focus filter to prioritize domain companion
-  files in `skills/security/security-audit/` (for example: `auth`/`web` → `WEB-PROTOCOL-AND-AUTH.md`,
+  files in `skills/security/security-audit/` (for example: `auth`/`web` →
+  `WEB-PROTOCOL-AND-AUTH.md`,
   `iac`/`cloud` → `CLOUD-AND-DEPLOYMENT.md`, `cicd`/`deps` → `SUPPLY-CHAIN-AND-RELEASE.md`,
   `data` → `DATA-ISOLATION-AND-LIFECYCLE.md`, `client` → `CLIENT-SIDE.md`,
-  `rpc`/`messaging` → `PROTOCOLS-RPC-AND-MESSAGING.md`, `memory`/`rust` → `MEMORY-SAFETY-AND-BINARY.md`,
+  `rpc`/`messaging` → `PROTOCOLS-RPC-AND-MESSAGING.md`, `memory`/`rust` →
+  `MEMORY-SAFETY-AND-BINARY.md`,
   `ai`/`llm` → `AI-AND-LLM.md`, `desktop`/`mobile` → `DESKTOP-MOBILE-AND-LOCAL-IPC.md`,
   `dos`/`availability` → `RESOURCE-EXHAUSTION-AND-AVAILABILITY.md`). Load only the companions that
   match the detected stack and focus.
@@ -56,8 +58,8 @@ read-only, scoped source-code security review of those paths in the current loca
 ## Execution posture
 
 Analyze through three simultaneous defensive lenses — **Auditor** (flaws and broken controls),
-**Attacker** (realistic reachable exploitation path across a real trust boundary), and
-**Architect** (trust boundaries, data flows, least privilege) — aiming for maximum real risk
+**Attacker** (realistic reachable exploitation path across a real trust boundary), and **Architect**
+(trust boundaries, data flows, least privilege) — aiming for maximum real risk
 reduction, not finding count.
 
 Follow all six phases of `skills/security/security-audit/SKILL.md` in full audit mode:

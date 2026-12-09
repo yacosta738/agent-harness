@@ -183,7 +183,8 @@ export function glslProblems(src) {
   });
   // declared names: "type name" (variables, struct fields, parameters, functions), and the further
   // names of a list ("float a = 1.0, b;")
-  const decl = new RegExp(`(?<![\\w.])(${[...types].join('|')})\\s+([A-Za-z_]\\w*)`,
+  const decl = new RegExp(
+      `(?<![\\w.])(${[...types].join('|')})\\s+([A-Za-z_]\\w*)`,
       'g');
   for (const m of code.matchAll(decl)) {
     const names = [m[2]];

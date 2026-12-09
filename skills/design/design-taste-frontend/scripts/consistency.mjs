@@ -21839,11 +21839,13 @@ function lib() {
       };
       const DW = '(mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)s?\\.?';
       const T = '(\\d{1,2})(?:[:.](\\d{2}))?\\s*(am|pm|h)?';
-      const reRange = new RegExp(`(?:^|[^\\d€$£.,:])${T}\\s*(?:to|until|till|–|—|-|bis)\\s*${T}(?![\\d%])`,
+      const reRange = new RegExp(
+          `(?:^|[^\\d€$£.,:])${T}\\s*(?:to|until|till|–|—|-|bis)\\s*${T}(?![\\d%])`,
           'i');
       const reFrom = new RegExp(`\\b(?:from|opens? at)\\s+${T}(?![\\d%.,])`,
           'i');
-      const reDays = new RegExp(`\\b${DW}(?:\\s*(?:to|–|—|-|through|until)\\s*${DW})?(?![a-z])`,
+      const reDays = new RegExp(
+          `\\b${DW}(?:\\s*(?:to|–|—|-|through|until)\\s*${DW})?(?![a-z])`,
           'ig');
       const hr = (h, m, ap) => {
         let x = +h + (m ? +m / 60 : 0);

@@ -517,8 +517,8 @@ the page doesn't shift.
   non-interactive, and hidden elements (whether hidden temporarily or permanently) must not be
   focusable. (2.4.3 Focus Order (Level A))
 - **Mandatory - Don't use positive `tabindex` values:** Never apply `tabindex="1"` (or any value >
-  0) to elements, as doing so imposes a tab order on the page that bears no resemblance to the
-  intended or expected tab order. (2.4.3 Focus Order (Level A))
+    0) to elements, as doing so imposes a tab order on the page that bears no resemblance to the
+       intended or expected tab order. (2.4.3 Focus Order (Level A))
 
 ### Keyboard handlers
 

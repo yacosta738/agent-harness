@@ -131,7 +131,8 @@ Make `.SwipeReveal` a two-column grid (`grid-template-columns: 100% max-content`
 > If you also want to reveal controls on the left (`inline-start`) side using three columns
 > (`grid-template-columns: max-content 100% max-content`) or two columns (`max-content 100%`), place
 > the leading `.SwipeReveal-panel` before `.SwipeReveal-content`. Because `.SwipeReveal-content` has
-> `scroll-initial-target: nearest`, the scroll container initially rests on the content column rather
+> `scroll-initial-target: nearest`, the scroll container initially rests on the content column
+> rather
 > than the leading panel.
 
 ### Step 3: Reveal controls when trigger button is activated

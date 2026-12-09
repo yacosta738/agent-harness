@@ -223,7 +223,8 @@
         <!-- a photograph of the client's work, place or product (its own frame: no caption under it);
              or a window, a phone or an object as the dealt hero says -->
         <div class="hero-visual frame frame--photo span-6 start-7">
-          <img alt="[what it shows]" class="frame__img" data-source="[client | library | shoot]" data-subject="[what it is of]"
+          <img alt="[what it shows]" class="frame__img" data-source="[client | library | shoot]"
+               data-subject="[what it is of]"
                fetchpriority="high" src="[photo]">
         </div>
       </div>
@@ -332,7 +333,8 @@
           <figure class="quote span-8">
             <blockquote>[What the customer said, in their words, at most 40 words.]</blockquote>
             <div class="person"><img alt="[Full name]" height="40" src="[portrait]"
-                                     width="40"><span><span class="person__name">[Full name]</span><span
+                                     width="40"><span><span
+                class="person__name">[Full name]</span><span
                 class="person__role">[Role], [Company]</span></span></div>
           </figure>
           <div class="stat-aside span-3 start-10">
@@ -532,7 +534,8 @@
       </a>
     </div>
     <div class="close__media"><img alt="[what it shows]"
-                                   data-source="[client | library | shoot]" data-subject="[what it is of]"
+                                   data-source="[client | library | shoot]"
+                                   data-subject="[what it is of]"
                                    loading="lazy"
                                    src="[a second photograph, never the hero's]"></div>
   </div>
@@ -595,7 +598,8 @@
        mailto: on .example (a stand-in the report lists) and no success line is shown. data-sent names what was sent
        in the button's own words ("Request a table" -> "Your table request is in. We reply within a day."). Six fields
        at most; never a modal. -->
-  <form action="mailto:[hello@brand.example]" class="form" data-endpoint="" data-sent="[Your table request is in. We reply within a day.]"
+  <form action="mailto:[hello@brand.example]" class="form" data-endpoint=""
+        data-sent="[Your table request is in. We reply within a day.]"
         enctype="text/plain" method="post" novalidate>
     <div class="field"><label for="f-name">[Name]</label>
       <input aria-describedby="f-name-err" autocomplete="name" id="f-name" name="name" required
@@ -603,7 +607,8 @@
       <p class="field__error" hidden id="f-name-err">[Write the name the booking is under.]</p>
     </div>
     <div class="field"><label for="f-email">[Email]</label>
-      <input aria-describedby="f-email-err" autocomplete="email" id="f-email" inputmode="email" name="email" required
+      <input aria-describedby="f-email-err" autocomplete="email" id="f-email" inputmode="email"
+             name="email" required
              type="email">
       <p class="field__error" hidden id="f-email-err">[Write an email address with an @, like
         name@example.com.]</p></div>
@@ -612,7 +617,8 @@
              type="text">
       <p class="field__error" hidden id="f-date-err">[Write the day you want to come.]</p></div>
     <div class="field"><label for="f-guests">[Guests]</label>
-      <input aria-describedby="f-guests-err" autocomplete="off" id="f-guests" inputmode="numeric" name="guests" required
+      <input aria-describedby="f-guests-err" autocomplete="off" id="f-guests" inputmode="numeric"
+             name="guests" required
              type="text">
       <p class="field__error" hidden id="f-guests-err">[Write how many people, as a number.]</p>
     </div>

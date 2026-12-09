@@ -1,6 +1,7 @@
 <svg height="265" viewBox="0 0 256 265" width="256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient gradientTransform="matrix(3.3067, 0, 0, 3.3067, -2.998711, -0.009424)" gradientUnits="userSpaceOnUse" id="a" x1="70.786" x2="6.447"
+    <linearGradient gradientTransform="matrix(3.3067, 0, 0, 3.3067, -2.998711, -0.009424)"
+      gradientUnits="userSpaceOnUse" id="a" x1="70.786" x2="6.447"
       y1="12.393"
       y2="74.468">
       <stop offset="0.048" stop-color="#fff44f"/>
@@ -12,7 +13,8 @@
       <stop offset="0.534" stop-color="#ff3647"/>
       <stop offset="0.705" stop-color="#e31587"/>
     </linearGradient>
-    <linearGradient gradientTransform="matrix(3.3067, 0, 0, 3.3067, -2.998711, -0.009424)" gradientUnits="userSpaceOnUse" id="l" x1="70.013" x2="15.267"
+    <linearGradient gradientTransform="matrix(3.3067, 0, 0, 3.3067, -2.998711, -0.009424)"
+      gradientUnits="userSpaceOnUse" id="l" x1="70.013" x2="15.267"
       y1="12.061"
       y2="66.806">
       <stop offset="0.167" stop-color="#fff44f" stop-opacity=".8"/>
@@ -20,7 +22,9 @@
       <stop offset="0.489" stop-color="#fff44f" stop-opacity=".217"/>
       <stop offset="0.6" stop-color="#fff44f" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient cx="-7907.187" cy="-8515.121" gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7907.187" cy="-8515.121"
+      gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)"
+      gradientUnits="userSpaceOnUse"
       id="b"
       r="80.797">
       <stop offset="0.129" stop-color="#ffbd4f"/>
@@ -33,7 +37,9 @@
       <stop offset="0.782" stop-color="#eb0878"/>
       <stop offset="0.86" stop-color="#e50080"/>
     </radialGradient>
-    <radialGradient cx="-7936.711" cy="-8482.089" gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7936.711" cy="-8482.089"
+      gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)"
+      gradientUnits="userSpaceOnUse"
       id="c"
       r="80.797">
       <stop offset="0.3" stop-color="#960e18"/>
@@ -42,7 +48,9 @@
       <stop offset="0.497" stop-color="#f5334b" stop-opacity=".094"/>
       <stop offset="0.53" stop-color="#ff3750" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient cx="-7926.97" cy="-8533.457" gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7926.97" cy="-8533.457"
+      gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)"
+      gradientUnits="userSpaceOnUse"
       id="d"
       r="58.534">
       <stop offset="0.132" stop-color="#fff44f"/>
@@ -50,7 +58,9 @@
       <stop offset="0.506" stop-color="#ff9d12"/>
       <stop offset="0.526" stop-color="#ff980e"/>
     </radialGradient>
-    <radialGradient cx="-7945.648" cy="-8460.984" gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7945.648" cy="-8460.984"
+      gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)"
+      gradientUnits="userSpaceOnUse"
       id="e"
       r="38.471">
       <stop offset="0.353" stop-color="#3a8ee6"/>
@@ -58,7 +68,9 @@
       <stop offset="0.669" stop-color="#9059ff"/>
       <stop offset="1" stop-color="#c139e6"/>
     </radialGradient>
-    <radialGradient cx="-7935.62" cy="-8491.546" gradientTransform="matrix(3.214113, -0.777075, 0.909343, 3.763025, 33365.913535, 25904.013598)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7935.62" cy="-8491.546"
+      gradientTransform="matrix(3.214113, -0.777075, 0.909343, 3.763025, 33365.913535, 25904.013598)"
+      gradientUnits="userSpaceOnUse"
       id="f"
       r="20.397">
       <stop offset="0.206" stop-color="#9059ff" stop-opacity="0"/>
@@ -66,7 +78,9 @@
       <stop offset="0.747" stop-color="#7716a8" stop-opacity=".45"/>
       <stop offset="0.975" stop-color="#6e008b" stop-opacity=".6"/>
     </radialGradient>
-    <radialGradient cx="-7937.731" cy="-8518.427" gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7937.731" cy="-8518.427"
+      gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)"
+      gradientUnits="userSpaceOnUse"
       id="g"
       r="27.676">
       <stop offset="0" stop-color="#ffe226"/>
@@ -76,7 +90,9 @@
       <stop offset="0.732" stop-color="#ff7e37"/>
       <stop offset="0.792" stop-color="#ff7139"/>
     </radialGradient>
-    <radialGradient cx="-7915.977" cy="-8535.981" gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7915.977" cy="-8535.981"
+      gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)"
+      gradientUnits="userSpaceOnUse"
       id="h"
       r="118.081">
       <stop offset="0.113" stop-color="#fff44f"/>
@@ -85,7 +101,9 @@
       <stop offset="0.716" stop-color="#ff3647"/>
       <stop offset="0.904" stop-color="#e31587"/>
     </radialGradient>
-    <radialGradient cx="-7927.165" cy="-8522.859" gradientTransform="matrix(0.347204, 3.290167, -2.159276, 0.228162, -15491.59662, 28008.376464)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7927.165" cy="-8522.859"
+      gradientTransform="matrix(0.347204, 3.290167, -2.159276, 0.228162, -15491.59662, 28008.376464)"
+      gradientUnits="userSpaceOnUse"
       id="i"
       r="86.499">
       <stop offset="0" stop-color="#fff44f"/>
@@ -97,7 +115,9 @@
       <stop offset="0.57" stop-color="#ff3647"/>
       <stop offset="0.737" stop-color="#e31587"/>
     </radialGradient>
-    <radialGradient cx="-7938.383" cy="-8508.176" gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7938.383" cy="-8508.176"
+      gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)"
+      gradientUnits="userSpaceOnUse"
       id="j"
       r="73.72">
       <stop offset="0.137" stop-color="#fff44f"/>
@@ -106,7 +126,9 @@
       <stop offset="0.655" stop-color="#ff3647"/>
       <stop offset="0.904" stop-color="#e31587"/>
     </radialGradient>
-    <radialGradient cx="-7918.923" cy="-8503.861" gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="-7918.923" cy="-8503.861"
+      gradientTransform="matrix(3.3067, 0, 0, 3.3067, 26367.937522, 28186.305366)"
+      gradientUnits="userSpaceOnUse"
       id="k"
       r="80.686">
       <stop offset="0.094" stop-color="#fff44f"/>

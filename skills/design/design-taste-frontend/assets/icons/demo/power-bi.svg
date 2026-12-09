@@ -1,7 +1,8 @@
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" height="342"
   viewBox="0 0 256 342" width="256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="power-bi-linearGradient-1" x1="42.5926042%" x2="57.2448958%" y1="-9.35203125e-07%"
+    <linearGradient id="power-bi-linearGradient-1" x1="42.5926042%" x2="57.2448958%"
+      y1="-9.35203125e-07%"
       y2="93.1735417%">
       <stop offset="0%" stop-color="#E6AD10"></stop>
       <stop offset="100%" stop-color="#C87E0E"></stop>

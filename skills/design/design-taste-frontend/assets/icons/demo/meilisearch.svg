@@ -1,16 +1,19 @@
 <svg height="150" viewBox="0 0 256 150" width="256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="meilisearchLinearGradient-1" x1="153.820608%" x2="19.1721041%" y1="-7.63826138%"
+    <linearGradient id="meilisearchLinearGradient-1" x1="153.820608%" x2="19.1721041%"
+      y1="-7.63826138%"
       y2="89.2387581%">
       <stop offset="0%" stop-color="#FF5CAA"></stop>
       <stop offset="100%" stop-color="#FF4E62"></stop>
     </linearGradient>
-    <linearGradient id="meilisearchLinearGradient-2" x1="117.3253%" x2="-17.3229972%" y1="-7.63849731%"
+    <linearGradient id="meilisearchLinearGradient-2" x1="117.3253%" x2="-17.3229972%"
+      y1="-7.63849731%"
       y2="89.2384892%">
       <stop offset="0%" stop-color="#FF5CAA"></stop>
       <stop offset="100%" stop-color="#FF4E62"></stop>
     </linearGradient>
-    <linearGradient id="meilisearchLinearGradient-3" x1="80.8280376%" x2="-53.8207274%" y1="-7.63849731%"
+    <linearGradient id="meilisearchLinearGradient-3" x1="80.8280376%" x2="-53.8207274%"
+      y1="-7.63849731%"
       y2="89.2384892%">
       <stop offset="0%" stop-color="#FF5CAA"></stop>
       <stop offset="100%" stop-color="#FF4E62"></stop>

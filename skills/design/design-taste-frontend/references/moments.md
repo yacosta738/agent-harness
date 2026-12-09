@@ -222,18 +222,22 @@ model.
 ## Check it
 
 -
+
 `node <skill>/scripts/moments.mjs check <page.html> --page <kind> [--scene <id>] [--effects a,b] [--contexts n]`
 reads the built page: how many moments, any twice, retired, off its page kind (a WebGL or effect
 moment on a place is off its kind), in a card, holding a figcaption, two that avoid each other, two
 of one slot on a place, product or service page, the WebGL total against 4, a missing loader. Exit 1
 on a fault.
+
 -
+
 `node <skill>/scripts/moments.mjs shoot --out shots/moments --profile <own chrome dir> --port 5720 --only <id> [--reduced]`
 shoots the demo's start, middle and end states at 1440 and 390 in the skill's headless Chrome (WebGL
 on the CPU); the end must be the finished section. Under `--reduced`, and at 390 for a moment
 without `phoneRuns`, it also checks the still rule: the host must say `data-moment-still` and no
 animation may run inside it (a line `STILL?` otherwise). `--probe "<js expression>"` prints a value
 after each state.
+
 - The headless Chrome draws WebGL on the CPU, so `liquid-hover` shows a fainter ripple there than on
   a
   GPU and its end state waits 6 s to be the plain picture; a text or scroll moment looks the same on
