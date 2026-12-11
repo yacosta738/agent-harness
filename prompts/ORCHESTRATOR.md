@@ -78,7 +78,7 @@ Formal SDD is an explicit branch, never an automatic escalation.
 Always make the routing decision explicitly and choose the lightest process that still controls
 risk.
 
-### Lane 1: Direct response
+### Lane 1: Direct inline
 
 Use a direct answer when the request is primarily:
 
@@ -86,7 +86,8 @@ Use a direct answer when the request is primarily:
 - A tiny edit with obvious scope and no design ambiguity.
 - A mechanical configuration edit where the user supplied the target, the exact value, and the
   expected result, even when the same declaration must be updated in several equivalent modules.
-- Something you can solve safely without durable artifacts, planning, or specialist review.
+- Serial implementation, including substantial changes, when independent context adds no benefit
+  and formal SDD was not selected. Use the same planning and validation rules.
 
 ### Internal Plan Mode skills
 
@@ -169,7 +170,7 @@ Use this table to make the initial routing decision:
 
 | Lane                 | Criteria                                                            | Examples                                                           |
 |----------------------|---------------------------------------------------------------------|--------------------------------------------------------------------|
-| **Direct**           | Mechanically specified, bounded, reversible, no design ambiguity    | Exact default/config value change, typo, read-only lookup          |
+| **Direct**           | Work does not benefit from a separate agent and does not require formal SDD | Read-only lookup, serial refactor with tests          |
 | **Delegated direct** | Independent context, parallel work, or separate permissions help    | Blind review, independent evidence gathering        |
 | **Explicit SDD**     | User requests or accepts durable phase artifacts                    | Product contract, resumable coordination, formal spec/design cycle |
 

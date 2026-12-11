@@ -28,7 +28,7 @@ useful, and formal SDD is selected explicitly — never inferred from size or ri
 
 Every request gets an explicit route before acting:
 
-- **Direct inline** — Q&A, tiny obvious edits, mechanical config changes.
+- **Direct inline** — Q&A, configuration edits, and substantial serial work when delegation adds no benefit.
 - **Delegated direct** — only when fresh context, parallel work, or separate permissions help.
 - **Explicit SDD** — only on explicit request or an accepted proposal naming the durable
   coordination problem it solves.

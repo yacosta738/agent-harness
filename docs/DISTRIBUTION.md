@@ -185,6 +185,20 @@ should be reviewed and merged before use. Harness commands are adapted as Antigr
 OpenCode-only permission and provider settings are not translated. This target does not write to
 `~/.gemini/` or install CLI-wide settings.
 
+## Upgrading an existing native install
+
+An overlay copy does not remove previously installed agent files. Before upgrading, check the
+agent directory for these retired names: `tech-lead`, `senior-dev`, `devops-engineer`,
+`qa-engineer`, `security-engineer`, `performance-engineer`, `ux-designer`,
+`data-engineer`, `product-manager`, `code-reviewer`, and `linear-pm`.
+
+Check `.claude/agents/<name>.md` or `.junie/agents/<name>.md`, or
+`.agents/agents/<name>/agent.md` for Antigravity. Use the same paths under the user
+configuration root for a global install. Compare each candidate with a bundle rendered from the
+exact previously installed Agent Harness revision. Move only files that match that generated
+copy to a backup outside the discovery directories. Leave custom, modified, symlinked, or
+unidentified files in place. Never replace the entire agents directory.
+
 ## Commands reference
 
 | Command                             | Description                           |
