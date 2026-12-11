@@ -73,9 +73,8 @@ Documentation & Collaboration: `list_documents`, `get_document`, `search_documen
 
 ## Practical Workflows
 
-When the user asks for heavier planning, issue triage across multiple tickets, or project
-orchestration, prefer routing to the `linear-pm` subagent after clarifying scope. Use this skill for
-direct workflow guidance and smaller, focused Linear operations.
+Use this workflow for both focused Linear updates and larger planning or triage requests.
+For multiple issues, group read-only lookups first and confirm the intended scope before writes.
 
 - Sprint Planning: Review open issues for a target team, pick top items by priority, and create a
   new cycle (e.g., "Q1 Performance Sprint") with assignments.
