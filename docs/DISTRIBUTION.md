@@ -199,6 +199,14 @@ exact previously installed Agent Harness revision. Move only files that match th
 copy to a backup outside the discovery directories. Leave custom, modified, symlinked, or
 unidentified files in place. Never replace the entire agents directory.
 
+When upgrading from a version that used SDD executors, apply the same check to the ten retired
+phase names: `sdd-init`, `sdd-explore`, `sdd-propose`, `sdd-spec`, `sdd-design`, `sdd-tasks`,
+`sdd-apply`, `sdd-verify`, `sdd-qa`, and `sdd-archive`. This applies only to **agent
+definitions**, not the same-named skills or commands. Update the harness-owned copies of the
+SDD skills and commands from the new bundle. A no-clobber copy leaves outdated files active;
+compare against the previous bundle and merge any local edits rather than overwriting them.
+Keep the existing `.agents/sdd/` project state and reports.
+
 ## Commands reference
 
 | Command                             | Description                           |
