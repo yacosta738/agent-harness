@@ -22,10 +22,7 @@ jobs:
         with:
           node-version: 26
       - name: Install locked dependencies
-        run: |
-          corepack enable
-          corepack prepare pnpm@9.15.9 --activate
-          pnpm install --frozen-lockfile
+        run: npm exec --yes --package=pnpm@9.15.9 -- pnpm install --frozen-lockfile
       - run: npm run validate
       - run: node --test tests/*.test.mjs
       - run: npm run deploy:all
