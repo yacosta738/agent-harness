@@ -185,6 +185,28 @@ should be reviewed and merged before use. Harness commands are adapted as Antigr
 OpenCode-only permission and provider settings are not translated. This target does not write to
 `~/.gemini/` or install CLI-wide settings.
 
+## Upgrading an existing native install
+
+An overlay copy does not remove previously installed agent files. Before upgrading, check the
+agent directory for these retired names: `tech-lead`, `senior-dev`, `devops-engineer`,
+`qa-engineer`, `security-engineer`, `performance-engineer`, `ux-designer`,
+`data-engineer`, `product-manager`, `code-reviewer`, and `linear-pm`.
+
+Check `.claude/agents/<name>.md` or `.junie/agents/<name>.md`, or
+`.agents/agents/<name>/agent.md` for Antigravity. Use the same paths under the user
+configuration root for a global install. Compare each candidate with a bundle rendered from the
+exact previously installed Agent Harness revision. Move only files that match that generated
+copy to a backup outside the discovery directories. Leave custom, modified, symlinked, or
+unidentified files in place. Never replace the entire agents directory.
+
+When upgrading from a version that used SDD executors, apply the same check to the ten retired
+phase names: `sdd-init`, `sdd-explore`, `sdd-propose`, `sdd-spec`, `sdd-design`, `sdd-tasks`,
+`sdd-apply`, `sdd-verify`, `sdd-qa`, and `sdd-archive`. This applies only to **agent
+definitions**, not the same-named skills or commands. Update the harness-owned copies of the
+SDD skills and commands from the new bundle. A no-clobber copy leaves outdated files active;
+compare against the previous bundle and merge any local edits rather than overwriting them.
+Keep the existing `.agents/sdd/` project state and reports.
+
 ## Commands reference
 
 | Command                             | Description                           |

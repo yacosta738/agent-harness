@@ -30,8 +30,8 @@ Ask: **"How many parts of the system does this touch?"**
 
 - **1 surface** (one isolated behavior) → Direct
 - **2-3 surfaces** (a workflow, configuration) → Direct or Delegated direct
-- **4+ surfaces** (multiple features, services) → Delegated direct unless Explicit SDD is
-  requested
+- **4+ surfaces** (multiple features, services) → Direct for serial work; Delegated direct only
+  when independent context, parallel work, or separate permissions help
 
 Count independently changing behaviors, not files. Updating one exact default across repeated
 module declarations is one surface. Multiple files alone never force SDD.
@@ -61,7 +61,7 @@ Ask: **"What happens if we get this wrong?"**
 Ask: **"Is it isolated, or does it depend on other things?"**
 
 - Independent, no downstream effects → Direct or Delegated direct
-- Coupled to other systems → Delegated direct, unless durable SDD artifacts are explicitly requested
+- Coupled to other systems → prefer Direct for serial work; delegate only an independently useful slice
 
 ## Decision Matrix
 
@@ -69,9 +69,9 @@ Ask: **"Is it isolated, or does it depend on other things?"**
 |------------------------------|---------------------------|------------|------------------|-------------------------------------------------------|
 | 1, even if repeated in files | None; exact edit supplied | Yes        | No               | **Direct**                                            |
 | 1                            | Small/temporary           | Yes        | No               | **Direct**                                            |
-| 2-3                          | Small/temporary           | Yes        | Low              | **Delegated direct** when fresh context helps         |
+| 2-3                          | Small/temporary           | Yes        | Low              | **Direct**, or **Delegated direct** when fresh context helps |
 | 2-3                          | Durable/ambiguous         | Any        | Yes              | **Ask whether Explicit SDD is wanted**                |
-| 4+                           | Any                       | Any        | Any              | **Delegated direct** unless Explicit SDD is requested |
+| 4+                           | Any                       | Any        | Any              | **Direct** for serial work; **Delegated direct** when independent work helps |
 | Unclear                      | Unclear                   | Unclear    | Unclear          | **Ask user**                                          |
 
 ### SDD Admission Check

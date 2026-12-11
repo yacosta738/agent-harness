@@ -45,7 +45,6 @@ Do not assign final severity here — that is `attack-path-analysis`.
     - Use the `sonarqube` MCP for prior findings as a starting hypothesis (treat as claims, not
       proof).
     - Use the `gh_grep` MCP for real-world usage patterns of suspect APIs.
-    - Optionally spawn `security-engineer` sub-agents for parallel slices.
 5. For each in-scope surface, evaluate:
     - Source: is the input attacker-controlled per the threat model?
     - Sink: is there a dangerous sink (exec, eval, SQL, path-join,
