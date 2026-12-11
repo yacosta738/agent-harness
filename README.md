@@ -2,7 +2,7 @@
 
 Portable agent configuration for **OpenCode**, **Claude Code**, **JetBrains Junie**, and
 **Antigravity CLI** — Kerrigan, a fullstack architect,
-plus team sub-agents, a Spec-Driven Development (SDD) pipeline, and
+a Spec-Driven Development (SDD) pipeline, independent review, and
 auto-discovered skills and commands.
 
 The filesystem is the source of truth: `skills/**/SKILL.md` for skills, `commands/*.md` for
@@ -29,7 +29,7 @@ useful, and formal SDD is selected explicitly — never inferred from size or ri
 Every request gets an explicit route before acting:
 
 - **Direct inline** — Q&A, tiny obvious edits, mechanical config changes.
-- **Delegated direct** — broad exploration, 2+ non-trivial writes, or specialist depth helps.
+- **Delegated direct** — only when fresh context, parallel work, or separate permissions help.
 - **Explicit SDD** — only on explicit request or an accepted proposal naming the durable
   coordination problem it solves.
 
@@ -81,17 +81,11 @@ output contract; it does not claim official ASD-STE100 compliance.
 
 ## Agents
 
-25 agents registered in `adapters/opencode/opencode.json`, with `default_agent` set to `kerrigan` so
+14 agents registered in `adapters/opencode/opencode.json`, with `default_agent` set to `kerrigan` so
 a new session starts with the orchestrator:
 
 - **kerrigan** — primary. Senior fullstack architect (15+ years). Warm, direct, practical.
-  Answers simple questions directly, delegates the rest, challenges bad decisions with evidence.
-- **linear-pm** — Linear issues, sprints, priorities (P0–P3), states (Backlog → Todo → In Progress →
-  In Review → Done).
-- **Team specialists** (10) — `tech-lead`, `senior-dev`, `devops-engineer`, `qa-engineer`,
-  `security-engineer`, `performance-engineer`, `ux-designer`, `data-engineer`, `product-manager`,
-  `code-reviewer`. Registered as flat `subagent` agents and listed in Kerrigan's `permission.task`
-  allowlist. Kerrigan cannot spawn an agent that is missing from that allowlist.
+  Executes the work directly with on-demand skills and tools; delegates only when useful or required by explicit SDD.
 - **SDD phase executors** (`prompts`, 10) — `sdd-init`, `sdd-explore`, `sdd-propose`,
   `sdd-spec`, `sdd-design`, `sdd-tasks`, `sdd-apply`, `sdd-verify`, `sdd-qa`, `sdd-archive`.
   Each delegated prompt is a brief contract; the procedure lives in `skills/sdd/<phase>/SKILL.md`
@@ -101,10 +95,9 @@ a new session starts with the orchestrator:
 - **Review protocol** — `lens`, `mirror` (blind judges, with `edit` denied so they cannot modify the
   candidate), `scalpel` (surgical fixes only).
 
-Agent registration is verified against the runtime, not only against the JSON: `npm run test:agents`
-starts an isolated OpenCode instance and asserts that every declared agent appears in
-`opencode debug agents`. A nested `subagents` block looks valid but is silently ignored, so the JSON
-shape alone is not evidence.
+Domain work uses existing skills such as `codebase-architecture`, `qa-session`, and `linear`
+in the primary agent. RDD's `code-reviewer` name remains a receipt identifier for an inline review,
+not a registered agent. Run `npm run deploy:all` to validate the four bundles.
 
 Agent capability is declared with `permission`, which the runtime enforces. The legacy `tools` map
 is
@@ -269,7 +262,7 @@ Also in `adapters/opencode/opencode.json`:
 
 ```
 agent-harness/
-├── prompts/                  ← ORCHESTRATOR.md (kerrigan), acs/, team/ (10), sdd/ (10), linear-pm, lens/mirror/scalpel
+├── prompts/                  ← ORCHESTRATOR.md (kerrigan), acs/, sdd/ (10), lens/mirror/scalpel
 ├── commands/                ← 25 comandos (13 SDD + 3 diagramas + 8 varios + 1 spec-from-code)
 ├── skills/                  ← 128 skills in 19 groups (filesystem = truth)
 ├── docs/                    ← Platform-specific setup guides

@@ -41,8 +41,6 @@
     "delegation": {
       "include": [
         "commands/**/*.md",
-        "prompts/team/**",
-        "prompts/linear-pm.md",
         "skills/workflow/**"
       ]
     },

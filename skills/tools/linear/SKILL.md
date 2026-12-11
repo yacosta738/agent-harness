@@ -26,7 +26,7 @@ update issues, projects, documentation, and collaboration data.
 
 If Linear tools are unavailable, pause and ask the user to enable the Linear integration:
 
-1. Enable the `linear` MCP entry in `editors/agents/opencode/opencode.json` for this environment or
+1. Enable the `linear` MCP entry in `the runtime configuration` for this environment or
    session.
 2. Complete the Linear auth flow if OpenCode prompts for it.
 3. Restart OpenCode or the current session if the tools still do not appear.
@@ -51,6 +51,9 @@ Execute Linear tool calls in logical batches:
 - Read first (list/get/search) to build context.
 - Create or update next (issues, projects, labels, comments) with all required fields.
 - For bulk operations, explain the grouping logic before applying changes.
+- Search for duplicates before creating issues. Use the team’s existing labels and priorities,
+  record acceptance criteria, and link related tickets and PRs. When requested, add estimates
+  and cycle assignments. Move or close issues only based on verified progress.
 
 ### Step 4
 

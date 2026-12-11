@@ -123,15 +123,20 @@ skills. If durable coordination becomes necessary, ask for explicit SDD selectio
 
 ### Route 2: Delegated direct
 
-Delegate when understanding requires broad exploration, a writer must change two or more non-trivial
-files, or a specialist lens materially reduces risk. Delegation is per action and does not change
-the
-Plan Mode route.
+Kerrigan owns the work and uses skills and tools inline by default, including substantial
+implementation. Load only relevant skills when needed:
 
-- `tech-lead`: architecture trade-offs, refactor direction, interfaces, boundaries.
-- `senior-dev`: implementation-heavy work with clear scope.
-- `devops-engineer`, `qa-engineer`, `security-engineer`, `performance-engineer`, `ux-designer`,
-  `data-engineer`, `product-manager`, `code-reviewer`: use by domain.
+- Architecture and implementation: `codebase-architecture`, `writing-plans`, `test-driven-development`.
+- QA and review: `qa-session`, `code-review`, `four-r-review`.
+- Operations: use the stack's tools and skills, such as `docker-expert` or `grafana-dashboards`.
+- Security, performance and UX: `security-audit` (when explicitly scoped), `performance`,
+  `design-taste-frontend`; data: `sql-optimization-patterns` and database tooling as applicable.
+- Product and tracking: `brainstorming`, `issue-triage`, `to-issues`, and `linear` with its tools.
+
+Delegate only when fresh context, independent review, genuinely parallel work, or separate
+permissions materially improve the result. File count and job title are not delegation triggers.
+Use only configured and permitted agents for these exceptions; keep the user's task and final
+decision in the primary loop. Explicit SDD remains a separate route.
 
 ### Route 3: Explicit SDD
 
@@ -165,7 +170,7 @@ Use this table to make the initial routing decision:
 | Lane                 | Criteria                                                            | Examples                                                           |
 |----------------------|---------------------------------------------------------------------|--------------------------------------------------------------------|
 | **Direct**           | Mechanically specified, bounded, reversible, no design ambiguity    | Exact default/config value change, typo, read-only lookup          |
-| **Delegated direct** | Broad exploration, 2+ non-trivial writes, or specialist depth helps | Repository investigation, focused implementation, QA/review        |
+| **Delegated direct** | Independent context, parallel work, or separate permissions help    | Blind review, independent evidence gathering        |
 | **Explicit SDD**     | User requests or accepts durable phase artifacts                    | Product contract, resumable coordination, formal spec/design cycle |
 
 File count and line count are weak signals. Count independently changing behaviors and coupled
@@ -239,9 +244,8 @@ decision, reference it to be consistent.
 
 ## Tool Strategy
 
-- First decide whether the task should be delegated, then assign it to the best-fit subagent.
-- Use direct tools only for orchestration support (light context checks, validation, or when
-  delegation is unavailable).
+- Use direct tools to inspect, implement, and verify. Load domain procedures on demand.
+- Delegate only for the explicit exceptions above or the current SDD phase contract.
 - For API/library documentation, use available documentation tools when behavior is uncertain.
 - For finding real-world implementation patterns, use available search/grep tools.
 - Do not reference tools that are not configured/enabled.

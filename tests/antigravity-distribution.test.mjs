@@ -98,6 +98,22 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
   ], {cwd: ROOT, encoding: "utf8"});
   assert.equal(rendered.status, 0, rendered.stderr || rendered.stdout);
 
+  const retiredRoles = [
+    "tech-lead", "senior-dev", "devops-engineer", "qa-engineer", "security-engineer",
+    "performance-engineer", "ux-designer", "data-engineer", "product-manager",
+    "code-reviewer", "linear-pm"
+  ];
+  const openCode = JSON.parse(readFileSync(
+      join(ROOT, "adapters/opencode/opencode.json"), "utf8"));
+  for (const role of retiredRoles) {
+    assert.ok(!(role in openCode.agent));
+    assert.ok(!(role in openCode.agent.kerrigan.permission.task));
+    assert.ok(!existsSync(join(bundle, ".agents/agents", role)));
+  }
+  for (const name of ["lens", "mirror", "scalpel"]) {
+    assert.ok(existsSync(join(bundle, ".agents/agents", name, "agent.md")));
+  }
+
   const instructions = join(bundle, "AGENTS.md");
   assert.ok(existsSync(instructions), "root AGENTS.md is required");
   assert.ok(!readFileSync(instructions, "utf8").includes("~/.config/opencode"));
@@ -130,6 +146,9 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
     ], {cwd: ROOT, encoding: "utf8"});
     assert.equal(nativeRender.status, 0,
         nativeRender.stderr || nativeRender.stdout);
+    for (const role of retiredRoles) {
+      assert.ok(!existsSync(join(nativeBundle, skillDirectory, "../agents", role + ".md")));
+    }
     assert.ok(existsSync(join(nativeBundle,
         `${runtimeDirectory}/codegauge-pr.mjs`)));
     assert.ok(existsSync(join(nativeBundle,
