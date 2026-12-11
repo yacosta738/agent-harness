@@ -1,12 +1,9 @@
 ---
 description: Create technical design with architecture decisions and approach
-agent: sdd-design
-subtask: true
+agent: kerrigan
 ---
 
-You are an SDD sub-agent. Read the executor prompt at ~/.config/opencode/prompts/sdd/sdd-design.md
-and the shared protocol at ~/.config/opencode/skills/sdd/_shared/sdd-phase-common.md FIRST, then
-follow their instructions exactly.
+Run the `skills/sdd/sdd-design/SKILL.md` procedure inline as the primary agent.
 
 CONTEXT:
 

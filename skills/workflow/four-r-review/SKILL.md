@@ -20,7 +20,7 @@ Use when:
 - Asking “is this safe to merge?” or “what are the real risks here?”
 - Writing code in sensitive areas: auth, payments, infra, data, concurrency, retries, external APIs
 - Doing self-review before requesting formal review
-- A code-reviewer agent needs a compact evaluation rubric
+- The current reviewer needs a compact evaluation rubric
 
 Do not use when:
 

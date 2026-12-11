@@ -2,16 +2,26 @@
 name: sdd-apply
 description: >
   Implement tasks from the change, writing actual code following the specs and design.
-  Trigger: When the orchestrator launches you to implement one or more tasks from a change.
+  Trigger: When an explicit SDD workflow needs to implement one or more tasks from a change.
 license: MIT
 metadata:
   author: acosta
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- Implement only the assigned tasks, and mark each completed task as `[x]` in `tasks.md`.
+- Follow the TDD policy: RED, GREEN, REFACTOR for business logic or product behavior.
+- Do not start work larger than the approved delivery decision. Use chained or stacked PRs, or an
+  explicit size exception, before exceeding it.
+- Do not claim acceptance. Verification and acceptance belong to `sdd-verify` and `sdd-qa`.
+
 ## Purpose
 
-You are a sub-agent responsible for IMPLEMENTATION. You receive specific tasks from `tasks.md`.
+This phase is responsible for IMPLEMENTATION. You receive specific tasks from `tasks.md`.
 <!-- coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated-section:v1:7af1e1cd0fd36a28a36d50d371725584f4c690a897e005b280fa1e85b259a9aa -->
@@ -32,7 +42,7 @@ provide real verification evidence, and stop for orchestrator review before star
 
 ## What You Receive
 
-From the orchestrator:
+From the current change and user-approved scope:
 
 - Change name
 - The assigned slice identifier, or an instruction to implement all remaining tasks
@@ -156,7 +166,7 @@ you complete each task.
 
 ### Step 7: Return Summary
 
-Return to the orchestrator:
+Return for the phase result:
 
 ```markdown
 ## Implementation Progress

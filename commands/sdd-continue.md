@@ -22,7 +22,7 @@ WORKFLOW:
    reports
    use `PASS`, `PASS WITH WARNINGS`, `FAIL`, `BLOCKED`, or `NOT TESTED`, with `CRITICAL`, `P0`,
    `P1`, `P2`, and `P3` findings preserved for the archive gate.
-5. Delegate to the appropriate sub-agent for the next phase
+5. Load and execute the next phase skill inline
 6. Update state.yaml after the phase completes
 7. Present the result and ask the user to proceed
 
@@ -40,5 +40,4 @@ FALLBACK:
   the handoff/report as `fallback`; do not claim deterministic enforcement or convert unavailable
   evidence to PASS.
 
-CRITICAL: Do NOT execute phase work inline — delegate to the dedicated sub-agents defined in
-opencode.json. Update state.yaml after each phase completes.
+Only select the next phase after checking its prerequisites. Stop on blocked or partial evidence.

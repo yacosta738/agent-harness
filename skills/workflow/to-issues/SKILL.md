@@ -52,7 +52,7 @@ ADRs when present.
 
 Determine where issues should be created:
 
-- **Linear**: use the Linear skill/tools or `linear-pm` for heavier workflows.
+- **Linear**: load the `linear` skill and use Linear tools.
 - **GitHub Issues**: use GitHub/`gh` workflows.
 - **Local tracker**: write markdown files under a user-approved path.
 

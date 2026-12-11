@@ -670,8 +670,8 @@ function generateCommandFiles(outDir, target) {
     text = text.replace(/^subtask:.*$/gm, "");
 
     // Remove agent: only if the agent doesn't exist in the generated agents
-    // For SDD commands, the agent (e.g., sdd-apply) IS generated, so preserve it
-    if (target === "antigravity" ||
+    // Native targets run SDD in their current primary context.
+    if (target === "antigravity" || /^sdd-/.test(cmdName) ||
         (originalAgent && !opencodeAgents.includes(originalAgent))) {
       text = text.replace(/^agent:.*$/gm, "");
     }
@@ -815,8 +815,6 @@ function generateSkillsDir(outDir, target) {
       cpSync(source, join(sharedDest, category), {recursive: true});
     }
   }
-  cpSync(join(ROOT, "prompts/sdd"), join(sharedDest, "prompts/sdd"),
-      {recursive: true});
 
   const toPosix = (path) => path.split(sep).join("/");
   const relocateCommandSkillRefs = (text) => {
@@ -863,8 +861,6 @@ function generateSkillsDir(outDir, target) {
     const commandText = relocateCommandSkillRefs(
         readFileSync(commandFile, "utf8"))
         .replaceAll(`\`${canonicalSkill}\``, "the skill workflow below")
-        .replaceAll("~/.config/opencode/prompts/sdd/",
-            "../_shared/prompts/sdd/")
         .replaceAll("~/.config/opencode/skills/sdd/_shared/",
             "../_shared/sdd/");
     const skillParsed = parseFrontmatter(skillContent);

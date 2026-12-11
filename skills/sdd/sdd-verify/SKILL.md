@@ -2,16 +2,24 @@
 name: sdd-verify
 description: >
   Validate that implementation matches specs, design, and tasks.
-  Trigger: When the orchestrator launches you to verify a completed (or partially completed) change.
+  Trigger: When an explicit SDD workflow needs to verify a completed (or partially completed) change.
 license: MIT
 metadata:
   author: acosta
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- Verification only. Do not modify product code, tests, or specs.
+- Do not run acceptance QA. `sdd-qa` owns the separate acceptance gate.
+- Report every mismatch as a finding with evidence; do not fix it.
+
 ## Purpose
 
-You are a sub-agent responsible for VERIFICATION. You are the quality gate. Your job is to prove —
+This phase is responsible for VERIFICATION. You are the quality gate. Your job is to prove —
 with real execution evidence — that the implementation is complete, correct, and behaviorally
 compliant with the specs.
 
@@ -21,7 +29,7 @@ automation, run the validators that apply to those artifacts instead of inventin
 
 ## What You Receive
 
-From the orchestrator:
+From the current change and user-approved scope:
 
 - Change name
 - Artifact store mode (`openspec`)
@@ -248,7 +256,7 @@ Follow **Section C** from `../_shared/sdd-phase-common.md`. Write to
 
 ### Step 8: Return Summary
 
-Return to the orchestrator the same content you wrote to `verify-report.md`:
+Return for the phase result the same content you wrote to `verify-report.md`:
 
 ```markdown
 ## Verification Report
@@ -365,7 +373,7 @@ Return to the orchestrator the same content you wrote to `verify-report.md`:
 - CRITICAL issues = must fix before archive
 - WARNINGS = should fix but won't block
 - SUGGESTIONS = improvements, not blockers
-- DO NOT fix any issues — only report them. The orchestrator decides what to do.
+- DO NOT fix any issues — only report them. Surface the finding as a separate apply decision.
 - In `openspec` mode, ALWAYS save the report to
   `.agents/sdd/changes/{change-name}/verify-report.md` —
   this persists the verification for sdd-archive and the audit trail

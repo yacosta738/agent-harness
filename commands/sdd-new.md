@@ -8,9 +8,9 @@ Follow the SDD Kerrigan workflow for starting a new change named "{argument}".
 WORKFLOW:
 
 1. Create the change directory: `.agents/sdd/changes/{argument}/`
-2. Delegate to `sdd-explore` sub-agent to investigate the codebase
+2. Run `sdd-explore` inline to investigate the codebase
 3. Present the exploration summary to the user and WAIT for approval
-4. Delegate to `sdd-propose` sub-agent to create a proposal
+4. Run `sdd-propose` inline to create a proposal
 5. Update `.agents/sdd/changes/{argument}/state.yaml` with completed phases
 6. Present the proposal summary and ask the user if they want to continue
 
@@ -21,5 +21,4 @@ CONTEXT:
 - Change name: {argument}
 - Artifact store mode: openspec
 
-CRITICAL: Do NOT execute phase work inline — delegate to the dedicated sub-agents defined in
-opencode.json. Update state.yaml after each phase completes.
+Only select the next phase after checking its prerequisites. Stop on blocked or partial evidence.

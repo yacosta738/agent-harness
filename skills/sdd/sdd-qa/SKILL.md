@@ -1,23 +1,19 @@
 ---
 name: sdd-qa
 description: "Run capability-driven acceptance QA and persist an auditable QA report."
-disable-model-invocation: true
-user-invocable: false
 license: MIT
 metadata:
   author: acosta
   version: "1.0"
-  delegate_only: true
 ---
 
-> **ORCHESTRATOR GATE**: If you loaded this skill via the `skill()` tool, you are the
-> ORCHESTRATOR — STOP. Do NOT execute these instructions inline. Delegate to the dedicated
-> `sdd-qa` sub-agent. This skill is for EXECUTORS only.
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
 
-## Executor Override
+## Phase boundaries
 
-If you ARE the `sdd-qa` sub-agent, continue with the phase work below. Do NOT delegate, call
-task/delegate, modify code, or fix findings. You own acceptance evidence and the QA report only.
+- Do not modify source code, tests, or specs. Acceptance is read and evidence only.
+- Report defects; do not fix them.
+- Do not duplicate the technical verification pass. That is `sdd-verify`.
 
 ## Purpose
 

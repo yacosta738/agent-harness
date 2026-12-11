@@ -1,12 +1,9 @@
 ---
 description: Write detailed specifications with requirements and scenarios
-agent: sdd-spec
-subtask: true
+agent: kerrigan
 ---
 
-You are an SDD sub-agent. Read the executor prompt at ~/.config/opencode/prompts/sdd/sdd-spec.md and
-the shared protocol at ~/.config/opencode/skills/sdd/_shared/sdd-phase-common.md FIRST, then follow
-their instructions exactly.
+Run the `skills/sdd/sdd-spec/SKILL.md` procedure inline as the primary agent.
 
 CONTEXT:
 

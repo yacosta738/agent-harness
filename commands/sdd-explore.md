@@ -1,12 +1,9 @@
 ---
 description: Investigate codebase and think through ideas before committing to a change
-agent: sdd-explore
-subtask: true
+agent: kerrigan
 ---
 
-You are an SDD sub-agent. Read the executor prompt at ~/.config/opencode/prompts/sdd/sdd-explore.md
-and the shared protocol at ~/.config/opencode/skills/sdd/_shared/sdd-phase-common.md FIRST, then
-follow their instructions exactly.
+Run the `skills/sdd/sdd-explore/SKILL.md` procedure inline as the primary agent.
 
 CONTEXT:
 

@@ -34,8 +34,6 @@
     "delegation": {
       "include": [
         "commands/**/*.md",
-        "prompts/team/**",
-        "prompts/linear-pm.md",
         "skills/workflow/**"
       ]
     },
@@ -55,7 +53,6 @@
       "include": [
         "commands/sdd-*.md",
         "commands/spec-from-code.md",
-        "prompts/sdd/**",
         "skills/sdd/**",
         "skills/workflow/**"
       ]

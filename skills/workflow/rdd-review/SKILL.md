@@ -20,9 +20,9 @@ candidate tree again before it accepts review evidence.
 
 ## Review rules
 
-- Passive documentation candidate: one `code-reviewer` performs a structural 4R readback; explain
-  any lens that does not apply.
-- Medium candidate: one focused reviewer.
+- Passive documentation: perform the structural 4R readback inline; explain any inapplicable lens.
+- Medium candidate: perform the focused 4R review inline. For both routes, `code-reviewer` is the
+  existing RDD receipt identifier, not a Task target. Preserve it exactly in evidence.
 - High candidate: `lens` and `mirror` with the 4R rubric.
 - Only candidate-caused CRITICAL/P0/P1 findings may request the single bounded `scalpel` correction.
 - After a correction passes validation, materialize its successor candidate and review it again with

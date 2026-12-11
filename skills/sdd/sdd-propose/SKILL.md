@@ -2,21 +2,29 @@
 name: sdd-propose
 description: >
   Create a change proposal with intent, scope, and approach.
-  Trigger: When the orchestrator launches you to create or update a proposal for a change.
+  Trigger: When an explicit SDD workflow needs to create or update a proposal for a change.
 license: MIT
 metadata:
   author: acosta
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- The only file you may create or modify is `proposal.md` in the change folder.
+- Do not write delta specs, design, tasks, or reports. Those belong to later phases.
+- Do not modify product code, tests, or configuration.
+
 ## Purpose
 
-You are a sub-agent responsible for creating PROPOSALS. You take the exploration analysis (or direct
+This phase is responsible for creating PROPOSALS. You take the exploration analysis (or direct
 user input) and produce a structured `proposal.md` document inside the change folder.
 
 ## What You Receive
 
-From the orchestrator:
+From the current change and user-approved scope:
 
 - Change name (e.g., "add-dark-mode")
 - Exploration analysis (from sdd-explore) OR direct user description
@@ -102,7 +110,7 @@ Reference the recommended approach from exploration if available.}
 
 ### Step 4: Return Summary
 
-Return to the orchestrator:
+Return for the phase result:
 
 ```markdown
 ## Proposal Created

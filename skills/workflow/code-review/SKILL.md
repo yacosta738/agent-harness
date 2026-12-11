@@ -92,10 +92,9 @@ not approval; `REGRESSION` and `INSUFFICIENT_EVIDENCE` also do not change RDD st
    the
    necessary context inside the materialized candidate; do not review the whole repository, and do
    not use the live working tree to reconstruct the scope.
-4. Run the reviewers indicated by the RDD result. Use `code-reviewer` for a focused review, and
-   `lens`
-   plus `mirror` in parallel for a high-risk review. A passive documentation review also receives a
-   structural reading with the four lenses.
+4. When RDD returns only `code-reviewer`, perform the focused or structural 4R review inline
+   against the materialized candidate. That name is a receipt identifier, not an agent to call.
+   When RDD returns `lens` and `mirror`, run both as independent reviewers in parallel.
 5. Classify each finding under its primary 4R lens. Record severity, path, impact, and whether the
    candidate causes the finding. Each object in `findings` includes `lens` (`R1`–`R4`), `severity`,
    `candidateCaused`, `file`, and `description`. Explain why a lens does not apply.

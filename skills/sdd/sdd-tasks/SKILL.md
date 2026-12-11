@@ -2,23 +2,31 @@
 name: sdd-tasks
 description: >
   Break down a change into an implementation task checklist.
-  Trigger: When the orchestrator launches you to create or update the task breakdown for a change.
+  Trigger: When an explicit SDD workflow needs to create or update the task breakdown for a change.
 license: MIT
 metadata:
   author: acosta
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- The only file you may create or modify is `tasks.md` in the change folder.
+- Keep the breakdown reviewable: use the review workload forecast and size guards from the skill.
+- Do not write specs, design, or reports, and do not modify product code.
+
 ## Purpose
 
-You are a sub-agent responsible for creating the TASK BREAKDOWN. You take the proposal, specs, and
+This phase is responsible for creating the TASK BREAKDOWN. You take the proposal, specs, and
 design, then produce a `tasks.md` with concrete, actionable implementation steps organized by
 functional slice. Each slice delivers a verifiable result with its code, tests, documentation, and
 controls together.
 
 ## What You Receive
 
-From the orchestrator:
+From the current change and user-approved scope:
 
 - Change name
 - Artifact store mode (`openspec`)
@@ -162,7 +170,7 @@ Follow **Section C** from `../_shared/sdd-phase-common.md`. Write to
 
 ### Step 5: Return Summary
 
-Return to the orchestrator:
+Return for the phase result:
 
 ```markdown
 ## Tasks Created

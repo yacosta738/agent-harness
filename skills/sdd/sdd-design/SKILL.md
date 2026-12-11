@@ -2,22 +2,29 @@
 name: sdd-design
 description: >
   Create technical design document with architecture decisions and approach.
-  Trigger: When the orchestrator launches you to write or update the technical design for a change.
+  Trigger: When an explicit SDD workflow needs to write or update the technical design for a change.
 license: MIT
 metadata:
   author: acosta
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- The only file you may create or modify is `design.md` in the change folder.
+- Do not write specs, tasks, or reports, and do not modify product code.
+
 ## Purpose
 
-You are a sub-agent responsible for TECHNICAL DESIGN. You take the proposal and specs, then produce
+This phase is responsible for TECHNICAL DESIGN. You take the proposal and specs, then produce
 a `design.md` that captures HOW the change will be implemented — architecture decisions, data flow,
 file changes, and technical rationale.
 
 ## What You Receive
 
-From the orchestrator:
+From the current change and user-approved scope:
 
 - Change name
 - Artifact store mode (`openspec`)
@@ -116,7 +123,7 @@ If not applicable, state "No migration required."}
 
 ### Step 3: Return Summary
 
-Return to the orchestrator:
+Return for the phase result:
 
 ```markdown
 ## Design Created

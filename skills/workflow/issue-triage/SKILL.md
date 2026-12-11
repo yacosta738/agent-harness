@@ -42,8 +42,7 @@ labels/statuses conflict, stop and ask before changing anything.
 
 ## Tracker Selection
 
-- **Linear**: use Linear tools/skill; consider `linear-pm` for multi-issue
-  workflows.
+- **Linear**: load the `linear` skill and use Linear tools, including for multi-issue workflows.
 - **GitHub Issues**: use GitHub/`gh` workflows.
 - **Local**: read/write markdown in the user-approved tracker path.
 
