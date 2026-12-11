@@ -131,8 +131,9 @@ exists, keep it and save the current project file under a new backup name before
 - **Guidelines:** Start with the generated `.junie/AGENTS.md`, include the custom instructions from
   `AGENTS.md.bak`, and save the merged file as `.junie/AGENTS.md`. Retain the backup.
 - **MCP:** Keep the existing `.junie/mcp/mcp.json` as the base. Add any required entries from the
-  bundled configuration that are missing, keeping existing server settings and credentials.
-  The current template has no server entries.
+  bundled configuration that are missing, keeping existing server settings and credentials. The
+  Junie template is generated from `adapters/junie/mcp.json`; local server commands can be
+  machine-specific.
 
 This places:
 

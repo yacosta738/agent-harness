@@ -70,7 +70,7 @@
     },
     "integrations": {
       "include": [
-        "adapters/junie/**"
+        "adapters/junie/adapter.json"
       ]
     }
   }

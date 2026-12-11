@@ -992,12 +992,8 @@ function generateMcpTemplate(outDir, target) {
     // Junie CLI: .junie/mcp/mcp.json with native mcpServers format
     const junieMcpDir = join(outDir, ".junie/mcp");
     mkdirSync(junieMcpDir, {recursive: true});
-    const mcpTemplate = {
-      // MCP server template — all servers disabled by default.
-      // To enable a server, set "disabled": false and configure authentication.
-      // MCP setup is inherently machine-specific.
-      mcpServers: {}
-    };
+    const mcpTemplate = JSON.parse(readFileSync(
+        join(ROOT, "adapters/junie/mcp.json"), "utf8"));
     writeFileSync(join(junieMcpDir, "mcp.json"),
         JSON.stringify(mcpTemplate, null, 2) + "\n");
   } else if (target === "antigravity") {

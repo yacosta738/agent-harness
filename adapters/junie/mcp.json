@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "engram": {
+      "command": "engram",
+      "args": ["mcp", "--tools=agent"]
+    },
+    "rea": {
+      "command": "/Users/acosta/.local/share/fnm/node-versions/v24.22.3/installation/bin/node",
+      "args": [
+        "/Users/acosta/.npm/_npx/9b9809298fe40d2c/node_modules/.bin/rea",
+        "mcp"
+      ],
+      "env": {
+        "HOPPER_LAUNCHER_PATH": "/Users/acosta/Applications/Hopper Disassembler.app/Contents/MacOS/hopper",
+        "JAVA_HOME": "/Users/acosta/.sdkman/candidates/java/current"
+      }
+    },
+    "Compose Hot Reload": {
+      "command": "/Users/acosta/Dev/onyx/kotlin",
+      "args": ["compose-hot-reload-mcp-server"]
+    }
+  }
+}
