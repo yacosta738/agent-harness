@@ -114,6 +114,42 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
     assert.ok(existsSync(join(bundle, ".agents/agents", name, "agent.md")));
   }
 
+  const sddPhases = ["init", "explore", "propose", "spec", "design", "tasks",
+    "apply", "verify", "qa", "archive"].map(phase => `sdd-${phase}`);
+  const sddMeta = ["sdd-new", "sdd-ff", "sdd-continue"];
+  assert.deepEqual(Object.keys(openCode.agent).sort(),
+      ["kerrigan", "lens", "mirror", "scalpel"]);
+  assert.deepEqual(Object.keys(openCode.agent.kerrigan.permission.task).sort(),
+      ["*", "lens", "mirror", "scalpel"]);
+  for (const name of [...sddPhases, ...sddMeta]) {
+    const source = readFileSync(join(ROOT, "commands", name + ".md"), "utf8");
+    const fields = parseYamlFrontmatter(source.match(/^---\n([\s\S]*?)\n---/)[1]);
+    assert.equal(fields.agent, "kerrigan", name);
+    assert.ok(!("subtask" in fields), name);
+    assert.doesNotMatch(source, /prompts\/sdd|sub-agent|[Dd]elegate to/);
+  }
+  function assertNativeSdd(root, runtime) {
+    for (const name of [...sddPhases, ...sddMeta]) {
+      const file = sddMeta.includes(name) && runtime !== ".agents"
+          ? join(root, runtime, "commands", name + ".md")
+          : join(root, runtime, "skills", name, "SKILL.md");
+      const content = readFileSync(file, "utf8");
+      const fields = parseYamlFrontmatter(content.match(/^---\n([\s\S]*?)\n---/)[1]);
+      for (const field of ["agent", "subtask", "context"]) {
+        assert.ok(!(field in fields), `${runtime} ${name} must not fork`);
+      }
+      assert.doesNotMatch(content, /prompts\/sdd|delegate_only|ORCHESTRATOR GATE/);
+    }
+    const archive = readFileSync(join(root, runtime, "skills/sdd-archive/SKILL.md"), "utf8");
+    assert.match(archive, /verify-report\.md/);
+    assert.match(archive, /qa-report\.md/);
+    assert.match(archive, /CRITICAL/);
+    const resumePath = runtime === ".agents"
+        ? "skills/sdd-continue/SKILL.md" : "commands/sdd-continue.md";
+    assert.match(readFileSync(join(root, runtime, resumePath), "utf8"), /state\.yaml/);
+  }
+  assertNativeSdd(bundle, ".agents");
+
   const instructions = join(bundle, "AGENTS.md");
   assert.ok(existsSync(instructions), "root AGENTS.md is required");
   assert.ok(!readFileSync(instructions, "utf8").includes("~/.config/opencode"));
@@ -149,6 +185,7 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
     for (const role of retiredRoles) {
       assert.ok(!existsSync(join(nativeBundle, skillDirectory, "../agents", role + ".md")));
     }
+    assertNativeSdd(nativeBundle, skillDirectory.split("/")[0]);
     assert.ok(existsSync(join(nativeBundle,
         `${runtimeDirectory}/codegauge-pr.mjs`)));
     assert.ok(existsSync(join(nativeBundle,

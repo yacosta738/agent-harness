@@ -224,79 +224,9 @@
           "*": "deny",
           "scalpel": "allow",
           "lens": "allow",
-          "mirror": "allow",
-          "sdd-apply": "allow",
-          "sdd-archive": "allow",
-          "sdd-qa": "allow",
-          "sdd-design": "allow",
-          "sdd-explore": "allow",
-          "sdd-init": "allow",
-          "sdd-propose": "allow",
-          "sdd-spec": "allow",
-          "sdd-tasks": "allow",
-          "sdd-verify": "allow"
+          "mirror": "allow"
         }
       }
-    },
-    "sdd-apply": {
-      "description": "Implement code changes from task definitions",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-apply.md}"
-    },
-    "sdd-archive": {
-      "description": "Archive completed change artifacts",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-archive.md}"
-    },
-    "sdd-qa": {
-      "description": "Run capability-driven acceptance QA and write qa-report.md",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-qa.md}"
-    },
-    "sdd-design": {
-      "description": "Create technical design from proposals",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-design.md}"
-    },
-    "sdd-explore": {
-      "description": "Investigate codebase and think through ideas",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-explore.md}"
-    },
-    "sdd-init": {
-      "description": "Bootstrap SDD context and project configuration",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-init.md}"
-    },
-    "sdd-propose": {
-      "description": "Create change proposals from explorations",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-propose.md}"
-    },
-    "sdd-spec": {
-      "description": "Write detailed specifications from proposals",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-spec.md}"
-    },
-    "sdd-tasks": {
-      "description": "Break down specs and designs into implementation tasks",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-tasks.md}"
-    },
-    "sdd-verify": {
-      "description": "Validate implementation against specs",
-      "hidden": true,
-      "mode": "subagent",
-      "prompt": "{file:./prompts/sdd/sdd-verify.md}"
     },
     "scalpel": {
       "description": "Surgical fix agent for judgment-day protocol",

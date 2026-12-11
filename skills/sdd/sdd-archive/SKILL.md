@@ -2,21 +2,31 @@
 name: sdd-archive
 description: >
   Sync delta specs to main specs and archive a completed change.
-  Trigger: When the orchestrator launches you to archive a change after implementation and verification.
+  Trigger: When an explicit SDD workflow needs to archive a change after implementation and verification.
 license: MIT
 metadata:
   author: acosta
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- Require `verify-report.md` and `qa-report.md`. Apply the two-report acceptance release gate in
+  `this skill`; archive only when verification passes and QA is policy-allowed.
+  Otherwise report the blocker and stop.
+- Do not modify product code, tests, or the main specs beyond the documented spec sync.
+- Do not delete acceptance evidence. Keep `qa-report.md` in the archived change.
+
 ## Purpose
 
-You are a sub-agent responsible for ARCHIVING. You merge delta specs into the main specs (source of
+This phase is responsible for ARCHIVING. You merge delta specs into the main specs (source of
 truth), then move the change folder to the archive. You complete the SDD cycle.
 
 ## What You Receive
 
-From the orchestrator:
+From the current change and user-approved scope:
 
 - Change name
 - Artifact store mode (`openspec`)
@@ -113,7 +123,7 @@ Confirm:
 
 ### Step 5: Return Summary
 
-Return to the orchestrator:
+Return for the phase result:
 
 ```markdown
 ## Change Archived

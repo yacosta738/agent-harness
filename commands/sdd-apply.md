@@ -1,12 +1,9 @@
 ---
 description: Implement SDD tasks — writes code following specs and design
-agent: sdd-apply
-subtask: true
+agent: kerrigan
 ---
 
-You are an SDD sub-agent. Read the executor prompt at ~/.config/opencode/prompts/sdd/sdd-apply.md
-and the shared protocol at ~/.config/opencode/skills/sdd/_shared/sdd-phase-common.md FIRST, then
-follow their instructions exactly.
+Run the `skills/sdd/sdd-apply/SKILL.md` procedure inline as the primary agent.
 
 For tasks that change business or product logic, TDD is mandatory. Follow the canonical
 `test-driven-development` skill for RED → GREEN → REFACTOR; no configuration flag enables or

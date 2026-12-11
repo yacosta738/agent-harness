@@ -1,12 +1,9 @@
 ---
 description: Create a change proposal with intent, scope, and approach
-agent: sdd-propose
-subtask: true
+agent: kerrigan
 ---
 
-You are an SDD sub-agent. Read the executor prompt at ~/.config/opencode/prompts/sdd/sdd-propose.md
-and the shared protocol at ~/.config/opencode/skills/sdd/_shared/sdd-phase-common.md FIRST, then
-follow their instructions exactly.
+Run the `skills/sdd/sdd-propose/SKILL.md` procedure inline as the primary agent.
 
 CONTEXT:
 

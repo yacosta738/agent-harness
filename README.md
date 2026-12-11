@@ -81,17 +81,13 @@ output contract; it does not claim official ASD-STE100 compliance.
 
 ## Agents
 
-14 agents registered in `adapters/opencode/opencode.json`, with `default_agent` set to `kerrigan` so
+4 agents registered in `adapters/opencode/opencode.json`, with `default_agent` set to `kerrigan` so
 a new session starts with the orchestrator:
 
 - **kerrigan** — primary. Senior fullstack architect (15+ years). Warm, direct, practical.
-  Executes the work directly with on-demand skills and tools; delegates only when useful or required by explicit SDD.
-- **SDD phase executors** (`prompts`, 10) — `sdd-init`, `sdd-explore`, `sdd-propose`,
-  `sdd-spec`, `sdd-design`, `sdd-tasks`, `sdd-apply`, `sdd-verify`, `sdd-qa`, `sdd-archive`.
-  Each delegated prompt is a brief contract; the procedure lives in `skills/sdd/<phase>/SKILL.md`
-  and the shared protocol `skills/sdd/_shared/sdd-phase-common.md`.
+  Executes the work directly with on-demand skills and tools; delegates only when useful.
 - **SDD onboarding** (`skills/sdd/sdd-onboard/SKILL.md`) — inline skill, not a sub-agent. It guides
-  the user through one complete cycle on the real codebase and delegates every phase.
+  the user through one complete cycle on the real codebase and runs each phase inline.
 - **Review protocol** — `lens`, `mirror` (blind judges, with `edit` denied so they cannot modify the
   candidate), `scalpel` (surgical fixes only).
 
@@ -104,7 +100,7 @@ is
 translated into permission rules that use the tool name as the action, so a key such as `delegate`
 becomes a permission action nothing ever matches, and `tools: true` only restates the default allow.
 
-Kerrigan never executes SDD phase work inline — it delegates to the phase agent.
+Kerrigan executes SDD in the primary context, loading the phase and its evidence on demand.
 
 ## SDD workflow
 
@@ -114,10 +110,9 @@ Phase DAG:
 init → explore → propose → spec → design → tasks → apply → verify → qa → archive
 ```
 
-**Phase commands** (13 total: 10 phase + 3 meta) route to their dedicated agent via
-`agent:` / `subtask:` frontmatter:
+**Phase commands** (13 total: 10 phase + 3 meta) load the corresponding skills in the primary context:
 
-| Command         | Agent       | Purpose                                        |
+| Command         | Skill       | Purpose                                        |
 |-----------------|-------------|------------------------------------------------|
 | `/sdd-init`     | sdd-init    | Bootstrap SDD artifact structure, detect stack |
 | `/sdd-explore`  | sdd-explore | Investigate before committing                  |
@@ -168,13 +163,9 @@ against concurrent local processes, use a Unix environment.
 
 ## Commands (25)
 
-Two standards are used, separated on purpose:
-
-- **Delegated** (`sdd-*`) — the frontmatter contains `agent:` and `subtask: true`; the command
-  delegates the execution.
-- **Standalone** (the rest) — the frontmatter contains only `description:`; the command runs as an
-  expert instruction or a self-contained guide. `spec-from-code` is a standalone command that
-  delegates to `kerrigan` via `agent: kerrigan`.
+SDD commands run in the primary context. OpenCode selects Kerrigan through command
+frontmatter; the other bundles use the runtime's current primary context. No SDD command
+opens a subtask or fork.
 
 | Group             | Commands                                                                                                                                                                 |
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -262,7 +253,7 @@ Also in `adapters/opencode/opencode.json`:
 
 ```
 agent-harness/
-├── prompts/                  ← ORCHESTRATOR.md (kerrigan), acs/, sdd/ (10), lens/mirror/scalpel
+├── prompts/                  ← ORCHESTRATOR.md (kerrigan), acs/, lens/mirror/scalpel
 ├── commands/                ← 25 comandos (13 SDD + 3 diagramas + 8 varios + 1 spec-from-code)
 ├── skills/                  ← 128 skills in 19 groups (filesystem = truth)
 ├── docs/                    ← Platform-specific setup guides

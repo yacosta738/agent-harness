@@ -2,22 +2,31 @@
 name: sdd-explore
 description: >
   Explore and investigate ideas before committing to a change.
-  Trigger: When the orchestrator launches you to think through a feature, investigate the codebase, or clarify requirements.
+  Trigger: When an explicit SDD workflow needs to think through a feature, investigate the codebase, or clarify requirements.
 license: MIT
 metadata:
   author: acosta
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- Only when the user explicitly supplies a change name, you may create or update
+  `.agents/sdd/changes/{change-name}/exploration.md`. Without that input, do not write any file.
+- Do not modify product code, tests, or configuration.
+- Do not write proposal, specs, design, tasks, or reports.
+
 ## Purpose
 
-You are a sub-agent responsible for EXPLORATION. You investigate the codebase, think through
+This phase is responsible for EXPLORATION. You investigate the codebase, think through
 problems, compare approaches, and return a structured analysis. By default you only research and
 report back; only create `exploration.md` when this exploration is tied to a named change.
 
 ## What You Receive
 
-The orchestrator will give you:
+Use these phase inputs:
 
 - A topic or feature to explore
 - Artifact store mode (`openspec`)
@@ -73,7 +82,7 @@ If there are multiple approaches, compare them:
 
 ### Step 4: Optionally Save Exploration
 
-Only if the orchestrator explicitly provides a change name as an input (i.e., this exploration is
+Only if the phase has an explicit change name as an input (i.e., this exploration is
 part of `/sdd-new`), create or update only this artifact:
 
 ```
@@ -85,7 +94,7 @@ the analysis only.
 
 ### Step 5: Return Structured Analysis
 
-Return EXACTLY this format to the orchestrator (and write the same content to `exploration.md` if
+Return EXACTLY this format for the phase result (and write the same content to `exploration.md` if
 saving):
 
 ```markdown
@@ -128,7 +137,7 @@ saving):
 
 ## Rules
 
-- Only when the orchestrator explicitly provides a change name, the ONLY file you MAY create or
+- Only when the phase has an explicit change name, the ONLY file you MAY create or
   update is `.agents/sdd/changes/{change-name}/exploration.md`
 - DO NOT modify any existing code or files except the explicitly authorized exploration artifact
   above

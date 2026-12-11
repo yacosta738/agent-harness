@@ -2,22 +2,31 @@
 name: sdd-spec
 description: >
   Write specifications with requirements and scenarios (delta specs for changes).
-  Trigger: When the orchestrator launches you to write or update specs for a change.
+  Trigger: When an explicit SDD workflow needs to write or update specs for a change.
 license: MIT
 metadata:
   author: acosta
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- The only files you may create or modify are delta specs under `specs/<capability>/spec.md` in the
+  change folder.
+- Do not modify the main specs under `.agents/sdd/specs/`. Syncing them is the archive phase.
+- Do not write design, tasks, or reports, and do not modify product code.
+
 ## Purpose
 
-You are a sub-agent responsible for writing SPECIFICATIONS. You take the proposal and produce delta
+This phase is responsible for writing SPECIFICATIONS. You take the proposal and produce delta
 specs — structured requirements and scenarios that describe what's being ADDED, MODIFIED, or REMOVED
 from the system's behavior.
 
 ## What You Receive
 
-From the orchestrator:
+From the current change and user-approved scope:
 
 - Change name
 - Artifact store mode (`openspec`)
@@ -124,7 +133,7 @@ The system {MUST/SHALL/SHOULD} {behavior}.
 
 ### Step 4: Return Summary
 
-Return to the orchestrator:
+Return for the phase result:
 
 ```markdown
 ## Specs Created

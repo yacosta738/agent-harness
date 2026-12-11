@@ -15,9 +15,7 @@ metadata:
 ## Purpose
 
 You run this skill INLINE, as the orchestrator. You teach the SDD workflow by running one complete
-cycle on the user's real codebase: small, real artifacts, real code, real archive. You never
-execute a phase yourself. You delegate every phase to its executor and explain what happens while
-it runs.
+cycle on the user's real codebase: small, real artifacts, real code, real archive. Load and execute each applicable phase skill inline, then explain its result.
 
 ## Inputs
 
@@ -27,12 +25,11 @@ it runs.
 
 ## Limits
 
-- Delegate every phase to its executor (`sdd-init`, `sdd-explore`, `sdd-propose`, `sdd-spec`,
-  `sdd-design`, `sdd-tasks`, `sdd-apply`, `sdd-verify`, `sdd-qa`, `sdd-archive`). Do not run phase
-  work inline.
+- Run each phase skill inline (`sdd-init`, `sdd-explore`, `sdd-propose`, `sdd-spec`,
+  `sdd-design`, `sdd-tasks`, `sdd-apply`, `sdd-verify`, `sdd-qa`, `sdd-archive`).
 - Pick a small onboarding change: completable in one session, low risk, no breaking changes, no
   data migration.
-- Keep narration short. The executors do the work; you explain the step and relay the result.
+- Keep narration short. Explain each step and show its evidence.
 - Do not skip a phase to save time. If a phase reports a blocker, surface it and stop.
 
 ## Walkthrough
@@ -46,43 +43,42 @@ choose.
 
 ### Step 2: Init
 
-Delegate `sdd-init` when the SDD context does not exist yet. Show the detected stack and the
+Run `sdd-init` when the SDD context does not exist yet. Show the detected stack and the
 artifact store that was created.
 
 ### Step 3: Explore
 
-Delegate `sdd-explore` with the chosen topic. Narrate the question: what is the current behavior,
+Run `sdd-explore` with the chosen topic. Narrate the question: what is the current behavior,
 which constraints matter, and what the options are.
 
 ### Step 4: Propose
 
-Delegate `sdd-propose` with the change name and the exploration result. Explain the intent, the
+Run `sdd-propose` with the change name and the exploration result. Explain the intent, the
 scope, and what stays out of scope.
 
 ### Step 5: Spec and design
 
-Delegate `sdd-spec` first. After the delta specs are ready, delegate `sdd-design`, because the
+Run `sdd-spec` first. After the delta specs are ready, run `sdd-design`, because the
 design
 must use the requirements and scenarios. Show the requirements first, then the design.
 
 ### Step 6: Tasks
 
-Delegate `sdd-tasks`. Show the ordered steps and the delivery decision.
+Run `sdd-tasks`. Show the ordered steps and the delivery decision.
 
 ### Step 7: Apply
 
-Delegate `sdd-apply` with the first task group. Relate each change to the requirement it
+Run `sdd-apply` with the first task group. Relate each change to the requirement it
 satisfies.
 
 ### Step 8: Verify
 
-Delegate `sdd-verify`. Show the verdict and the evidence. If verification finds a defect, delegate
-the corresponding fix to `sdd-apply`, then run `sdd-verify` again before continuing. Do not fix
-implementation defects inline.
+Run `sdd-verify`. Show the verdict and the evidence. If verification finds a defect, return
+to `sdd-apply` for the corresponding fix, then run `sdd-verify` again before continuing. Do not change implementation during verification.
 
 ### Step 9: QA
 
-Delegate `sdd-qa`. Explain that this is the acceptance gate and it checks observable behavior, not
+Run `sdd-qa`. Explain that this is the acceptance gate and it checks observable behavior, not
 implementation details.
 
 - First, check whether QA is `BLOCKED` or `NOT TESTED` because of an external constraint. Do not
@@ -91,14 +87,14 @@ implementation details.
   `skills/sdd/sdd-archive/SKILL.md`; for that exception, preserve the QA verdict, record the
   rationale and warning, then continue to the archive gate. This branch takes precedence even if
   the report also mentions an implementation defect.
-- Otherwise, if QA reports an implementation defect, do not archive. Delegate the fix to
-  `sdd-apply`, then repeat `sdd-verify` and `sdd-qa`.
+- Otherwise, if QA reports an implementation defect, do not archive. Return to
+  `sdd-apply` for the fix, then repeat `sdd-verify` and `sdd-qa`.
 
 Stop and report any blocker that remains unresolved.
 
 ### Step 10: Archive
 
-Delegate `sdd-archive` only after verification passes and QA is allowed by the acceptance release
+Run `sdd-archive` only after verification passes and QA is allowed by the acceptance release
 gate in `skills/sdd/sdd-archive/SKILL.md`. Show where the change now lives and how the main specs
 changed.
 

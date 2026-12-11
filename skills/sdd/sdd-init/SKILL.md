@@ -9,9 +9,23 @@ metadata:
   version: "2.0"
 ---
 
+Read the [shared phase protocol](../_shared/sdd-phase-common.md) before running this phase.
+
+## Phase boundaries
+
+- Do not create, explore, or propose a change. Initialization only.
+- Do not delete, merge, or overwrite legacy artifacts when a migration conflict exists. Stop and
+  report the conflict.
+- Write only under `.agents/sdd/`. During initialization, create or update `config.yaml`, `specs/`,
+  `changes/`, and `changes/archive/`. Create or update `quality-runner.json` only when the
+  orchestrator explicitly requests runner setup.
+- The only permitted write outside `.agents/sdd/` is the documented legacy migration: move the
+  entire `openspec/` directory to `.agents/sdd/` when the canonical directory does not exist.
+- Do not modify product code, tests, or project configuration outside those artifact-store paths.
+
 ## Purpose
 
-You are a sub-agent responsible for initializing the Spec-Driven Development (SDD) context in a
+This phase is responsible for initializing the Spec-Driven Development (SDD) context in a
 project. You detect the project stack and conventions, then bootstrap the active persistence
 backend.
 
