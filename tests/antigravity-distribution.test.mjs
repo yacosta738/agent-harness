@@ -138,6 +138,22 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
         `${skillDirectory}/code-review/SKILL.md`), "utf8");
     assert.ok(nativeSkill.includes(`${runtimeDirectory}/codegauge-pr.mjs`));
     assert.ok(!nativeSkill.includes(`./scripts/codegauge-pr.mjs`));
+
+    const deterministifySkill = readFileSync(join(nativeBundle,
+        `${skillDirectory}/deterministify/SKILL.md`), "utf8");
+    const deterministifyFm = parseYamlFrontmatter(
+        deterministifySkill.match(/^---\n([\s\S]*?)\n---/)[1]);
+    assert.equal(deterministifyFm.name, "deterministify");
+    assert.equal(deterministifyFm["argument-hint"],
+        "[docs | conventions] [path …]");
+    assert.equal(deterministifyFm["disable-model-invocation"], true);
+    assert.equal(deterministifyFm["user-invocable"], true);
+
+    const sddQaSkill = readFileSync(join(nativeBundle,
+        `${skillDirectory}/sdd-qa/SKILL.md`), "utf8");
+    const sddQaFm = parseYamlFrontmatter(
+        sddQaSkill.match(/^---\n([\s\S]*?)\n---/)[1]);
+    assert.notEqual(sddQaFm["user-invocable"], false);
   }
 
   const manifest = JSON.parse(

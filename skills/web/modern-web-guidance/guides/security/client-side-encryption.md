@@ -24,9 +24,11 @@ secret and a ciphertext capsule in a single `encapsulateKey()` call. The recipie
 shared key from the ciphertext capsule using `decapsulateKey()`.
 
 Use **`'MLKEM768-X25519'`** by default: it combines post-quantum ML-KEM (standardized in NIST FIPS
+
 203) with classical `'X25519'` so the shared secret remains secure as long as either algorithm
-holds. Choose standalone `'ML-KEM-768'` when a policy requires pure FIPS 203 output without a hybrid
-component, or `'ML-KEM-1024'` when a policy requires NIST Category 5 (CNSA 2.0) compliance.
+     holds. Choose standalone `'ML-KEM-768'` when a policy requires pure FIPS 203 output without a
+     hybrid
+     component, or `'ML-KEM-1024'` when a policy requires NIST Category 5 (CNSA 2.0) compliance.
 
 | Algorithm name          | Security level & use case                                                              | Public key (`'raw-public'`) | Private seed (`'raw-seed'`) | Ciphertext size |
 |-------------------------|----------------------------------------------------------------------------------------|-----------------------------|-----------------------------|-----------------|

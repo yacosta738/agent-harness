@@ -1,6 +1,7 @@
 <svg height="256" viewBox="0 0 256 256" width="256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="pluralsightLinearGradient-1" x1="49.9986825%" x2="49.9986825%" y1="1.57575758%"
+    <linearGradient id="pluralsightLinearGradient-1" x1="49.9986825%" x2="49.9986825%"
+      y1="1.57575758%"
       y2="100.442688%">
       <stop offset="0%" stop-color="#DF5430"></stop>
       <stop offset="100%" stop-color="#D7197E"></stop>

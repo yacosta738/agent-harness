@@ -36,7 +36,8 @@
       <stop offset="81%" stop-color="#F7B0C2"></stop>
       <stop offset="100%" stop-color="#F7B3C5"></stop>
     </linearGradient>
-    <radialGradient cx="50.5432107%" cy="49.742%" fx="50.5432107%" fy="49.742%" gradientTransform="translate(0.505432,0.497420),scale(0.815587,1.000000),translate(-0.505432,-0.497420)"
+    <radialGradient cx="50.5432107%" cy="49.742%" fx="50.5432107%" fy="49.742%"
+      gradientTransform="translate(0.505432,0.497420),scale(0.815587,1.000000),translate(-0.505432,-0.497420)"
       id="radialGradient-5"
       r="56.1219498%">
       <stop offset="0%" stop-color="#F7B3C5"></stop>
@@ -47,7 +48,8 @@
       <stop offset="99%" stop-color="#DC4D6C"></stop>
       <stop offset="100%" stop-color="#DA4B6A"></stop>
     </radialGradient>
-    <radialGradient cx="50.279%" cy="49.8468745%" fx="50.279%" fy="49.8468745%" gradientTransform="translate(0.502790,0.498469),scale(1.000000,0.992517),translate(-0.502790,-0.498469)"
+    <radialGradient cx="50.279%" cy="49.8468745%" fx="50.279%" fy="49.8468745%"
+      gradientTransform="translate(0.502790,0.498469),scale(1.000000,0.992517),translate(-0.502790,-0.498469)"
       id="radialGradient-1"
       r="50.334%">
       <stop offset="0%" stop-color="#E33332"></stop>
@@ -58,7 +60,8 @@
       <stop offset="86%" stop-color="#89181A"></stop>
       <stop offset="100%" stop-color="#640E0E"></stop>
     </radialGradient>
-    <radialGradient cx="50.879%" cy="49.5849298%" fx="50.879%" fy="49.5849298%" gradientTransform="translate(0.508790,0.495849),scale(1.000000,0.419379),translate(-0.508790,-0.495849)"
+    <radialGradient cx="50.879%" cy="49.5849298%" fx="50.879%" fy="49.5849298%"
+      gradientTransform="translate(0.508790,0.495849),scale(1.000000,0.419379),translate(-0.508790,-0.495849)"
       id="radialGradient-4"
       r="91.636%">
       <stop offset="0%" stop-color="#F7B3C5"></stop>
@@ -69,7 +72,8 @@
       <stop offset="99%" stop-color="#DC4D6C"></stop>
       <stop offset="100%" stop-color="#DA4B6A"></stop>
     </radialGradient>
-    <radialGradient cx="51.992%" cy="49.5817659%" fx="51.992%" fy="49.5817659%" gradientTransform="translate(0.519920,0.495818),scale(1.000000,0.419250),translate(-0.519920,-0.495818)"
+    <radialGradient cx="51.992%" cy="49.5817659%" fx="51.992%" fy="49.5817659%"
+      gradientTransform="translate(0.519920,0.495818),scale(1.000000,0.419250),translate(-0.519920,-0.495818)"
       id="radialGradient-8"
       r="91.664%">
       <stop offset="0%" stop-color="#F7B3C5"></stop>

@@ -1,24 +1,32 @@
 <svg height="256" viewBox="0 0 256 256" width="256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient cx="223.589" cy="229.244" gradientTransform="matrix(0.731429, 0, 0, 0.761417, -36.88448, -43.780388)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="223.589" cy="229.244"
+      gradientTransform="matrix(0.731429, 0, 0, 0.761417, -36.88448, -43.780388)"
+      gradientUnits="userSpaceOnUse"
       id="radial-gradient"
       r="170.886">
       <stop offset="0.469" stop-color="#7acaff"/>
       <stop offset="0.828" stop-color="#00b054"/>
     </radialGradient>
-    <radialGradient cx="223.589" cy="229.244" gradientTransform="matrix(0, 0.731429, -0.761417, 0, 299.77964, -36.88448)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="223.589" cy="229.244"
+      gradientTransform="matrix(0, 0.731429, -0.761417, 0, 299.77964, -36.88448)"
+      gradientUnits="userSpaceOnUse"
       id="radial-gradient-2"
       r="170.886">
       <stop offset="0.545" stop-color="#fded1c"/>
       <stop offset="0.828" stop-color="#feca01"/>
     </radialGradient>
-    <radialGradient cx="223.589" cy="229.244" gradientTransform="matrix(-0.731429, 0, 0, -0.761417, 292.883766, 299.779663)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="223.589" cy="229.244"
+      gradientTransform="matrix(-0.731429, 0, 0, -0.761417, 292.883766, 299.779663)"
+      gradientUnits="userSpaceOnUse"
       id="radial-gradient-3"
       r="170.886">
       <stop offset="0.469" stop-color="#ff81d0"/>
       <stop offset="0.828" stop-color="#ff4041"/>
     </radialGradient>
-    <radialGradient cx="223.589" cy="229.244" gradientTransform="matrix(0, -0.731429, 0.761417, 0, -43.780389, 292.883728)" gradientUnits="userSpaceOnUse"
+    <radialGradient cx="223.589" cy="229.244"
+      gradientTransform="matrix(0, -0.731429, 0.761417, 0, -43.780389, 292.883728)"
+      gradientUnits="userSpaceOnUse"
       id="radial-gradient-4"
       r="170.886">
       <stop offset="0.469" stop-color="#aaa7ff"/>

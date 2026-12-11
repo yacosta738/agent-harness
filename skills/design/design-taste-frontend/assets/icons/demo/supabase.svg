@@ -1,11 +1,13 @@
 <svg height="263" viewBox="0 0 256 263" width="256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="supabase-linearGradient-1" x1="20.8617445%" x2="63.4256086%" y1="20.6868812%"
+    <linearGradient id="supabase-linearGradient-1" x1="20.8617445%" x2="63.4256086%"
+      y1="20.6868812%"
       y2="44.0710077%">
       <stop offset="0%" stop-color="#249361"></stop>
       <stop offset="100%" stop-color="#3ECF8E"></stop>
     </linearGradient>
-    <linearGradient id="supabase-linearGradient-2" x1="1.99116498%" x2="21.4025077%" y1="-13.1584008%"
+    <linearGradient id="supabase-linearGradient-2" x1="1.99116498%" x2="21.4025077%"
+      y1="-13.1584008%"
       y2="34.708062%">
       <stop offset="0%" stop-color="#000000"></stop>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"></stop>

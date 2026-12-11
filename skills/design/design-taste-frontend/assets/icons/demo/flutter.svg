@@ -6,7 +6,8 @@
       <stop offset="0%" stop-color="#1A237E" stop-opacity="0.4"></stop>
       <stop offset="100%" stop-color="#1A237E" stop-opacity="0"></stop>
     </linearGradient>
-    <radialGradient cx="2.8138422%" cy="6.81818182%" fx="2.8138422%" fy="6.81818182%" gradientTransform="translate(0.0281, 0.0682), scale(1, 0.8077), translate(-0.0281, -0.0682)"
+    <radialGradient cx="2.8138422%" cy="6.81818182%" fx="2.8138422%" fy="6.81818182%"
+      gradientTransform="translate(0.0281, 0.0682), scale(1, 0.8077), translate(-0.0281, -0.0682)"
       id="radialGradient-4"
       r="151.47474%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.1"></stop>

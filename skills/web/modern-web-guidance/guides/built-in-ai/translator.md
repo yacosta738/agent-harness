@@ -218,7 +218,8 @@ Recommended options:
 
 > **Privacy and Cost Implications:** These polyfills possibly proxy requests to remote servers (such
 > as Gemini API over the cloud), though local processing is an option, too. Remote processing
-> completely nullifies the on-device privacy guarantees of the native Built-in AI APIs and will often
+> completely nullifies the on-device privacy guarantees of the native Built-in AI APIs and will
+> often
 > incur server-side API usage costs.
 
 ## Verifying the implementation

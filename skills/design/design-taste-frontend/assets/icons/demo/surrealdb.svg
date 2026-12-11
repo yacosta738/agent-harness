@@ -1,7 +1,8 @@
 <svg data-ic="violet" height="299" viewBox="0 0 256 299" width="256"
   xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="surrealDBLinearGradient-1" x1="31.0469515%" x2="68.9568365%" y1="11.7049903%"
+    <linearGradient id="surrealDBLinearGradient-1" x1="31.0469515%" x2="68.9568365%"
+      y1="11.7049903%"
       y2="88.3026737%">
       <stop offset="0%" stop-color="#FF00A0"></stop>
       <stop offset="100%" stop-color="#9600FF"></stop>

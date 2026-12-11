@@ -1,72 +1,84 @@
 <svg height="256" viewBox="0 0 256 256" width="256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="43.2171" id="filter0_f_10859_4895" width="39.2739"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="43.2171"
+      id="filter0_f_10859_4895" width="39.2739"
       x="-19.8236" y="13.1523">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="2.45965"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="85.6878" id="filter1_f_10859_4895" width="84.8677"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="85.6878"
+      id="filter1_f_10859_4895" width="84.8677"
       x="-15.001" y="-40.257">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="11.8911"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="90.9166" id="filter2_f_10859_4895" width="79.454"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="90.9166"
+      id="filter2_f_10859_4895" width="79.454"
       x="-20.7758" y="11.9273">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="10.1086"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="90.9166" id="filter3_f_10859_4895" width="79.454"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="90.9166"
+      id="filter3_f_10859_4895" width="79.454"
       x="-20.7758" y="11.9273">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="10.1086"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="81.5048" id="filter4_f_10859_4895" width="79.7306"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="81.5048"
+      id="filter4_f_10859_4895" width="79.7306"
       x="-19.8449" y="15.459">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="10.1086"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="73.7582" id="filter5_f_10859_4895" width="75.1172"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="73.7582"
+      id="filter5_f_10859_4895" width="75.1172"
       x="29.8324" y="-11.5524">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="9.60613"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="78.7578" id="filter6_f_10859_4895" width="78.1352"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="78.7578"
+      id="filter6_f_10859_4895" width="78.1352"
       x="-38.5827" y="-16.2526">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="8.70591"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="77.5394" id="filter7_f_10859_4895" width="78.877"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="77.5394"
+      id="filter7_f_10859_4895" width="78.877"
       x="8.1068" y="-5.96578">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="7.77473"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="51.8102" id="filter8_f_10859_4895" width="56.2718"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="51.8102"
+      id="filter8_f_10859_4895" width="56.2718"
       x="13.5873" y="-18.4881">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="6.95694"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="69.3059" id="filter9_f_10859_4895" width="70.8565"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="69.3059"
+      id="filter9_f_10859_4895" width="70.8565"
       x="-15.5259" y="-31.297">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="5.87598"/>
     </filter>
-    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="51.5714" id="filter10_f_10859_4895" width="55.5015"
+    <filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="51.5714"
+      id="filter10_f_10859_4895" width="55.5015"
       x="-14.1676" y="20.9644">
       <feBlend in="SourceGraphic" in2="BackgroundImageFix" mode="normal" result="shape"/>
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feGaussianBlur result="effect1_foregroundBlur_10859_4895" stdDeviation="7.27253"/>
     </filter>
-    <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_10859_4895" x1="18.4474" x2="52.1528"
+    <linearGradient gradientUnits="userSpaceOnUse" id="paint0_linear_10859_4895" x1="18.4474"
+      x2="52.1528"
       y1="43.4202" y2="15.0035">
       <stop stop-color="#4893FC"/>
       <stop offset="0.27" stop-color="#4893FC"/>
@@ -129,7 +141,8 @@
       <ellipse cx="13.5831" cy="46.7501" fill="#FFEE48" rx="14.9887"
         ry="8.71667" transform="rotate(35.592 13.5831 46.7501)"/>
     </g>
-    <mask style="mask-type:alpha" height="65" id="mask0_10859_4895" maskUnits="userSpaceOnUse" width="65"
+    <mask style="mask-type:alpha" height="65" id="mask0_10859_4895" maskUnits="userSpaceOnUse"
+      width="65"
       x="0" y="0">
       <path
         d="M32.4473 0C33.1278 0 33.7197 0.464783 33.8857 1.125C34.3947 3.14441 35.0586 5.11414 35.8848 7.03027C38.0369 12.0299 40.99 16.406 44.7393 20.1553C48.4903 23.9045 52.8647 26.8576 57.8643 29.0098C59.7821 29.8359 61.7502 30.4998 63.7695 31.0088C64.4297 31.1748 64.8944 31.7668 64.8945 32.4473C64.8945 33.1278 64.4298 33.7198 63.7695 33.8857C61.7502 34.3947 59.7803 35.0586 57.8643 35.8848C52.8646 38.037 48.4885 40.99 44.7393 44.7393C40.99 48.4904 38.037 52.8646 35.8848 57.8643C35.0586 59.7822 34.3947 61.7502 33.8857 63.7695C33.7198 64.4298 33.1278 64.8945 32.4473 64.8945C31.7668 64.8944 31.1748 64.4297 31.0088 63.7695C30.4998 61.7502 29.8359 59.7803 29.0098 57.8643C26.8576 52.8647 23.9063 48.4885 20.1553 44.7393C16.4041 40.99 12.0299 38.0369 7.03027 35.8848C5.1123 35.0586 3.14441 34.3947 1.125 33.8857C0.464783 33.7197 0 33.1278 0 32.4473C8.67651e-05 31.7668 0.464826 31.1748 1.125 31.0088C3.14442 30.4998 5.11413 29.836 7.03027 29.0098C12.03 26.8575 16.406 23.9046 20.1553 20.1553C23.9046 16.406 26.8575 12.03 29.0098 7.03027C29.836 5.11229 30.4998 3.14442 31.0088 1.125C31.1748 0.464826 31.7668 8.67651e-05 32.4473 0Z"
@@ -140,6 +153,7 @@
     </mask>
     <path
       style=""
-      d="M 228.265 114.441 C 208.544 105.951 191.291 94.307 176.489 79.514 C 161.697 64.725 150.053 47.458 141.559 27.735 C 138.302 20.174 135.684 12.411 133.675 4.44 C 133.02 1.836 130.686 0 127.999 0 C 125.318 0 122.978 1.836 122.325 4.44 C 120.318 12.411 117.7 20.17 114.443 27.735 C 105.949 47.458 94.302 64.725 79.514 79.514 C 64.72 94.307 47.456 105.951 27.735 114.441 C 20.172 117.7 12.406 120.318 4.438 122.33 C 1.834 122.982 0 125.32 0 127.999 C 0 130.689 1.834 133.022 4.438 133.677 C 12.406 135.684 20.169 138.306 27.735 141.563 C 47.456 150.053 64.713 161.702 79.514 176.493 C 94.309 191.282 105.949 208.548 114.443 228.267 C 117.7 235.828 120.318 243.598 122.325 251.564 C 122.978 254.171 125.318 256 127.999 256 C 130.686 256 133.02 254.171 133.675 251.564 C 135.684 243.598 138.302 235.836 141.559 228.267 C 150.053 208.548 161.697 191.289 176.489 176.493 C 191.282 161.702 208.544 150.053 228.265 141.563 C 235.828 138.306 243.596 135.684 251.562 133.677 C 254.166 133.022 256 130.689 256 127.999 C 256 125.32 254.166 122.982 251.562 122.33 C 243.596 120.318 235.836 117.7 228.265 114.441 Z" fill="white"/>
+      d="M 228.265 114.441 C 208.544 105.951 191.291 94.307 176.489 79.514 C 161.697 64.725 150.053 47.458 141.559 27.735 C 138.302 20.174 135.684 12.411 133.675 4.44 C 133.02 1.836 130.686 0 127.999 0 C 125.318 0 122.978 1.836 122.325 4.44 C 120.318 12.411 117.7 20.17 114.443 27.735 C 105.949 47.458 94.302 64.725 79.514 79.514 C 64.72 94.307 47.456 105.951 27.735 114.441 C 20.172 117.7 12.406 120.318 4.438 122.33 C 1.834 122.982 0 125.32 0 127.999 C 0 130.689 1.834 133.022 4.438 133.677 C 12.406 135.684 20.169 138.306 27.735 141.563 C 47.456 150.053 64.713 161.702 79.514 176.493 C 94.309 191.282 105.949 208.548 114.443 228.267 C 117.7 235.828 120.318 243.598 122.325 251.564 C 122.978 254.171 125.318 256 127.999 256 C 130.686 256 133.02 254.171 133.675 251.564 C 135.684 243.598 138.302 235.836 141.559 228.267 C 150.053 208.548 161.697 191.289 176.489 176.493 C 191.282 161.702 208.544 150.053 228.265 141.563 C 235.828 138.306 243.596 135.684 251.562 133.677 C 254.166 133.022 256 130.689 256 127.999 C 256 125.32 254.166 122.982 251.562 122.33 C 243.596 120.318 235.836 117.7 228.265 114.441 Z"
+      fill="white"/>
   </g>
 </svg>

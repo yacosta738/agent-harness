@@ -1,31 +1,37 @@
 <svg height="318" viewBox="0 0 256 318" width="256" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="turborepo-linearGradient-1" x1="123.779228%" x2="123.779228%" y1="-3.85716965e-07%"
+    <linearGradient id="turborepo-linearGradient-1" x1="123.779228%" x2="123.779228%"
+      y1="-3.85716965e-07%"
       y2="698.962346%">
       <stop offset="0%" stop-color="#1E90FF"></stop>
       <stop offset="100%" stop-color="#FF1E56"></stop>
     </linearGradient>
-    <linearGradient id="turborepo-linearGradient-2" x1="11.4859916%" x2="11.4859916%" y1="-2.19377472%"
+    <linearGradient id="turborepo-linearGradient-2" x1="11.4859916%" x2="11.4859916%"
+      y1="-2.19377472%"
       y2="512.39779%">
       <stop offset="0%" stop-color="#1E90FF"></stop>
       <stop offset="100%" stop-color="#FF1E56"></stop>
     </linearGradient>
-    <linearGradient id="turborepo-linearGradient-3" x1="-153.743225%" x2="-153.743225%" y1="-62.2632095%"
+    <linearGradient id="turborepo-linearGradient-3" x1="-153.743225%" x2="-153.743225%"
+      y1="-62.2632095%"
       y2="278.479413%">
       <stop offset="0%" stop-color="#1E90FF"></stop>
       <stop offset="100%" stop-color="#FF1E56"></stop>
     </linearGradient>
-    <linearGradient id="turborepo-linearGradient-4" x1="-153.743225%" x2="-153.743225%" y1="-178.48023%"
+    <linearGradient id="turborepo-linearGradient-4" x1="-153.743225%" x2="-153.743225%"
+      y1="-178.48023%"
       y2="162.263952%">
       <stop offset="0%" stop-color="#1E90FF"></stop>
       <stop offset="100%" stop-color="#FF1E56"></stop>
     </linearGradient>
-    <linearGradient id="turborepo-linearGradient-5" x1="11.4859916%" x2="11.4859916%" y1="-412.397334%"
+    <linearGradient id="turborepo-linearGradient-5" x1="11.4859916%" x2="11.4859916%"
+      y1="-412.397334%"
       y2="102.193662%">
       <stop offset="0%" stop-color="#1E90FF"></stop>
       <stop offset="100%" stop-color="#FF1E56"></stop>
     </linearGradient>
-    <linearGradient id="turborepo-linearGradient-6" x1="123.779228%" x2="123.779228%" y1="-598.960854%"
+    <linearGradient id="turborepo-linearGradient-6" x1="123.779228%" x2="123.779228%"
+      y1="-598.960854%"
       y2="99.9997513%">
       <stop offset="0%" stop-color="#1E90FF"></stop>
       <stop offset="100%" stop-color="#FF1E56"></stop>

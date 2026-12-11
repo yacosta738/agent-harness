@@ -549,7 +549,8 @@ export function glslLint(src) {
   // declared names: a type then a name (a variable, field, parameter or function), and the further
   // names of a list after commas at the same depth ("float a = 1.0, b;")
   const alt = [...types].sort((a, b) => b.length - a.length).join('|');
-  const decl = new RegExp(`(?<![\\w.])(?:${alt})(?:\\s*\\[[^\\]]*\\])?\\s+([A-Za-z_]\\w*)`,
+  const decl = new RegExp(
+      `(?<![\\w.])(?:${alt})(?:\\s*\\[[^\\]]*\\])?\\s+([A-Za-z_]\\w*)`,
       'g');
   const check = (n, i) => {
     const at = `line ${lineAt(i)}: `;

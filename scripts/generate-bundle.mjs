@@ -32,6 +32,7 @@ import {dirname, join, relative, resolve, sep} from "node:path";
 import {fileURLToPath} from "node:url";
 // node <20.19 lacks require in ESM scope guard: use createRequire for walk()
 import {createRequire} from "node:module";
+import {isMap, parseDocument, stringify} from "yaml";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -722,30 +723,38 @@ function generateCommandFiles(outDir, target) {
 }
 
 // Parse YAML frontmatter from markdown text, returning {raw, fields, body}
-// Handles duplicate keys by keeping the first occurrence
+// Preserves hyphenated keys, booleans, and nested metadata; keeps first occurrence on duplicates.
 function parseFrontmatter(text) {
   const fmMatch = text.match(/^---\n([\s\S]*?)\n---/);
   if (!fmMatch) {
     return {raw: "", fields: {}, body: text};
   }
   const fm = fmMatch[1];
+  const body = text.slice(fmMatch[0].length).trim();
+  const doc = parseDocument(fm, {uniqueKeys: false});
   const fields = {};
-  const seen = new Set();
-  for (const line of fm.split("\n")) {
-    const m = line.match(/^(\w+):\s*(.*)$/);
-    if (m && !seen.has(m[1])) {
-      fields[m[1]] = m[2].trim();
-      seen.add(m[1]);
+  if (isMap(doc.contents)) {
+    const seen = new Set();
+    for (const pair of doc.contents.items) {
+      const key = pair.key?.value;
+      if (typeof key === "string" && !seen.has(key)) {
+        fields[key] = pair.value ? pair.value.toJS(doc) : null;
+        seen.add(key);
+      }
     }
   }
-  const body = text.slice(fmMatch[0].length).trim();
   return {raw: fm, fields, body};
 }
 
-// Build YAML frontmatter from fields object, avoiding duplicate keys
+// Build YAML frontmatter from fields object, avoiding duplicate keys and line wrapping.
 function buildFrontmatter(fields) {
-  const lines = Object.entries(fields).map(([k, v]) => `${k}: ${v}`);
-  return `---\n${lines.join("\n")}\n---`;
+  const {name, description, ...rest} = fields;
+  const ordered = {
+    ...(name !== undefined ? {name} : {}),
+    ...(description !== undefined ? {description} : {}),
+    ...rest,
+  };
+  return `---\n${stringify(ordered, {lineWidth: 0}).trimEnd()}\n---`;
 }
 
 // Generate skills directory with flat structure for discovery
@@ -858,9 +867,16 @@ function generateSkillsDir(outDir, target) {
             "../_shared/prompts/sdd/")
         .replaceAll("~/.config/opencode/skills/sdd/_shared/",
             "../_shared/sdd/");
+    const skillParsed = parseFrontmatter(skillContent);
     const cmdParsed = parseFrontmatter(commandText);
-    // Merge command frontmatter fields, ensuring no duplicates
-    const mergedFields = {...cmdParsed.fields};
+    // Preserve skill frontmatter fields (e.g., argument-hint, disable-model-invocation,
+    // user-invocable, metadata) while letting the command override description/agent/context.
+    // A command-backed skill is user-invocable, so do not carry over user-invocable: false.
+    const mergedFields = {...skillParsed.fields, ...cmdParsed.fields};
+    if (mergedFields["user-invocable"] === false &&
+        cmdParsed.fields["user-invocable"] !== false) {
+      delete mergedFields["user-invocable"];
+    }
     mergedFields.name = name; // ensure name is set exactly once
     const mergedFrontmatter = buildFrontmatter(mergedFields);
     const mergedBody = cmdParsed.body.trim();

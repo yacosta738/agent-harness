@@ -3,7 +3,8 @@
     <filter filterUnits="objectBoundingBox" height="200%" id="filter-2" width="200%" x="-50%"
       y="-50%">
       <feColorMatrix in="shadowBlurOuter1"
-        result="shadowMatrixOuter1" type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.266007133 0"></feColorMatrix>
+        result="shadowMatrixOuter1" type="matrix"
+        values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.266007133 0"></feColorMatrix>
       <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1"
         stdDeviation="2"></feGaussianBlur>
       <feMerge>

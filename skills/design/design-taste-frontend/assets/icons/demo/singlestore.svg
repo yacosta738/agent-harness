@@ -1,13 +1,15 @@
 <svg data-ic="violet" height="256" viewBox="0 0 256 256" width="256"
   xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="singleStoreLinearGradient-1" x1="67.3449258%" x2="-18.5227789%" y1="-26.0044686%"
+    <linearGradient id="singleStoreLinearGradient-1" x1="67.3449258%" x2="-18.5227789%"
+      y1="-26.0044686%"
       y2="22.9877555%">
       <stop offset="0%" stop-color="#FF7BFF"></stop>
       <stop offset="35.0158%" stop-color="#AA00FF"></stop>
       <stop offset="100%" stop-color="#8800CC"></stop>
     </linearGradient>
-    <linearGradient id="singleStoreLinearGradient-2" x1="36.2591509%" x2="111.72205%" y1="-19.3628763%"
+    <linearGradient id="singleStoreLinearGradient-2" x1="36.2591509%" x2="111.72205%"
+      y1="-19.3628763%"
       y2="44.9975357%">
       <stop offset="3.54358%" stop-color="#FF7BFF"></stop>
       <stop offset="57.6537%" stop-color="#8800CC"></stop>

@@ -381,11 +381,13 @@ Manage layout shifts, scrollbars, and clipping predictably.
 ```
 
 > For `overflow: clip` and `overflow-clip-margin` in depth, see `overflow-clipping-control` (via
-> `npx -y modern-web-guidance@latest retrieve "overflow-clipping-control"`). For nested scroll handoff
+> `npx -y modern-web-guidance@latest retrieve "overflow-clipping-control"`). For nested scroll
+> handoff
 > with `overscroll-behavior: chain` in swipe-to-reveal UI, see `swipe-to-reveal` (via
 > `npx -y modern-web-guidance@latest retrieve "swipe-to-reveal"`). For scrollbar color, sizing, and
 > theming, see `customize-scrollbar-color-and-thickness` (via
-> `npx -y modern-web-guidance@latest retrieve "customize-scrollbar-color-and-thickness"`), `dark-mode`
+> `npx -y modern-web-guidance@latest retrieve "customize-scrollbar-color-and-thickness"`),
+> `dark-mode`
 > (via `npx -y modern-web-guidance@latest retrieve "dark-mode"`), and
 > `adapt-scrollbar-to-contrast-preferences` (via
 > `npx -y modern-web-guidance@latest retrieve "adapt-scrollbar-to-contrast-preferences"`).
