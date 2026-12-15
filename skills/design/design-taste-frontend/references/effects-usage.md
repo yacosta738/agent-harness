@@ -29,16 +29,16 @@ photographs is shown in stand-in photographs (`photos.md`).
 
 ## What each kind gets
 
-|                    | tech                                                                                                                                                                                                                                                                      | product, service (other)                                                                                             | place                                                    |
-|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
-| Lead picture       | the client's UI (hardware: its photographs or CAD render, else stand-in photographs of its kind, never an effect or an order form alone; a game: its name and its art, else its name over a stand-in photograph of its setting; a render only when the brief asks for 3D) | its photographs; a product without them: stand-in photographs of its kind (a render only when the brief asks for 3D) | its photographs (a remote place: its region's landscape) |
-| The one effect     | a live ground, a WebGL part, an object or a big scene                                                                                                                                                                                                                     | none                                                                                                                 | none                                                     |
-| Card panel grounds | one card group, still, from the effect's family; with a big scene the lit ground (`data-ground`), no `data-fx`                                                                                                                                                            | the client's photograph                                                                                              | none                                                     |
-| Moments            | 1 or 2 a page, two at most in all: in sections, one of them may sit in the hero                                                                                                                                                                                           | 1 or 2 in sections, photo- or type-led (`moments.md`)                                                                | 1 or 2 in sections, photo- or type-led (`moments.md`)    |
-| Big scene          | 0 or 1 (it is the effect)                                                                                                                                                                                                                                                 | none                                                                                                                 | none                                                     |
-| Diagram cards      | 0 to 2, pulsing                                                                                                                                                                                                                                                           | 0 or 1, still                                                                                                        | none                                                     |
-| Loops              | one timed loop, one per card group                                                                                                                                                                                                                                        | none                                                                                                                 | none                                                     |
-| CSS grounds        | 0 to 2 (`backgrounds.md`)                                                                                                                                                                                                                                                 | flat tokens                                                                                                          | flat tokens                                              |
+| | tech | product, service (other) | place |
+|---|---|---|---|
+| Lead picture | the client's UI (hardware: its photographs or CAD render, else stand-in photographs of its kind, never an effect or an order form alone; a game: its name and its art, else its name over a stand-in photograph of its setting; a render only when the brief asks for 3D) | its photographs; a product without them: stand-in photographs of its kind (a render only when the brief asks for 3D) | its photographs (a remote place: its region's landscape) |
+| The one effect | a live ground, a WebGL part, an object or a big scene | none | none |
+| Card panel grounds | one card group, still, from the effect's family; with a big scene the lit ground (`data-ground`), no `data-fx` | the client's photograph | none |
+| Moments | 1 or 2 a page, two at most in all: in sections, one of them may sit in the hero | 1 or 2 in sections, photo- or type-led (`moments.md`) | 1 or 2 in sections, photo- or type-led (`moments.md`) |
+| Big scene | 0 or 1 (it is the effect) | none | none |
+| Diagram cards | 0 to 2, pulsing | 0 or 1, still | none |
+| Loops | one timed loop, one per card group | none | none |
+| CSS grounds | 0 to 2 (`backgrounds.md`) | flat tokens | flat tokens |
 
 **The subject before the effect** (in testing: a robot arm shown as a silk shader and an order form,
 and an unnamed game shown as an abstract effect, both lost to pages that showed the thing). An
@@ -52,8 +52,7 @@ is transparent over its frame), counts as the beat and shares the four contexts 
 replaces the picture and never sits beside it as a second focal visual.
 
 Every visual that is not the effect, a card ground, a moment, the scene or a product render is a
-real UI capture or a real photograph. A photograph is never filtered, printed, dithered or graded on
-any page.
+real UI capture or a real photograph. A photograph is never filtered, printed, dithered or graded on any page.
 
 ## Tech budget
 
@@ -71,8 +70,7 @@ any page.
 - **Moments** (house rule): up to two section moments that may follow the scroll (letters, liquid,
   a section transition, a counter, a marquee row), each in its own section, and at most one
   non-scroll moment (load, hover or click) in the hero or `[data-visual]`, never in or beside the
-  scene's section; two moments in all at most. A moment built as an `fx` part carries its own
-  `data-fx` id on its
+  scene's section; two moments in all at most. A moment built as an `fx` part carries its own `data-fx` id on its
   own section; it is not a second ground.
 - **Beats:** the effect, the scene and the moments are the page's beats, up to three on tech. Name
   each and its section in the plan; never two in one section or in neighbouring sections; a calm
@@ -80,15 +78,13 @@ any page.
   grounds, diagrams, card loops and hovers are not beats.
 - **One pointer effect** a page: a hover or liquid moment, `fx-button`, `fx-spotlight` or an object
   that turns to the pointer, never two. Never a replaced cursor, never a magnetic button.
-- **At most four live WebGL contexts** at once (house rule): the effect plus the moments' own
-  canvases;
+- **At most four live WebGL contexts** at once (house rule): the effect plus the moments' own canvases;
   `perf.mjs` fails above four.
 
 ## Deal the effect, never by taste
 
 `node <skill>/scripts/effects.mjs list` shows each id with its family, `quiet` or `focal`, and its
-slots. `<kind>` is the page's ground: `light`, `dark` or `colour`; `<site-kind>` is software, gaming
-or tech.
+slots. `<kind>` is the page's ground: `light`, `dark` or `colour`; `<site-kind>` is software, gaming or tech.
 
 ```bash
 # the effect: an effect hero takes --slots hero; a photograph or UI hero puts it in the one [data-visual] frame: --slots band
@@ -115,8 +111,7 @@ fragment, a card group), add the patterns and prints to `--exclude`; `<NOUI>` is
 
 ## Deal the moments and the scene
 
-**Moments** (1 or 2, on every kind): dealt with `moments.mjs pick --page <kind>`, the excludes and
-the hero rule
+**Moments** (1 or 2, on every kind): dealt with `moments.mjs pick --page <kind>`, the excludes and the hero rule
 exactly as `moments.md` (Deal them) says; pass the scene and the effect so the WebGL total stays
 within four. Never a moment in the scene's section or beside it.
 
