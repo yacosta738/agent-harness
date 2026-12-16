@@ -391,6 +391,11 @@ export async function runPilot(options, dependencies = {}) {
       throw pilotFailure("codegauge_binary_missing");
     }
 
+    const {expectedBaseSha, expectedHeadSha, expectedVersion} = options;
+    if ((expectedBaseSha === undefined) !== (expectedHeadSha === undefined)) {
+      throw pilotFailure("review_commit_pair_required");
+    }
+
     const resolveCandidate = dependencies.resolveCandidate
         ?? resolvePullRequestCandidate;
     const resolved = await resolveCandidate(repository, prUrl);
@@ -402,6 +407,19 @@ export async function runPilot(options, dependencies = {}) {
     }
     baseSha = candidate.baseSha;
     headSha = candidate.headSha;
+
+    if (expectedBaseSha !== undefined
+        && (expectedBaseSha !== baseSha || expectedHeadSha !== headSha)) {
+      throw pilotFailure("review_commit_mismatch");
+    }
+
+    if (expectedVersion !== undefined) {
+      const version = runRequiredCommand(options.codeGaugeBin, ["version"],
+          repository, "codegauge_version_unavailable");
+      if (version.trim() !== `codegauge ${expectedVersion}`) {
+        throw pilotFailure("codegauge_version_mismatch");
+      }
+    }
 
     const createTempDirectory = dependencies.createTempDirectory
         ?? (() => mkdtempSync(join(tmpdir(), "codegauge-pr-")));
@@ -417,6 +435,11 @@ export async function runPilot(options, dependencies = {}) {
         options.codeGaugeBin);
     candidateResult = analyzeWorktree(worktrees[1], validatedConfiguration,
         options.codeGaugeBin);
+
+    if (expectedVersion !== undefined && [baseResult, candidateResult]
+        .some(({result}) => result && result.tool?.version !== expectedVersion)) {
+      throw pilotFailure("codegauge_version_mismatch");
+    }
 
     if (comparableResult(baseResult) && comparableResult(candidateResult)) {
       comparison = compareResults(baseResult.result, candidateResult.result);
@@ -484,7 +507,10 @@ function parseCommandLine(args) {
   const knownOptions = new Map([
     ["--cwd", "cwd"],
     ["--pr-url", "prUrl"],
-    ["--config", "configPath"]
+    ["--config", "configPath"],
+    ["--base-sha", "expectedBaseSha"],
+    ["--head-sha", "expectedHeadSha"],
+    ["--expected-version", "expectedVersion"]
   ]);
   for (let index = 1; index < args.length; index += 2) {
     const key = knownOptions.get(args[index]);
@@ -516,6 +542,9 @@ export async function main(args = process.argv.slice(2),
       cwd: options.cwd,
       prUrl: options.prUrl,
       config: configuration,
+      expectedBaseSha: options.expectedBaseSha,
+      expectedHeadSha: options.expectedHeadSha,
+      expectedVersion: options.expectedVersion,
       codeGaugeBin: environment.CODEGAUGE_BIN
     });
   } catch (error) {

@@ -55,6 +55,22 @@ Review every meaningful change through these four lenses, in this order:
     - R3 → tests, failure paths, timeout handling
     - R4 → retries, fallbacks, metrics/logs/traces, idempotency
 
+### Optional R3 evidence: CodeGauge
+
+For supported TypeScript PRs, use the opt-in command in `code-review` to compare matching
+callables on the exact reviewed base and head. Keep this outside the blind review: the
+orchestrator can report the evidence separately after collecting independent reviewer findings.
+
+- `REGRESSION`: inspect the named callables and before/after scores. Check whether the candidate
+  caused the change before reporting a finding; the metric alone does not determine severity.
+- `NO_REGRESSION`: no increase among the matched callables in scope. It proves neither test
+  quality nor approval.
+- `INSUFFICIENT_EVIDENCE`: report why (for example unsupported scope, missing coverage, stale
+  commits, or version mismatch). Never substitute a neutral or passing score.
+
+Report the two commits, CodeGauge version, profile and relevant before/after scores when available.
+The diagnostic does not change RDD state, block the PR, or replace tests. It does not analyze Rust.
+
 ## Rust changes: evidence checklist
 
 Apply these checks within the four lenses when the diff changes Rust code or tests. Use the

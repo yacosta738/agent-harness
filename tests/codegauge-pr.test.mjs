@@ -212,6 +212,10 @@ function createCodeGaugeBinary(directory, logPath, profileOverride = null) {
   const script = `#!/usr/bin/env node
 import {appendFileSync} from "node:fs";
 const args = process.argv.slice(2);
+if (args.length === 1 && args[0] === "version") {
+  process.stdout.write("codegauge 0.3.0\\n");
+  process.exit(0);
+}
 appendFileSync(${JSON.stringify(logPath)}, JSON.stringify(args) + "\\n");
 const inputs = [];
 for (let index = 0; index < args.length; index += 1) {
@@ -296,6 +300,44 @@ test("runs both pinned worktrees with matching inputs and cleans them",
       assert.ok(!existsSync(runDirectory));
       assert.ok(!runGit(fixture.repository, ["worktree", "list", "--porcelain"])
           .includes(runDirectory));
+    });
+
+test("binds an optional 4R comparison to its reviewed commits and binary version",
+    async () => {
+      const directory = join(worktreeRoot, "review-binding");
+      mkdirSync(directory);
+      const fixture = createRepository(directory,
+          "export function render() { return 1; }\n");
+      const logPath = join(directory, "analyze.jsonl");
+      const runDirectory = join(directory, "worktrees");
+      const options = {
+        cwd: fixture.repository,
+        prUrl: "https://github.com/yacosta738/ascii-progress-bar/pull/49",
+        config: createPilotConfig(),
+        codeGaugeBin: createCodeGaugeBinary(directory, logPath),
+        expectedVersion: "0.3.0",
+        expectedBaseSha: fixture.baseSha,
+        expectedHeadSha: fixture.headSha
+      };
+      const dependencies = createPilotDependencies(fixture.baseSha,
+          fixture.headSha, runDirectory);
+      for (const [overrides, reason] of [
+        [{expectedHeadSha: undefined}, "review_commit_pair_required"],
+        [{expectedHeadSha: "f".repeat(40)}, "review_commit_mismatch"],
+        [{expectedVersion: "0.4.0"}, "codegauge_version_mismatch"]
+      ]) {
+        const result = await runPilot({...options, ...overrides}, dependencies);
+        assert.equal(result.status, "INSUFFICIENT_EVIDENCE",
+            JSON.stringify(result));
+        assert.ok(result.reasons.includes(reason), JSON.stringify(result));
+        assert.ok(!existsSync(runDirectory));
+        assert.ok(!existsSync(logPath));
+      }
+      const result = await runPilot(options, dependencies);
+      assert.equal(result.status, "NO_REGRESSION", JSON.stringify(result));
+      assert.equal(result.base.tool.version, "0.3.0");
+      assert.equal(result.candidate.tool.version, "0.3.0");
+      assert.ok(!existsSync(runDirectory));
     });
 
 test("preserves structured CodeGauge errors in both pilot results",

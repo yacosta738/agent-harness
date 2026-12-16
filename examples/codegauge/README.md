@@ -7,16 +7,29 @@ from the pinned base and head commits, then compares results with profile
 
 ## Run
 
-Use the verified CodeGauge Linux binary that matches the host and pass its path through
-`CODEGAUGE_BIN`:
+Download the matching platform binary from
+[CodeGauge v0.4.0](https://github.com/yacosta738/codegauge/releases/tag/v0.4.0) and verify it
+against the published SHA-256. Run this only in a checkout of the trusted example repo.
 
 ```sh
-CODEGAUGE_BIN="/path/to/verified/codegauge" \
-  node "$HOME/.config/opencode/scripts/codegauge-pr.mjs" compare \
-  --cwd "/path/to/ascii-progress-bar" \
-  --pr-url "https://github.com/yacosta738/ascii-progress-bar/pull/49" \
+PR_URL="https://github.com/yacosta738/ascii-progress-bar/pull/49"
+REPO="/path/to/ascii-progress-bar"
+SCRIPTS="$HOME/.config/opencode/scripts"
+
+node "$SCRIPTS/review.mjs" prepare-pr --cwd "$REPO" --pr-url "$PR_URL"
+
+CODEGAUGE_BIN="/absolute/path/to/verified/codegauge" \
+  node "$SCRIPTS/codegauge-pr.mjs" compare \
+  --cwd "$REPO" --pr-url "$PR_URL" \
+  --base-sha "<candidate.baseSha>" --head-sha "<candidate.headSha>" \
+  --expected-version 0.4.0 \
   --config "$PWD/examples/codegauge/ascii-progress-bar.json"
 ```
+
+For the standalone example, take the SHAs from `prepare-pr`; during an actual 4R review, take
+them from RDD `start`. The two commits measured are the PR base ref and head, not the current
+working tree. If the base has changes unrelated to the PR, inspect the diff before attributing
+any score increase to the candidate.
 
 The configuration installs `@vitest/coverage-istanbul@4.0.18` in each temporary worktree and
 runs Vitest with Istanbul coverage. The tool uses the same setup, coverage command, source list,
