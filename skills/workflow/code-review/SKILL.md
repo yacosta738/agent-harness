@@ -80,33 +80,6 @@ Worktrees separate files, but they are not a sandbox. The commands run with the 
 permissions, so use this diagnostic only for a repository the operator trusts. `NO_REGRESSION` is
 not approval; `REGRESSION` and `INSUFFICIENT_EVIDENCE` also do not change RDD state.
 
-## Rust changes: evidence checklist
-
-Apply these checks within the four lenses when the diff changes Rust code or tests. Use the
-repository's existing commands and CI policy; this checklist adds no required gate.
-
-- **Risk:** Prefer safe Rust. For new or changed `unsafe`, require a narrow boundary and a
-  `SAFETY:` explanation that ties each invariant to what callers or the wrapper enforce.
-  Look for unchecked panics or discarded errors on external input and production paths.
-- **Readability:** Check that domain and application code depend inward on domain types or
-  ports, not on HTTP, database, or concrete adapter types. Keep adapter wiring at the edge.
-  If a boundary checker changes, expect both a failing violation fixture and a passing
-  neighboring case.
-- **Reliability:** Assert observable business outcomes, including negative paths. A status
-  change test should distinguish a real transition from a no-op; a duplicate-grouping test
-  should prove the canonical parent is preserved. Prefer the project's formatter, Clippy,
-  and focused tests over inferring correctness from a coverage percentage.
-- **Resilience:** Where persistence, migrations, or isolation change, look for a disposable
-  rehearsal that verifies retained data and denied cross-workspace access after the upgrade.
-  Report only what the rehearsal actually exercised.
-
-If the repository uses mutation testing, establish a clean baseline and scope a pinned tool
-to a critical rule. Check that the normal assertions catch a known behavior-breaking mutation
-and that a deliberately weakened test lets it survive in a disposable copy. Report caught,
-survived, non-compiling, and timed-out counts separately, with the runner, toolchain, and
-elapsed time. A non-compiling mutant is not a caught mutant; compare local and CI outcomes
-before expanding the scope or making an advisory job required.
-
 ## Review and RDD evidence
 
 1. Follow the `rdd-review` sequence. Use the binding, the `subjectHash`, the reviewers, and the
@@ -121,7 +94,9 @@ before expanding the scope or making an advisory job required.
    not use the live working tree to reconstruct the scope.
 4. When RDD returns only `code-reviewer`, perform the focused or structural 4R review inline
    against the materialized candidate. That name is a receipt identifier, not an agent to call.
-   When RDD returns `lens` and `mirror`, run both as independent reviewers in parallel.
+   When RDD returns `lens` and `mirror`, run both as independent reviewers in parallel and
+   give both the complete `four-r-review` rubric. On Rust code or test changes, both reviewers
+   apply its Rust evidence checklist to their own materialized candidate review.
 5. Classify each finding under its primary 4R lens. Record severity, path, impact, and whether the
    candidate causes the finding. Each object in `findings` includes `lens` (`R1`–`R4`), `severity`,
    `candidateCaused`, `file`, and `description`. Explain why a lens does not apply.
