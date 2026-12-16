@@ -94,7 +94,9 @@ not approval; `REGRESSION` and `INSUFFICIENT_EVIDENCE` also do not change RDD st
    not use the live working tree to reconstruct the scope.
 4. When RDD returns only `code-reviewer`, perform the focused or structural 4R review inline
    against the materialized candidate. That name is a receipt identifier, not an agent to call.
-   When RDD returns `lens` and `mirror`, run both as independent reviewers in parallel.
+   When RDD returns `lens` and `mirror`, run both as independent reviewers in parallel and
+   give both the complete `four-r-review` rubric. On Rust code or test changes, both reviewers
+   apply its Rust evidence checklist to their own materialized candidate review.
 5. Classify each finding under its primary 4R lens. Record severity, path, impact, and whether the
    candidate causes the finding. Each object in `findings` includes `lens` (`R1`–`R4`), `severity`,
    `candidateCaused`, `file`, and `description`. Explain why a lens does not apply.

@@ -55,6 +55,33 @@ Review every meaningful change through these four lenses, in this order:
     - R3 → tests, failure paths, timeout handling
     - R4 → retries, fallbacks, metrics/logs/traces, idempotency
 
+## Rust changes: evidence checklist
+
+Apply these checks within the four lenses when the diff changes Rust code or tests. Use the
+repository's existing commands and CI policy; this checklist adds no required gate.
+
+- **Risk:** Prefer safe Rust. For new or changed `unsafe`, require a narrow boundary and a
+  `SAFETY:` explanation that ties each invariant to what callers or the wrapper enforce.
+  Look for unchecked panics or discarded errors on external input and production paths.
+- **Readability:** Check that domain and application code depend inward on domain types or
+  ports, not on HTTP, database, or concrete adapter types. Keep adapter wiring at the edge.
+  If a boundary checker changes, expect both a failing violation fixture and a passing
+  neighboring case.
+- **Reliability:** Assert observable business outcomes, including negative paths. A status
+  change test should distinguish a real transition from a no-op; a duplicate-grouping test
+  should prove the canonical parent is preserved. Prefer the project's formatter, Clippy,
+  and focused tests over inferring correctness from a coverage percentage.
+- **Resilience:** Where persistence, migrations, or isolation change, look for a disposable
+  rehearsal that verifies retained data and denied cross-workspace access after the upgrade.
+  Report only what the rehearsal actually exercised.
+
+If the repository uses mutation testing, establish a clean baseline and scope a pinned tool
+to a critical rule. Check that the normal assertions catch a known behavior-breaking mutation
+and that a deliberately weakened test lets it survive in a disposable copy. Report caught,
+survived, non-compiling, and timed-out counts separately, with the runner, toolchain, and
+elapsed time. A non-compiling mutant is not a caught mutant; compare local and CI outcomes
+before expanding the scope or making an advisory job required.
+
 ## Output Format
 
 ```markdown
