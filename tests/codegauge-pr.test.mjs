@@ -302,7 +302,8 @@ test("runs both pinned worktrees with matching inputs and cleans them",
           .includes(runDirectory));
     });
 
-test("binds an optional 4R comparison to its reviewed commits and binary version",
+test(
+    "binds an optional 4R comparison to its reviewed commits and binary version",
     async () => {
       const directory = join(worktreeRoot, "review-binding");
       mkdirSync(directory);

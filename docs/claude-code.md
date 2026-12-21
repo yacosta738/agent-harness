@@ -84,7 +84,8 @@ npm run deploy:claude-code
 # Then copy the updated files to your project
 ```
 
-For overlay upgrades, follow the [retired agent cleanup](DISTRIBUTION.md#upgrading-an-existing-native-install)
+For overlay upgrades, follow
+the [retired agent cleanup](DISTRIBUTION.md#upgrading-an-existing-native-install)
 before copying. It leaves local agent definitions intact.
 
 ## See Also

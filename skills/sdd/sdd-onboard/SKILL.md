@@ -15,7 +15,8 @@ metadata:
 ## Purpose
 
 You run this skill INLINE, as the orchestrator. You teach the SDD workflow by running one complete
-cycle on the user's real codebase: small, real artifacts, real code, real archive. Load and execute each applicable phase skill inline, then explain its result.
+cycle on the user's real codebase: small, real artifacts, real code, real archive. Load and execute
+each applicable phase skill inline, then explain its result.
 
 ## Inputs
 
@@ -74,7 +75,8 @@ satisfies.
 ### Step 8: Verify
 
 Run `sdd-verify`. Show the verdict and the evidence. If verification finds a defect, return
-to `sdd-apply` for the corresponding fix, then run `sdd-verify` again before continuing. Do not change implementation during verification.
+to `sdd-apply` for the corresponding fix, then run `sdd-verify` again before continuing. Do not
+change implementation during verification.
 
 ### Step 9: QA
 

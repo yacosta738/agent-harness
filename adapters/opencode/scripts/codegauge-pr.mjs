@@ -437,7 +437,8 @@ export async function runPilot(options, dependencies = {}) {
         options.codeGaugeBin);
 
     if (expectedVersion !== undefined && [baseResult, candidateResult]
-        .some(({result}) => result && result.tool?.version !== expectedVersion)) {
+        .some(
+            ({result}) => result && result.tool?.version !== expectedVersion)) {
       throw pilotFailure("codegauge_version_mismatch");
     }
 

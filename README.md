@@ -28,7 +28,8 @@ useful, and formal SDD is selected explicitly — never inferred from size or ri
 
 Every request gets an explicit route before acting:
 
-- **Direct inline** — Q&A, configuration edits, and substantial serial work when delegation adds no benefit.
+- **Direct inline** — Q&A, configuration edits, and substantial serial work when delegation adds no
+  benefit.
 - **Delegated direct** — only when fresh context, parallel work, or separate permissions help.
 - **Explicit SDD** — only on explicit request or an accepted proposal naming the durable
   coordination problem it solves.
@@ -110,7 +111,8 @@ Phase DAG:
 init → explore → propose → spec → design → tasks → apply → verify → qa → archive
 ```
 
-**Phase commands** (13 total: 10 phase + 3 meta) load the corresponding skills in the primary context:
+**Phase commands** (13 total: 10 phase + 3 meta) load the corresponding skills in the primary
+context:
 
 | Command         | Skill       | Purpose                                        |
 |-----------------|-------------|------------------------------------------------|

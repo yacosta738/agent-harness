@@ -61,18 +61,19 @@ Ask: **"What happens if we get this wrong?"**
 Ask: **"Is it isolated, or does it depend on other things?"**
 
 - Independent, no downstream effects → Direct or Delegated direct
-- Coupled to other systems → prefer Direct for serial work; delegate only an independently useful slice
+- Coupled to other systems → prefer Direct for serial work; delegate only an independently useful
+  slice
 
 ## Decision Matrix
 
-| Behavioral surface           | Design choice             | Reversible | Coupled contract | Recommended Lane                                      |
-|------------------------------|---------------------------|------------|------------------|-------------------------------------------------------|
-| 1, even if repeated in files | None; exact edit supplied | Yes        | No               | **Direct**                                            |
-| 1                            | Small/temporary           | Yes        | No               | **Direct**                                            |
-| 2-3                          | Small/temporary           | Yes        | Low              | **Direct**, or **Delegated direct** when fresh context helps |
-| 2-3                          | Durable/ambiguous         | Any        | Yes              | **Ask whether Explicit SDD is wanted**                |
+| Behavioral surface           | Design choice             | Reversible | Coupled contract | Recommended Lane                                                             |
+|------------------------------|---------------------------|------------|------------------|------------------------------------------------------------------------------|
+| 1, even if repeated in files | None; exact edit supplied | Yes        | No               | **Direct**                                                                   |
+| 1                            | Small/temporary           | Yes        | No               | **Direct**                                                                   |
+| 2-3                          | Small/temporary           | Yes        | Low              | **Direct**, or **Delegated direct** when fresh context helps                 |
+| 2-3                          | Durable/ambiguous         | Any        | Yes              | **Ask whether Explicit SDD is wanted**                                       |
 | 4+                           | Any                       | Any        | Any              | **Direct** for serial work; **Delegated direct** when independent work helps |
-| Unclear                      | Unclear                   | Unclear    | Unclear          | **Ask user**                                          |
+| Unclear                      | Unclear                   | Unclear    | Unclear          | **Ask user**                                                                 |
 
 ### SDD Admission Check
 

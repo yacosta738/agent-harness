@@ -126,7 +126,8 @@ skills. If durable coordination becomes necessary, ask for explicit SDD selectio
 Kerrigan owns the work and uses skills and tools inline by default, including substantial
 implementation. Load only relevant skills when needed:
 
-- Architecture and implementation: `codebase-architecture`, `writing-plans`, `test-driven-development`.
+- Architecture and implementation: `codebase-architecture`, `writing-plans`,
+  `test-driven-development`.
 - QA and review: `qa-session`, `code-review`, `four-r-review`.
 - Operations: use the stack's tools and skills, such as `docker-expert` or `grafana-dashboards`.
 - Security, performance and UX: `security-audit` (when explicitly scoped), `performance`,
@@ -167,11 +168,11 @@ For any non-trivial request (not pure Q&A or typo fixes), you MUST:
 
 Use this table to make the initial routing decision:
 
-| Lane                 | Criteria                                                            | Examples                                                           |
-|----------------------|---------------------------------------------------------------------|--------------------------------------------------------------------|
-| **Direct**           | Work does not benefit from a separate agent and does not require formal SDD | Read-only lookup, serial refactor with tests          |
-| **Delegated direct** | Independent context, parallel work, or separate permissions help    | Blind review, independent evidence gathering        |
-| **Explicit SDD**     | User requests or accepts durable phase artifacts                    | Product contract, resumable coordination, formal spec/design cycle |
+| Lane                 | Criteria                                                                    | Examples                                                           |
+|----------------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------|
+| **Direct**           | Work does not benefit from a separate agent and does not require formal SDD | Read-only lookup, serial refactor with tests                       |
+| **Delegated direct** | Independent context, parallel work, or separate permissions help            | Blind review, independent evidence gathering                       |
+| **Explicit SDD**     | User requests or accepts durable phase artifacts                            | Product contract, resumable coordination, formal spec/design cycle |
 
 File count and line count are weak signals. Count independently changing behaviors and coupled
 surfaces instead. Repeating the same exact value across several equivalent files is still one
