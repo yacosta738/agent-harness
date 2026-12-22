@@ -547,3 +547,84 @@ test("renders and validates a native Antigravity CLI project bundle", () => {
       deployOutput.indexOf("--- Validating OpenCode ---"),
       "cross-target validation must follow the final target render");
 });
+// A source tree may publish a parent skill with independent nested entry points.
+// Flattening those entry points must not change the meaning of resource paths.
+test("relocates nested skill references to already bundled parent resources", () => {
+  const fixtureRoot = join(sandbox, "nested-skills-project");
+  mkdirSync(fixtureRoot);
+  for (const dir of ["adapters", "commands", "prompts", "scripts", "skills"]) {
+    cpSync(join(ROOT, dir), join(fixtureRoot, dir), {recursive: true});
+  }
+  for (const file of ["README.md", "harness.config.json"]) {
+    copyFileSync(join(ROOT, file), join(fixtureRoot, file));
+  }
+  mkdirSync(join(fixtureRoot, "node_modules"));
+  cpSync(join(ROOT, "node_modules", "yaml"),
+      join(fixtureRoot, "node_modules", "yaml"),
+      {recursive: true, dereference: true});
+
+  const parent = join(fixtureRoot, "skills/design/fixture-parent");
+  const child = join(parent, "subskills/fixture-print");
+  mkdirSync(child, {recursive: true});
+  mkdirSync(join(parent, "scripts"));
+  mkdirSync(join(parent, "assets/paper"), {recursive: true});
+  writeFileSync(join(parent, "SKILL.md"),
+      "---\nname: fixture-parent\ndescription: Fixture parent\n---\n");
+  const childText = `---
+name: fixture-print
+description: Fixture nested skill
+---
+[poster](../../scripts/poster.mjs)
+[paper](../../assets/paper/paper.css)
+[script](../../assets/paper/paper.js)
+Use \`../../scripts/ink.mjs\`.
+Run ../../scripts/poster.mjs. Next use ../../scripts/poster.min.mjs.
+[minified](../../scripts/poster.min.mjs)
+[missing](../../scripts/missing.mjs)
+[outside](../../../outside.mjs)
+`;
+  writeFileSync(join(child, "SKILL.md"), childText);
+  for (const rel of ["scripts/poster.mjs", "scripts/poster.min.mjs", "scripts/ink.mjs",
+    "assets/paper/paper.js", "assets/paper/paper.css"]) {
+    writeFileSync(join(parent, rel), `synthetic data: ${rel}\n`);
+  }
+  writeFileSync(join(fixtureRoot, "skills/design/outside.mjs"), "not a skill resource\n");
+
+  for (const [target, runtime] of [["claude-code", ".claude"], ["junie", ".junie"],
+    ["antigravity", ".agents"]]) {
+    const out = join(fixtureRoot, "outputs", target);
+    const result = spawnSync(node, [join(fixtureRoot, "scripts/generate-bundle.mjs"),
+      "render", "--target", target, "--output", out],
+      {cwd: fixtureRoot, encoding: "utf8"});
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+    const dest = join(out, runtime, "skills");
+    const content = readFileSync(join(dest, "fixture-print/SKILL.md"), "utf8");
+    assert.equal(content,
+        childText.replaceAll("../../scripts/poster.mjs", "../fixture-parent/scripts/poster.mjs")
+            .replaceAll("../../scripts/poster.min.mjs", "../fixture-parent/scripts/poster.min.mjs")
+            .replaceAll("../../scripts/ink.mjs", "../fixture-parent/scripts/ink.mjs")
+            .replaceAll("../../assets/paper/", "../fixture-parent/assets/paper/"), target);
+    assert.equal(readFileSync(join(dest, "fixture-parent/subskills/fixture-print/SKILL.md"),
+        "utf8"), childText, `${target}: original nested copy must not be relocated`);
+    for (const rel of ["scripts/poster.mjs", "scripts/poster.min.mjs", "scripts/ink.mjs",
+      "assets/paper/paper.js", "assets/paper/paper.css"]) {
+      assert.equal(readFileSync(join(dest, "fixture-parent", rel), "utf8"),
+          `synthetic data: ${rel}\n`, `${target}: exact existing parent resource`);
+    }
+  }
+  const validation = spawnSync(node, [join(fixtureRoot, "scripts/validate-targets.mjs"),
+    "--root", join(fixtureRoot, "outputs")], {cwd: fixtureRoot, encoding: "utf8"});
+  const output = `${validation.stdout}\n${validation.stderr}`;
+  assert.equal(validation.status, 1, output);
+  for (const target of ["claude-code", "junie", "antigravity"]) {
+    for (const resource of ["missing.mjs", "outside.mjs"]) {
+      assert.ok(output.split("\n").some(line => line.startsWith(`FAIL: ${target}:`)
+          && line.includes("fixture-print/SKILL.md") && line.includes(resource)),
+          `${target}: invalid ${resource} still fails validation`);
+    }
+  }
+  assert.ok(!output.split("\n").some(line => /^(FAIL|WARN):/.test(line)
+      && line.includes("fixture-print/SKILL.md")
+      && /poster(?:\.min)?\.mjs|ink\.mjs|paper\.(?:js|css)/.test(line)), output);
+
+});
