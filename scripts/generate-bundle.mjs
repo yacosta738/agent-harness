@@ -840,7 +840,7 @@ function generateSkillsDir(outDir, target) {
       const text = readFileSync(destFile, "utf8");
       const refPattern = ancestors.length === 0
           ? /(?:\.\.\/)+(?:[\w.-]+\/)*_shared\/[\w./-]+/g
-          : /(?:\.\.\/)+(?:[\w.-]+\/)*_shared\/[\w./-]+|(?<![\w./-])(?:\.\.\/)+(?:[\w.-]+\/)*[\w.-]+(?=$|[\s`"'<>),;:#])/g;
+          : /(?:\.\.\/)+(?:[\w.-]+\/)*_shared\/[\w./-]+|(?<![\w./-])(?:\.\.\/)+(?:[\w.-]+\/)*[\w.-]*[\w-](?=\.?(?:$|[\s`"'<>),;:#]))/g;
       const relocated = text.replace(refPattern, ref => {
         const resolved = resolve(source, dirname(file), ref);
         const match = toPosix(relative(skillsSrc, resolved)).match(

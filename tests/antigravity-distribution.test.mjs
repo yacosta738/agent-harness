@@ -578,12 +578,14 @@ description: Fixture nested skill
 [paper](../../assets/paper/paper.css)
 [script](../../assets/paper/paper.js)
 Use \`../../scripts/ink.mjs\`.
+Run ../../scripts/poster.mjs. Next use ../../scripts/poster.min.mjs.
+[minified](../../scripts/poster.min.mjs)
 [missing](../../scripts/missing.mjs)
 [outside](../../../outside.mjs)
 `;
   writeFileSync(join(child, "SKILL.md"), childText);
-  for (const rel of ["scripts/poster.mjs", "scripts/ink.mjs", "assets/paper/paper.js",
-    "assets/paper/paper.css"]) {
+  for (const rel of ["scripts/poster.mjs", "scripts/poster.min.mjs", "scripts/ink.mjs",
+    "assets/paper/paper.js", "assets/paper/paper.css"]) {
     writeFileSync(join(parent, rel), `synthetic data: ${rel}\n`);
   }
   writeFileSync(join(fixtureRoot, "skills/design/outside.mjs"), "not a skill resource\n");
@@ -599,12 +601,13 @@ Use \`../../scripts/ink.mjs\`.
     const content = readFileSync(join(dest, "fixture-print/SKILL.md"), "utf8");
     assert.equal(content,
         childText.replaceAll("../../scripts/poster.mjs", "../fixture-parent/scripts/poster.mjs")
+            .replaceAll("../../scripts/poster.min.mjs", "../fixture-parent/scripts/poster.min.mjs")
             .replaceAll("../../scripts/ink.mjs", "../fixture-parent/scripts/ink.mjs")
             .replaceAll("../../assets/paper/", "../fixture-parent/assets/paper/"), target);
     assert.equal(readFileSync(join(dest, "fixture-parent/subskills/fixture-print/SKILL.md"),
         "utf8"), childText, `${target}: original nested copy must not be relocated`);
-    for (const rel of ["scripts/poster.mjs", "scripts/ink.mjs", "assets/paper/paper.js",
-      "assets/paper/paper.css"]) {
+    for (const rel of ["scripts/poster.mjs", "scripts/poster.min.mjs", "scripts/ink.mjs",
+      "assets/paper/paper.js", "assets/paper/paper.css"]) {
       assert.equal(readFileSync(join(dest, "fixture-parent", rel), "utf8"),
           `synthetic data: ${rel}\n`, `${target}: exact existing parent resource`);
     }
@@ -622,6 +625,6 @@ Use \`../../scripts/ink.mjs\`.
   }
   assert.ok(!output.split("\n").some(line => /^(FAIL|WARN):/.test(line)
       && line.includes("fixture-print/SKILL.md")
-      && /poster\.mjs|ink\.mjs|paper\.(?:js|css)/.test(line)), output);
+      && /poster(?:\.min)?\.mjs|ink\.mjs|paper\.(?:js|css)/.test(line)), output);
 
 });
