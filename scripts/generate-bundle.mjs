@@ -33,6 +33,7 @@ import {fileURLToPath} from "node:url";
 // node <20.19 lacks require in ESM scope guard: use createRequire for walk()
 import {createRequire} from "node:module";
 import {isMap, parseDocument, stringify} from "yaml";
+import {checkBundleFile, isInside} from "./bundle-paths.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -827,21 +828,42 @@ function generateSkillsDir(outDir, target) {
   // Copy each skill and rewrite only references to resources outside its own directory.
   for (const {name, source} of skillDirs) {
     const dest = join(destDir, name);
+    // Nested entry points are flattened for native discovery. Only enclosing
+    // skills may provide parent resources; their existing files are already
+    // copied as part of the parent bundle. Never import new resources here.
+    const ancestors = skillDirs.filter(candidate => candidate.source !== source
+        && isInside(candidate.source, source))
+        .sort((a, b) => b.source.length - a.source.length);
     cpSync(source, dest, {recursive: true});
     for (const file of collectAllFiles(dest).filter(f => f.endsWith(".md"))) {
       const destFile = join(dest, file);
       const text = readFileSync(destFile, "utf8");
-      const relocated = text.replace(
-          /(?:\.\.\/)+(?:[\w.-]+\/)*_shared\/[\w./-]+/g, ref => {
-            const resolved = resolve(source, dirname(file), ref);
-            const match = toPosix(relative(skillsSrc, resolved)).match(
-                /^([\w-]+)\/_shared\/(.+)$/);
-            if (!match || !existsSync(resolved)) {
-              return ref;
-            }
-            return toPosix(relative(dirname(destFile),
-                join(sharedDest, match[1], match[2])));
-          });
+      const refPattern = ancestors.length === 0
+          ? /(?:\.\.\/)+(?:[\w.-]+\/)*_shared\/[\w./-]+/g
+          : /(?:\.\.\/)+(?:[\w.-]+\/)*_shared\/[\w./-]+|(?<![\w./-])(?:\.\.\/)+(?:[\w.-]+\/)*[\w.-]+(?=$|[\s`"'<>),;:#])/g;
+      const relocated = text.replace(refPattern, ref => {
+        const resolved = resolve(source, dirname(file), ref);
+        const match = toPosix(relative(skillsSrc, resolved)).match(
+            /^([\w-]+)\/_shared\/(.+)$/);
+        if (match && existsSync(resolved)) {
+          return toPosix(relative(dirname(destFile),
+              join(sharedDest, match[1], match[2])));
+        }
+        if (isInside(source, resolved)) {
+          return ref; // preserves in-skill references and original nested copies
+        }
+        for (const ancestor of ancestors) {
+          if (checkBundleFile(ancestor.source, resolved) !== true) {
+            continue;
+          }
+          const parentDest = join(destDir, ancestor.name);
+          const targetFile = join(parentDest, relative(ancestor.source, resolved));
+          if (checkBundleFile(parentDest, targetFile) === true) {
+            return toPosix(relative(dirname(destFile), targetFile));
+          }
+        }
+        return ref; // missing/outside references remain subject to validation
+      });
       if (relocated !== text) {
         writeFileSync(destFile, relocated);
       }
