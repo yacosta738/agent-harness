@@ -13,28 +13,28 @@ Decide to use either the HTML `<install>` element or the JavaScript
 `navigator.install()` method based on the following considerations.
 
 * `<install>` element:
-    * Pros:
-        * The browser provides the install control, ensuring a consistent and
-          trustworthy installation experience.
-        * Installing another app does not trigger a separate permission prompt
-          before the installation confirmation dialog.
-        * No JavaScript is required to trigger the installation.
-    * Cons:
-        * Visual customization of the button is restricted.
-        * The number of `<install>` elements on a page is capped by user-agent
-          anti-spam limits, making `navigator.install()` a better fit for large app
-          catalogs.
+  * Pros:
+    * The browser provides the install control, ensuring a consistent and
+      trustworthy installation experience.
+    * Installing another app does not trigger a separate permission prompt
+      before the installation confirmation dialog.
+    * No JavaScript is required to trigger the installation.
+  * Cons:
+    * Visual customization of the button is restricted.
+    * The number of `<install>` elements on a page is capped by user-agent
+      anti-spam limits, making `navigator.install()` a better fit for large app
+      catalogs.
 
 * JavaScript `navigator.install()` method:
 
-    * Pros:
-        * The installation UI can be fully customized to match the look and feel of
-          the website.
-        * The number of installation UI elements is not limited by the browser.
-    * Cons:
-        * Requires JavaScript to trigger the installation.
-        * Installing another app triggers an initial `web-app-installation`
-          permission prompt before the installation confirmation dialog.
+  * Pros:
+    * The installation UI can be fully customized to match the look and feel of
+      the website.
+    * The number of installation UI elements is not limited by the browser.
+  * Cons:
+    * Requires JavaScript to trigger the installation.
+    * Installing another app triggers an initial `web-app-installation`
+      permission prompt before the installation confirmation dialog.
 
 ## Prepare the web app
 
@@ -168,11 +168,14 @@ and use the `event.result` property to determine the outcome:
 Use `navigator.install()` in a secure context (HTTPS) when custom page UI is
 necessary. Keep the button hidden until a supported installation mechanism is
 available. Call `navigator.install()` directly from the click handler so the
-call retains the required transient user activation.
+call retains the required transient user activation. If you hide the button after
+a successful installation, move focus to the status message first (give it
+`tabindex="-1"`); hiding the focused button otherwise drops focus to the start of
+the page (WCAG 2.4.3 Focus Order).
 
 ```html
 <button id="install-app" type="button" hidden>Install app</button>
-<p id="install-status" role="status"></p>
+<p id="install-status" role="status" tabindex="-1"></p>
 
 <script type="module">
   const installButton = document.querySelector("#install-app");
@@ -195,6 +198,8 @@ call retains the required transient user activation.
       // MANDATORY: Call during the click handler; delayed calls lose user activation.
       await navigator.install();
       installStatus.textContent = "The app was installed or opened.";
+      // Move focus off the button before hiding it, so focus isn't lost.
+      installStatus.focus();
       installButton.hidden = true;
     } catch (error) {
       if (error.name === "AbortError") {
@@ -251,26 +256,23 @@ The promise rejects with the following errors if the installation fails or is
 canceled:
 
 * `AbortError`:
-    * The user aborted the installation.
-    * The permission was denied.
-    * The environment doesn't support installation.
-    * Multiple concurrent installation attempts.
-    * A page navigation occurred during the installation process.
+  * The user aborted the installation.
+  * The permission was denied.
+  * The environment doesn't support installation.
+  * Multiple concurrent installation attempts.
+  * A page navigation occurred during the installation process.
 * `DataError`:
-    * Missing linked manifest, invalid or unreachable manifest URL, redirect, or non-JSON
-      `Content-Type` header.
-    * Missing required manifest fields, or `start_url` is not same-origin with `manifest`.
-    * The manifest omits `id` and no `manifestId` was provided, or `manifestId` does not match the
-      manifest's processed ID.
+  * Missing linked manifest, invalid or unreachable manifest URL, redirect, or non-JSON `Content-Type` header.
+  * Missing required manifest fields, or `start_url` is not same-origin with `manifest`.
+  * The manifest omits `id` and no `manifestId` was provided, or `manifestId` does not match the manifest's processed ID.
 * `NotAllowedError`:
-    * Missing transient user activation.
+  * Missing transient user activation.
 * `TypeError`:
-    * An options argument omits `manifest`, or `manifest` or `manifestId` is empty or cannot be
-      parsed as a URL.
+  * An options argument omits `manifest`, or `manifest` or `manifestId` is empty or cannot be parsed as a URL.
 * `InvalidStateError`:
-    * The API was called from a detached document, subframe, or fenced frame.
+  * The API was called from a detached document, subframe, or fenced frame.
 * `SecurityError`:
-    * The `web-app-installation` Permissions Policy is disabled or the document is sandboxed.
+  * The `web-app-installation` Permissions Policy is disabled or the document is sandboxed.
 
 ## Fallback strategies
 
@@ -281,8 +283,7 @@ web apps.
 ### Web app manifest fallback
 
 Browser support for Web app manifest: Limited availability.
-Supported by: Chrome 53 (Aug 2016), Edge 79 (Jan 2020), Safari 17 (Sep 2023), and Safari iOS 15.4
-(Mar 2022).
+Supported by: Chrome 53 (Aug 2016), Edge 79 (Jan 2020), Safari 17 (Sep 2023), and Safari iOS 15.4 (Mar 2022).
 Unsupported in: Firefox.
 
 Browsers that do not use web app manifests can still present the application as
@@ -332,7 +333,8 @@ Capture the event, prevent its automatic prompt, and reveal the custom install
 button only after the browser confirms that prompting is possible. Use one click
 handler that selects `navigator.install()` when available and otherwise uses the
 captured event. The event is single-use, so discard it before awaiting the
-user's choice and hide the button unless a new `beforeinstallprompt` event fires.
+user's choice and hide the button unless a new `beforeinstallprompt` event fires,
+moving focus to the status message before hiding it.
 
 ```js
 const installButton = document.querySelector("#install-app");
@@ -367,6 +369,7 @@ installButton.addEventListener("click", async () => {
       // Call directly from this handler to preserve transient user activation.
       await navigator.install();
       installStatus.textContent = "The app was installed or opened.";
+      installStatus.focus();
       installButton.hidden = true;
     } else if (deferredInstallPrompt) {
       // Save and clear the single-use event before awaiting the user's choice.
@@ -380,6 +383,7 @@ installButton.addEventListener("click", async () => {
           ? "The app was installed."
           : "Installation canceled.";
       if (!deferredInstallPrompt) {
+        installStatus.focus();
         installButton.hidden = true;
       }
     }

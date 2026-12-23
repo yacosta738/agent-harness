@@ -1,18 +1,12 @@
 # Smoothly rearrange cards, lists, and groups of elements on add, remove, or reorder
 
-As items are added or removed from a list, or rearranged, transitions can help users maintain
-context. View transitions provide a way to transition between two states of an element by giving the
-element a unique `view-transition-name`. When multiple elements on a page share the same transition
-behavior, `view-transition-class` allows you to define that logic once in CSS rather than repeating
-it for every unique `view-transition-name`. This keeps your stylesheets maintainable while ensuring
-consistent animations across a group of elements.
+As items are added or removed from a list, or rearranged, transitions can help users maintain context. View transitions provide a way to transition between two states of an element by giving the element a unique `view-transition-name`. When multiple elements on a page share the same transition behavior, `view-transition-class` allows you to define that logic once in CSS rather than repeating it for every unique `view-transition-name`. This keeps your stylesheets maintainable while ensuring consistent animations across a group of elements.
 
 ## Implementation steps
 
 1. **Assign unique names and a shared class**
 
-   Each element that needs to be tracked individually during a transition must have a unique
-   `view-transition-name`.
+   Each element that needs to be tracked individually during a transition must have a unique `view-transition-name`.
 
    ```html
    <!-- Mandatory: Each element must have a unique view-transition-name -->
@@ -30,8 +24,7 @@ consistent animations across a group of elements.
 
 2. **Define the shared transition logic**
 
-   Use the `::view-transition-group()` pseudo-element targeting a `view-transition-class` to apply
-   animation styles to all members of that group.
+   Use the `::view-transition-group()` pseudo-element targeting a `view-transition-class` to apply animation styles to all members of that group.
 
    ```css
    /* Targets any view transition group that has the 'list-item' view-transition-class */
@@ -54,12 +47,7 @@ consistent animations across a group of elements.
 
 3. **Define entry and exit animations (when adding or removing items)**
 
-   Use the `:only-child` selector to add specific transitions to the elements that are added or
-   removed. `::view-transition-new()` and `::view-transition-old()` pseudo-elements are children of
-   a `::view-transition-image-pair()` pseudo-element, so we can determine it is an added or removed
-   element if it is the only child. Entry effects typically use a curve that eases out (such as
-   `ease-out`) so added items decelerate into place, whereas exit effects typically use a curve that
-   eases in (such as `ease-in`) so removed items accelerate away.
+   Use the `:only-child` selector to add specific transitions to the elements that are added or removed. `::view-transition-new()` and `::view-transition-old()` pseudo-elements are children of a `::view-transition-image-pair()` pseudo-element, so we can determine it is an added or removed element if it is the only child. Entry effects typically use a curve that eases out (such as `ease-out`) so added items decelerate into place, whereas exit effects typically use a curve that eases in (such as `ease-in`) so removed items accelerate away.
 
    ```css
    /* A `::view-transition-new()` element is the only child if it wasn't present before the view transition, so it is an added element. */
@@ -93,8 +81,7 @@ consistent animations across a group of elements.
 
 4. **Trigger the transition**
 
-   Wrap the DOM update in `document.startViewTransition()`. The browser will capture the old state,
-   perform the update, and then animate to the new state.
+   Wrap the DOM update in `document.startViewTransition()`. The browser will capture the old state, perform the update, and then animate to the new state.
 
    ```javascript
    function updateList(newData) {
@@ -107,10 +94,7 @@ consistent animations across a group of elements.
 
 5. **Maintain interactivity of non-transitioned elements**
 
-   View transitions work by overlaying snapshots of the DOM elements, and then transitioning the
-   snapshots. This means that during the transition, elements are not interactive. If there are
-   interactive elements that are not transitioned, you can make them interactive by disabling
-   pointer events on the view transitions.
+   View transitions work by overlaying snapshots of the DOM elements, and then transitioning the snapshots. This means that during the transition, elements are not interactive. If there are interactive elements that are not transitioned, you can make them interactive by disabling pointer events on the view transitions.
 
    ```css
    ::view-transition {
@@ -119,10 +103,7 @@ consistent animations across a group of elements.
    }
    ```
 
-   In addition, by default, the `:root` element has a view transition named `root`, which enables
-   default full-page transitions. If there are no changes to the root element, this will be a
-   transition between two identical snapshots, which are not interactive. Because we are only
-   transitioning specific elements, and not the entire screen, we can disable the `root` transition.
+   In addition, by default, the `:root` element has a view transition named `root`, which enables default full-page transitions. If there are no changes to the root element, this will be a transition between two identical snapshots, which are not interactive. Because we are only transitioning specific elements, and not the entire screen, we can disable the `root` transition.
 
    ```css
    :root {
@@ -136,12 +117,9 @@ consistent animations across a group of elements.
 ### View transitions
 
 Baseline status for View transitions: Newly available. It's been Baseline since 2025-10-14.
-Supported by: Chrome 111 (Mar 2023), Edge 111 (Mar 2023), Firefox 144 (Oct 2025), and Safari 18 (Sep
-2024).
+Supported by: Chrome 111 (Mar 2023), Edge 111 (Mar 2023), Firefox 144 (Oct 2025), and Safari 18 (Sep 2024).
 
-View Transitions are a progressive enhancement. If the browser does not support
-`document.startViewTransition`, run the DOM update immediately to provide a functional, non-animated
-experience:
+View Transitions are a progressive enhancement. If the browser does not support `document.startViewTransition`, run the DOM update immediately to provide a functional, non-animated experience:
 
 ```javascript
 if (document.startViewTransition) {
@@ -155,9 +133,6 @@ if (document.startViewTransition) {
 ### `view-transition-class`
 
 Baseline status for view-transition-class: Newly available. It's been Baseline since 2025-10-14.
-Supported by: Chrome 125 (May 2024), Edge 125 (May 2024), Firefox 144 (Oct 2025), and Safari 18.2
-(Dec 2024).
+Supported by: Chrome 125 (May 2024), Edge 125 (May 2024), Firefox 144 (Oct 2025), and Safari 18.2 (Dec 2024).
 
-Browsers that do not recognize `view-transition-class` or the `::view-transition-group(.class)`
-selector ignore those CSS rules while still running the DOM update (and any base view transition if
-supported).
+Browsers that do not recognize `view-transition-class` or the `::view-transition-group(.class)` selector ignore those CSS rules while still running the DOM update (and any base view transition if supported).

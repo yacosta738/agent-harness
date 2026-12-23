@@ -1,13 +1,10 @@
 # Language Model
 
-The Prompt API allows developers to run natural language processing tasks directly in the browser
-using **Gemini Nano**. This built-in AI approach ensures user privacy, reduces server costs, and
-enables offline functionality.
+The Prompt API allows developers to run natural language processing tasks directly in the browser using **Gemini Nano**. This built-in AI approach ensures user privacy, reduces server costs, and enables offline functionality.
 
 ## 1. Getting Started and Hardware Requirements
 
-The Prompt API is currently available in Chrome as of version 148 (Desktop) for Windows, macOS,
-Linux, and Chromebook Plus.
+The Prompt API is currently available in Chrome as of version 148 (Desktop) for Windows, macOS, Linux, and Chromebook Plus.
 
 ### Hardware Prerequisites
 
@@ -18,9 +15,7 @@ Linux, and Chromebook Plus.
 
 ### Initializing the API
 
-**User Gesture Requirement:** When `availability()` returns `'downloadable'` or `'downloading'`,
-`LanguageModel.create()` starts the download and needs a user gesture, such as a button click. Call
-it from an event listener, not on page load, or it rejects with a `NotAllowedError`.
+**User Gesture Requirement:** When `availability()` returns `'downloadable'` or `'downloading'`, `LanguageModel.create()` starts the download and needs a user gesture, such as a button click. Call it from an event listener, not on page load, or it rejects with a `NotAllowedError`.
 
 Check model availability before triggering a download:
 
@@ -51,23 +46,17 @@ if (availability === 'available') {
 }
 ```
 
-Show the download progress in a `<progress>` element with an accessible name, not only in the
-console, and announce when the download finishes in a polite live region (WCAG 4.1.3 Status
-Messages). If the button that starts the download is hidden while it has focus, move focus to the
-download's status text (give it `tabindex="-1"`) (WCAG 2.4.3 Focus Order).
+Show the download progress in a `<progress>` element with an accessible name, not only in the console, and announce when the download finishes in a polite live region (WCAG 4.1.3 Status Messages). If the button that starts the download is hidden while it has focus, move focus to the download's status text (give it `tabindex="-1"`) (WCAG 2.4.3 Focus Order).
 
 ## 2. Core Prompting Capabilities
 
-Session examples in this section omit `session.destroy()` for brevity. Always call
-`session.destroy()` when a session is no longer needed to free device memory (see Section 5).
+Session examples in this section omit `session.destroy()` for brevity. Always call `session.destroy()` when a session is no longer needed to free device memory (see Section 5).
 
 ### Basic and Streamed Output
 
-For short responses, use `prompt()`. For longer content, use `promptStreaming()` to provide a more
-responsive UI.
+For short responses, use `prompt()`. For longer content, use `promptStreaming()` to provide a more responsive UI.
 
-**MANDATORY**: Never assign model output to `innerHTML`. Model output is untrusted and can contain
-injected markup. Always use `textContent` or a sanitizer.
+**MANDATORY**: Never assign model output to `innerHTML`. Model output is untrusted and can contain injected markup. Always use `textContent` or a sanitizer.
 
 ```javascript
 const session = await LanguageModel.create();
@@ -93,14 +82,9 @@ try {
 console.log('Full story:', completeResult);
 ```
 
-Make the element that receives the output a polite live region that is in the page from page load,
-and set `aria-busy="true"` on it while a response streams in, so assistive technologies announce the
-complete response rather than each chunk (WCAG 4.1.3 Status Messages). Don't move focus while it
-streams in.
+Make the element that receives the output a polite live region that is in the page from page load, and set `aria-busy="true"` on it while a response streams in, so assistive technologies announce the complete response rather than each chunk (WCAG 4.1.3 Status Messages). Don't move focus while it streams in.
 
-**MANDATORY:** If the output language differs from the page language, set `lang` on the output
-element to the language declared in `expectedOutputs`, so screen readers pronounce it correctly
-(WCAG 3.1.2 Language of Parts).
+**MANDATORY:** If the output language differs from the page language, set `lang` on the output element to the language declared in `expectedOutputs`, so screen readers pronounce it correctly (WCAG 3.1.2 Language of Parts).
 
 ### Multimodal Input
 
@@ -130,14 +114,11 @@ Sessions allow the model to maintain context across multiple interactions.
 
 ### Context and Quota
 
-Each session has a maximum token limit. You can monitor usage via `session.contextUsage` and
-`session.contextWindow`. If the window overflows, the oldest messages (except the system prompt) are
-dropped.
+Each session has a maximum token limit. You can monitor usage via `session.contextUsage` and `session.contextWindow`. If the window overflows, the oldest messages (except the system prompt) are dropped.
 
 ### Cloning Sessions
 
-Cloning is efficient for starting parallel conversations that share the same initial context (like a
-"system" personality) without re-initializing.
+Cloning is efficient for starting parallel conversations that share the same initial context (like a "system" personality) without re-initializing.
 
 ```javascript
 const mainSession = await LanguageModel.create({
@@ -160,11 +141,9 @@ mainSession.destroy();
 
 ### Restoring Past Sessions
 
-While a native "restore" feature is in development, you can recreate a session by feeding previous
-history into `initialPrompts`.
+While a native "restore" feature is in development, you can recreate a session by feeding previous history into `initialPrompts`.
 
-**Note**: `localStorage` is unencrypted and persistent. Stored conversation history may include user
-PII — consider the privacy implications before persisting chat history.
+**Note**: `localStorage` is unencrypted and persistent. Stored conversation history may include user PII — consider the privacy implications before persisting chat history.
 
 ```javascript
 // || '[]' ensures JSON.parse never receives null when the key doesn't exist yet.
@@ -176,9 +155,7 @@ const session = await LanguageModel.create({
 
 ## 4. Structured Output with JSON Schema
 
-To prevent the model from adding "chatter" (e.g., "Sure, here is your JSON:"), use a **JSON Schema**
-via the `responseConstraint` field. This ensures the output is valid JSON that can be parsed
-immediately.
+To prevent the model from adding "chatter" (e.g., "Sure, here is your JSON:"), use a **JSON Schema** via the `responseConstraint` field. This ensures the output is valid JSON that can be parsed immediately.
 
 ### Example: Sentiment Classification
 
@@ -215,51 +192,31 @@ const character = await session.prompt([
 
 ## 5. Best Practices and Safety
 
-- **Resource Cleanup**: Always call `session.destroy()` when a conversation is finished to free up
-  memory.
-- **Output Safety**: Model output is untrusted. Always write results to `textContent`, not
-  `innerHTML`, to prevent XSS injection from malicious model output.
+- **Resource Cleanup**: Always call `session.destroy()` when a conversation is finished to free up memory.
+- **Output Safety**: Model output is untrusted. Always write results to `textContent`, not `innerHTML`, to prevent XSS injection from malicious model output.
 - Use a sanitizer like the native Sanitizer API or DOMPurify if you need to allow limited HTML.
-- **Aborting Tasks**: Use `AbortController` to allow users to stop long-running generations. Pass
-  the `signal` to `prompt()` or `promptStreaming()`, not to `LanguageModel.create()`. If the stop
-  button is hidden while it has focus, move focus to the control that started the generation (WCAG
-  2.4.3 Focus Order).
-- **Error Handling**: `create()`, `prompt()`, `promptStreaming()` and `JSON.parse()` can all fail,
-  so wrap them, and the loop that reads a stream, in `try`/`catch`, and show a plain-language error
-  in the output's live region (WCAG 3.3.1 Error Identification). Treat the `AbortError` from a
-  user's stop as expected, not as an error.
-- **Security**: Use Permission Policies to control access in iframes:
-  `<iframe src="..." allow="language-model"></iframe>`.
-- **Design**: Review the [People + AI Guidebook](https://pair.withgoogle.com/guidebook/) to ensure
-  responsible AI implementation.
+- **Aborting Tasks**: Use `AbortController` to allow users to stop long-running generations. Pass the `signal` to `prompt()` or `promptStreaming()`, not to `LanguageModel.create()`. If the stop button is hidden while it has focus, move focus to the control that started the generation (WCAG 2.4.3 Focus Order).
+- **Error Handling**: `create()`, `prompt()`, `promptStreaming()` and `JSON.parse()` can all fail, so wrap them, and the loop that reads a stream, in `try`/`catch`, and show a plain-language error in the output's live region (WCAG 3.3.1 Error Identification). Treat the `AbortError` from a user's stop as expected, not as an error.
+- **Security**: Use Permission Policies to control access in iframes: `<iframe src="..." allow="language-model"></iframe>`.
+- **Design**: Review the [People + AI Guidebook](https://pair.withgoogle.com/guidebook/) to ensure responsible AI implementation.
 
-By combining structured outputs with robust session management, developers can build complex,
-stateful AI applications that run entirely on the user's device.
+By combining structured outputs with robust session management, developers can build complex, stateful AI applications that run entirely on the user's device.
 
 ### Dos and Don'ts
 
-For the full detailed list of dos and don'ts,
-see https://developer.chrome.com/docs/ai/built-in-ai-dos-donts.md.txt. Below is the gist:
+For the full detailed list of dos and don'ts, see https://developer.chrome.com/docs/ai/built-in-ai-dos-donts.md.txt. Below is the gist:
 
 #### Prepare the model at a reasonable time
 
 *Applies to: all APIs, for example, Summarizer, Translator, and Writer.*
 
-**Do:** Initialize the session as soon as you've clearly established the user's intention to use the
-AI feature, for example, when a user navigates into a relevant AI tools surface, hovers over an AI
-workspace, or interacts with the feature's surrounding UI. Pre-warming the session allows the model
-to load into memory quietly in the background while the user is setting up their task, eliminating
-avoidable cold-start latency.
-Try to be one step ahead by starting the next most likely AI task as soon as you start rendering the
-current result, for example, if the feature is designed for iterative use.
+**Do:** Initialize the session as soon as you've clearly established the user's intention to use the AI feature, for example, when a user navigates into a relevant AI tools surface, hovers over an AI workspace, or interacts with the feature's surrounding UI. Pre-warming the session allows the model to load into memory quietly in the background while the user is setting up their task, eliminating avoidable cold-start latency.
+Try to be one step ahead by starting the next most likely AI task as soon as you start rendering the current result, for example, if the feature is designed for iterative use.
 
-**Don't:** Unless necessary, don't wait for the user to click "Generate" to initialize the session.
-This leads to a cold start delay, because the model must first load into memory and prepare its
-execution pipeline.
+**Don't:** Unless necessary, don't wait for the user to click "Generate" to initialize the session. This leads to a cold start delay, because the model must first load into memory and prepare its execution pipeline.
 
 > [!CAUTION]
-> For the Prompt API, wait until you have the `initialPrompts` ready before calling `create()`,
-because these can only be set during session creation.
+> For the Prompt API, wait until you have the `initialPrompts` ready before calling `create()`, because these can only be set during session creation.
 
 #### Set initial prompts during creation
 
@@ -285,26 +242,19 @@ only what you need.
 
 **Do:**
 
-- Create a base session: To handle unrelated tasks efficiently, create a base session that contains
-  only your system instructions and no previous conversational context.
-- Clone the baseline: Use `clone()` on that base session for new tasks to save the overhead of
-  re-parsing system instructions. This lets you create parallel conversations or reset a task to its
-  baseline.
+- Create a base session: To handle unrelated tasks efficiently, create a base session that contains only your system instructions and no previous conversational context.
+- Clone the baseline: Use `clone()` on that base session for new tasks to save the overhead of re-parsing system instructions. This lets you create parallel conversations or reset a task to its baseline.
 
 **Don't:**
 
-- Don't reuse the same session for unrelated tasks, and avoid cloning any session that already
-  contains unnecessary interaction history. Both patterns can cause unrelated previous context to
-  interfere with your current task.
-- Don't repeatedly call `create()` with identical system instructions. Use the cloning pattern
-  instead to optimize performance.
+- Don't reuse the same session for unrelated tasks, and avoid cloning any session that already contains unnecessary interaction history. Both patterns can cause unrelated previous context to interfere with your current task.
+- Don't repeatedly call `create()` with identical system instructions. Use the cloning pattern instead to optimize performance.
 
 #### Destroy unused sessions
 
 *Applies to: All APIs.*
 
-**Do:** Explicitly call [
-`destroy()`](https://developer.chrome.com/docs/ai/prompt-api#terminate_a_session) on
+**Do:** Explicitly call [`destroy()`](https://developer.chrome.com/docs/ai/prompt-api#terminate_a_session) on
 sessions that you no longer need, to free up memory when a feature
 is no longer in use. If you use a cloning pattern, keep the base session while
 you still need to create new clones, destroy each cloned session as soon as its
@@ -366,8 +316,7 @@ schemas](https://developer.chrome.com/docs/ai/structured-output-for-prompt-api).
 logic to truncate the text to fit your UI.
 
 **Don't:** Enforce strict character limits like `maxLength: 125` using
-[structured output schemas](https://developer.chrome.com/docs/ai/structured-output-for-prompt-api).
-When a
+[structured output schemas](https://developer.chrome.com/docs/ai/structured-output-for-prompt-api). When a
 model's response is longer than the limit you set, the model might switch to
 high-density tokens like foreign languages or emoji to compress meaning,
 resulting in nonsensical output.
@@ -376,24 +325,15 @@ resulting in nonsensical output.
 
 *Applies to: All APIs.*
 
-**Do:** Depending on the complexity and expected duration of the task, use animations, visual cues,
-and progress indicators to keep the user informed. The
+**Do:** Depending on the complexity and expected duration of the task, use animations, visual cues, and progress indicators to keep the user informed. The
 optimal approach depends on your use case and the expected length of the API
 output. Some ideas:
 
-- Streaming for long content: For summaries or chat, streaming creates a per-token typewriter effect
-  by default. This can feel natural and provide immediate feedback.
-- Non-streaming for short tasks (or long async tasks): For short outputs, for example, alt-text,
-  non-streaming can create a more polished UI. It also provides time to speculatively prepare the
-  next AI task while the current one renders. This approach also works for longer asynchronous or
-  background tasks. If the user is not blocked on the output to continue their journey, there is no
-  urgent need to produce the output as it happens. Signal that the process is ongoing in the UI.
-- Visual transitions for updates: When translating or rewriting text, use animations, for example,
-  word-morphing. For respecting reduced-motion preferences, see `motion` (via
-  `npx -y modern-web-guidance@latest retrieve "motion"`).
+- Streaming for long content: For summaries or chat, streaming creates a per-token typewriter effect by default. This can feel natural and provide immediate feedback.
+- Non-streaming for short tasks (or long async tasks): For short outputs, for example, alt-text, non-streaming can create a more polished UI. It also provides time to speculatively prepare the next AI task while the current one renders. This approach also works for longer asynchronous or background tasks. If the user is not blocked on the output to continue their journey, there is no urgent need to produce the output as it happens. Signal that the process is ongoing in the UI.
+- Visual transitions for updates: When translating or rewriting text, use animations, for example, word-morphing. For respecting reduced-motion preferences, see `motion` (via `npx -y modern-web-guidance@latest retrieve "motion"`).
 
-**Don't:** Update the UI without visual cues, or without announcing the update to assistive
-technology users.
+**Don't:** Update the UI without visual cues, or without announcing the update to assistive technology users.
 
 #### Align with the user's mental model of time and work
 
@@ -421,8 +361,7 @@ liked without a way to go back, revert, or compare versions.
 
 *Applies to: All APIs.*
 
-**Do:** Make the user the final editor of all generated content. Provide intuitive overrides so the
-user maintains full ownership for the final output. The APIs may produce incorrect results.
+**Do:** Make the user the final editor of all generated content. Provide intuitive overrides so the user maintains full ownership for the final output. The APIs may produce incorrect results.
 
 **Don't:** Force an AI-generated result as the only option.
 
@@ -438,9 +377,7 @@ time to live (TTL) for your cache (or serve cached results while updating them
 in the background). Let the user trigger a fresh inference if the result is
 unsatisfying.
 
-**Don't:** Re-run the same inference for a repeated search query or identical data input where
-variability isn't desirable, for example when a user navigates back and forth between search
-results.
+**Don't:** Re-run the same inference for a repeated search query or identical data input where variability isn't desirable, for example when a user navigates back and forth between search results.
 This optimizes responsiveness and efficient use of local compute.
 
 ## 6. Fallback strategies
@@ -459,59 +396,29 @@ if ('LanguageModel' in self) {
 }
 ```
 
-If the Prompt API is unsupported or availability checks return 'unavailable', you must gracefully
-fall back:
+If the Prompt API is unsupported or availability checks return 'unavailable', you must gracefully fall back:
 
-* Remote API Fallback: Redirect the detection request to a server endpoint or a cloud API (such as
-  the Vertex AI Gemini API).
-* Local API Fallback: Redirect the detection request to a local endpoint, for example, using
-  Transformers.js.
+* Remote API Fallback: Redirect the detection request to a server endpoint or a cloud API (such as the Vertex AI Gemini API).
+* Local API Fallback: Redirect the detection request to a local endpoint, for example, using Transformers.js.
 
 ## 7. Verifying the implementation
 
-If you have browser automation or inspection tools, check the integration in a live browser. Tell
-the developer what you checked and which browser setup you used.
+If you have browser automation or inspection tools, check the integration in a live browser. Tell the developer what you checked and which browser setup you used.
 
 ### Built-in AI live-browser checks
 
-Pick a test browser from the Baseline status in the Fallback section above, which lists the browsers
-that ship this API. Default automation setups can block on-device AI, so `availability()` can report
-`unavailable` no matter what the page code does. Set up the browser before testing:
+Pick a test browser from the Baseline status in the Fallback section above, which lists the browsers that ship this API. Default automation setups can block on-device AI, so `availability()` can report `unavailable` no matter what the page code does. Set up the browser before testing:
 
-- **Chrome (including Chrome for Testing):** Launch with
-  `--enable-features=OptimizationHints,OnDeviceAiDefaultEnabled` and
-  `--optimization-guide-performance-class=5`. With `chrome-devtools-mcp`, pass each flag with
-  `--chrome-arg`. Puppeteer-based tools pass `--disable-features=OptimizationHints` by default, and
-  Chrome for Testing and non-Stable channels turn off on-device AI in new profiles.
-- **Microsoft Edge (version 158 or later):** Use a dedicated automation profile. In that profile,
-  open `edge://flags`, enable the flag for each API you test (for example **Prompt API** or
-  **Summarizer API**), and restart. In Canary, Dev, and Beta, enabling one of these flags also turns
-  on the **On-device AI** setting. `Translator` and `LanguageDetector` need no flag. Launch Edge
-  with that profile; with `chrome-devtools-mcp`, set `--executablePath` to the Edge binary and
-  `--userDataDir` to the profile directory. `edge://on-device-internals` must report a device
-  performance class of **Medium** or higher.
-- **Both browsers:** Keep a persistent user data directory (for example, don't use
-  `chrome-devtools-mcp --isolated`). A fresh directory has no downloaded model, so every run
-  downloads it again, and the language model is several GB. If `availability()` is unexpected, check
-  `chrome://on-device-internals` or `edge://on-device-internals`.
+- **Chrome (including Chrome for Testing):** Launch with `--enable-features=OptimizationHints,OnDeviceAiDefaultEnabled` and `--optimization-guide-performance-class=5`. With `chrome-devtools-mcp`, pass each flag with `--chrome-arg`. Puppeteer-based tools pass `--disable-features=OptimizationHints` by default, and Chrome for Testing and non-Stable channels turn off on-device AI in new profiles.
+- **Microsoft Edge (version 158 or later):** Use a dedicated automation profile. In that profile, open `edge://flags`, enable the flag for each API you test (for example **Prompt API** or **Summarizer API**), and restart. In Canary, Dev, and Beta, enabling one of these flags also turns on the **On-device AI** setting. `Translator` and `LanguageDetector` need no flag. Launch Edge with that profile; with `chrome-devtools-mcp`, set `--executablePath` to the Edge binary and `--userDataDir` to the profile directory. `edge://on-device-internals` must report a device performance class of **Medium** or higher.
+- **Both browsers:** Keep a persistent user data directory (for example, don't use `chrome-devtools-mcp --isolated`). A fresh directory has no downloaded model, so every run downloads it again, and the language model is several GB. If `availability()` is unexpected, check `chrome://on-device-internals` or `edge://on-device-internals`.
 
 Then verify:
 
-1. **Availability and user-activation states (`downloadable`, `downloading`, `unavailable`):**
-   Exercise each state returned by `availability()`, passing the same options you pass to
-   `create()`. For `downloadable` and `downloading`, confirm `create()` runs only from a user
-   gesture (otherwise it rejects with `NotAllowedError`) and the page shows clear status UI. For
-   `unavailable`, confirm the page disables the feature or falls back without unhandled exceptions.
-2. **Download progress (`downloadprogress`):** Confirm `create()` registers a `monitor(m)` listener
-   for `downloadprogress`, updates visible progress UI (such as a `<progress>` element) from
-   `e.loaded`, and announces readiness in a polite live region.
-3. **Missing-API fallback:** Simulate an unsupported browser with a pre-navigation initialization
-   script that deletes the global (for example `delete self.Summarizer`), reload, and confirm the
-   `'Summarizer' in self` style guard activates the fallback with no console errors.
+1. **Availability and user-activation states (`downloadable`, `downloading`, `unavailable`):** Exercise each state returned by `availability()`, passing the same options you pass to `create()`. For `downloadable` and `downloading`, confirm `create()` runs only from a user gesture (otherwise it rejects with `NotAllowedError`) and the page shows clear status UI. For `unavailable`, confirm the page disables the feature or falls back without unhandled exceptions.
+2. **Download progress (`downloadprogress`):** Confirm `create()` registers a `monitor(m)` listener for `downloadprogress`, updates visible progress UI (such as a `<progress>` element) from `e.loaded`, and announces readiness in a polite live region.
+3. **Missing-API fallback:** Simulate an unsupported browser with a pre-navigation initialization script that deletes the global (for example `delete self.Summarizer`), reload, and confirm the `'Summarizer' in self` style guard activates the fallback with no console errors.
 
 ### Prompt API checks
 
-- **Context budget:** Inspect `session.contextUsage`, `session.contextWindow`, and
-  `session.measureContextUsage()` before and after prompts. Confirm the UI handles `contextoverflow`
-  or session pruning predictably, and that oversized inputs rejected with `QuotaExceededError` show
-  an actionable message.
+- **Context budget:** Inspect `session.contextUsage`, `session.contextWindow`, and `session.measureContextUsage()` before and after prompts. Confirm the UI handles `contextoverflow` or session pruning predictably, and that oversized inputs rejected with `QuotaExceededError` show an actionable message.

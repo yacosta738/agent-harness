@@ -1,4 +1,6 @@
 {
+  "tempers": ["lively", "loud"],
+  "kinds": ["product", "service", "software", "tech", "gaming"],
   "id": "fly-into-the-shape",
   "name": "Fly into the shape",
   "family": "mask-and-reveal",
@@ -12,6 +14,13 @@
     "tech",
     "gaming"
   ],
+  "tones": [
+    "tech",
+    "playful",
+    "product",
+    "editorial"
+  ],
+  "intensity": "bold",
   "trigger": "scroll",
   "hold": 1,
   "restH": 1,
@@ -24,7 +33,14 @@
   "needs": {
     "mark": "the client's own solid mark as one closed SVG path in a 100 x 100 box (a monogram, an emblem, a symbol), never a plain circle",
     "photo": "one photograph of the chapter's world with a calm, dark middle for light type on its face (nothing is laid over it: no scrim, gradient or veil)",
-    "words": "a title of 2-6 words on two lines and one sentence of 10-18 words"
+    "words": "a title of 2-6 words on two lines and one sentence of 10-18 words",
+    "carry": [
+      "photos"
+    ],
+    "list": [
+      "logo",
+      "pictures:1"
+    ]
   },
   "never": "an extruded, bevelled or shaded mark; a generic circle or square as the mark; a bright photograph; words on the photograph outside the band",
   "avoidWith": [

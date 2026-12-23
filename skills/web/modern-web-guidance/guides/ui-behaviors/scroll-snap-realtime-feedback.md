@@ -1,19 +1,12 @@
 # Scroll Snap Real-Time Feedback
 
 ## Overview
-
-Users expect immediate visual feedback when interacting with UI elements like carousels or
-galleries. Traditional scroll snap only provides feedback *after* the scroll gesture completes and
-the element settles. By using Scroll Snap Events, specifically `scrollsnapchanging`, you can provide
-real-time feedback during the scroll gesture, highlighting the pending snap target before the user
-releases their touch or mouse.
+Users expect immediate visual feedback when interacting with UI elements like carousels or galleries. Traditional scroll snap only provides feedback *after* the scroll gesture completes and the element settles. By using Scroll Snap Events, specifically `scrollsnapchanging`, you can provide real-time feedback during the scroll gesture, highlighting the pending snap target before the user releases their touch or mouse.
 
 ## Implementation
 
 ### 1. Listen for `scrollsnapchanging`
-
-Attach an event listener for `scrollsnapchanging` to the scroll container. This event fires when the
-browser determines a new snap target is likely to be selected.
+Attach an event listener for `scrollsnapchanging` to the scroll container. This event fires when the browser determines a new snap target is likely to be selected.
 
 ```javascript
 const container = document.querySelector('#gallery');
@@ -35,13 +28,10 @@ container.addEventListener('scrollsnapchanging', (event) => {
 });
 ```
 
-This example uses `snapTargetInline` because the gallery scrolls horizontally. If your scroll
-container scrolls vertically, use `snapTargetBlock` instead.
+This example uses `snapTargetInline` because the gallery scrolls horizontally. If your scroll container scrolls vertically, use `snapTargetBlock` instead.
 
 ### 2. Listen for `scrollsnapchange`
-
-To finalize the state when the scroll gesture completes and the element actually snaps, listen for
-the `scrollsnapchange` event. This is required to establish the final active state.
+To finalize the state when the scroll gesture completes and the element actually snaps, listen for the `scrollsnapchange` event. This is required to establish the final active state.
 
 ```javascript
 container.addEventListener('scrollsnapchange', (event) => {
@@ -62,10 +52,7 @@ container.addEventListener('scrollsnapchange', (event) => {
 ```
 
 ### 3. Sync initial state
-
-When the page loads, the scroll position might be restored by the browser (e.g., via history
-traversal or an anchor link). Neither `scrollsnapchange` nor `scroll` events will fire
-automatically. Run a one-off geometric check to sync the UI with the initial scroll position.
+When the page loads, the scroll position might be restored by the browser (e.g., via history traversal or an anchor link). Neither `scrollsnapchange` nor `scroll` events will fire automatically. Run a one-off geometric check to sync the UI with the initial scroll position.
 
 ```javascript
 // Note: For item.offsetLeft to be relative to the container, 
@@ -111,54 +98,28 @@ if (document.readyState === 'complete') {
 
 If creating a carousel or gallery pattern, which has associated controls for navigation:
 
-1. Ensure that parity is maintained between the controls that relate to the scroll container, and
-   the content displayed in the scroll container. The correct state of the associated controls must
-   be updated (using `aria-current="true"`) as the scroll container updates, so that people can
-   determine the current content.
-2. Wrap the entire component in a `<section>` element, with an accessible name. Give the element a
-   `focusgroup="toolbar wrap"` property, updating the value to match the visual design used. This
-   will manage focus and provide a roving tabindex behaviour for the controls.
-3. Ensure that the name for the button matches the text/description in the scroll-container that it
-   controls. This way, people reading through the content can understand the relationship between
-   the control and the content it displays.
+1. Ensure that parity is maintained between the controls that relate to the scroll container, and the content displayed in the scroll container. The correct state of the associated controls must be updated (using `aria-current="true"`) as the scroll container updates, so that people can determine the current content.
+2. Wrap the entire component in a `<section>` element, with an accessible name. Give the element a `focusgroup="toolbar wrap"` property, updating the value to match the visual design used. This will manage focus and provide a roving tabindex behaviour for the controls.
+3. Ensure that the name for the button matches the text/description in the scroll-container that it controls. This way, people reading through the content can understand the relationship between the control and the content it displays.
 
 > [!NOTE]
-> This pattern does not represent a traditional carousel component in which slides typically
-automatically change, in a way that doesn't allow people to pause or stop the transition, or
-accurately communicate the visible information to people using screen readers. If the intended use
-case is a carousel that only presents a single slide at any time and automatically transitions
-between slides, then do not use this technique, as it lacks the accessibility information required
-for such a component. Instead, opt for a tab-like implementation, ensuring that the carousel can be
-operated using a keyboard alone, that the carousel can be paused or stopped, and that the semantic
-information including the name, role, and state, is accurately conveyed to people using screen
-readers. Making carousel components accessible to everyone is highly nuanced and context-dependent;
-be sure to refer to established accessibility standards and perform thorough user testing for
-production environments.
+> This pattern does not represent a traditional carousel component in which slides typically automatically change, in a way that doesn't allow people to pause or stop the transition, or accurately communicate the visible information to people using screen readers. If the intended use case is a carousel that only presents a single slide at any time and automatically transitions between slides, then do not use this technique, as it lacks the accessibility information required for such a component. Instead, opt for a tab-like implementation, ensuring that the carousel can be operated using a keyboard alone, that the carousel can be paused or stopped, and that the semantic information including the name, role, and state, is accurately conveyed to people using screen readers. Making carousel components accessible to everyone is highly nuanced and context-dependent; be sure to refer to established accessibility standards and perform thorough user testing for production environments.
 
-To ensure consistent operability across different browsers and assistive technology combinations,
-ensure that the scrollable container can receive focus (by applying `tabindex="0"`), and has an
-accessible name that describes the content, along with an appropriate role (such as
-`role="region"`).
+To ensure consistent operability across different browsers and assistive technology combinations, ensure that the scrollable container can receive focus (by applying `tabindex="0"`), and has an accessible name that describes the content, along with an appropriate role (such as `role="region"`).
 
 ## Fallback strategies
-
 Browser support for Scroll snap events: Limited availability.
 Supported by: Chrome 129 (Sep 2024) and Edge 129 (Sep 2024).
 Unsupported in: Firefox and Safari.
 
 Baseline status for Scroll snap: Widely available. It's been Baseline since 2020-01-15.
-Supported by: Chrome 69 (Sep 2018), Edge 79 (Jan 2020), Firefox 68 (Jul 2019), and Safari 11 (Sep
-2017).
+Supported by: Chrome 69 (Sep 2018), Edge 79 (Jan 2020), Firefox 68 (Jul 2019), and Safari 11 (Sep 2017).
 
-For browsers that do not support `scrollsnapchanging`, the UI will not provide eager feedback during
-the scroll gesture by default, and the linked UI will desynchronize from the content.
+For browsers that do not support `scrollsnapchanging`, the UI will not provide eager feedback during the scroll gesture by default, and the linked UI will desynchronize from the content.
 
-**MANDATORY:** Provide a fallback for browsers without support, or the linked UI will desynchronize
-from the content.
+**MANDATORY:** Provide a fallback for browsers without support, or the linked UI will desynchronize from the content.
 
-**DO** simulate the real-time nature of `scrollsnapchanging` with a `scroll` event listener coupled
-with `requestAnimationFrame` and geometric distance calculations to determine the closest snap
-target while the user is actively scrolling.
+**DO** simulate the real-time nature of `scrollsnapchanging` with a `scroll` event listener coupled with `requestAnimationFrame` and geometric distance calculations to determine the closest snap target while the user is actively scrolling.
 
 ```javascript
 if ('onscrollsnapchanging' in HTMLElement.prototype) {
@@ -205,10 +166,7 @@ if ('onscrollsnapchanging' in HTMLElement.prototype) {
 }
 ```
 
-The geometric `scroll` + `requestAnimationFrame` fallback closely emulates the behavior of native
-snap prediction, including handling programmatic scrolling correctly. Because functions like
-`scrollIntoView` naturally fire `scroll` events during their execution, the UI will stay smoothly
-synchronized throughout the scroll animation without requiring additional custom logic.
+The geometric `scroll` + `requestAnimationFrame` fallback closely emulates the behavior of native snap prediction, including handling programmatic scrolling correctly. Because functions like `scrollIntoView` naturally fire `scroll` events during their execution, the UI will stay smoothly synchronized throughout the scroll animation without requiring additional custom logic.
 
 ### Fallbacks & browser support for focusgroup
 
@@ -216,9 +174,7 @@ Browser support for focusgroup: Limited availability.
 Supported by: Chrome 150 (Jun 2026) and Edge 150 (Jul 2026).
 Unsupported in: Firefox and Safari.
 
-Keep `focusgroup="toolbar wrap"` in the markup. If `'focusGroup' in HTMLElement.prototype` is false,
-implement a roving tabindex pattern on the gallery controls, and manually apply a `role="toolbar"`
-to the container. Never install it when native focusgroup is present.
+Keep `focusgroup="toolbar wrap"` in the markup. If `'focusGroup' in HTMLElement.prototype` is false, implement a roving tabindex pattern on the gallery controls, and manually apply a `role="toolbar"` to the container. Never install it when native focusgroup is present.
 
 ```js
 if (!('focusGroup' in HTMLElement.prototype)) {

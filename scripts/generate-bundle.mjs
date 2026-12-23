@@ -28,7 +28,7 @@ import {
   rmSync,
   writeFileSync
 } from "node:fs";
-import {dirname, join, relative, resolve, sep} from "node:path";
+import {basename, dirname, join, relative, resolve, sep} from "node:path";
 import {fileURLToPath} from "node:url";
 // node <20.19 lacks require in ESM scope guard: use createRequire for walk()
 import {createRequire} from "node:module";
@@ -828,6 +828,16 @@ function generateSkillsDir(outDir, target) {
   for (const {name, source} of skillDirs) {
     const dest = join(destDir, name);
     cpSync(source, dest, {recursive: true});
+    if (basename(dirname(source)) === "subskills") {
+      const parentSkill = basename(dirname(dirname(source)));
+      for (const file of collectAllFiles(dest).filter(f => f.endsWith(".md"))) {
+        const destFile = join(dest, file);
+        const text = readFileSync(destFile, "utf8")
+            .replaceAll("../../scripts/", `../${parentSkill}/scripts/`)
+            .replaceAll("../../assets/", `../${parentSkill}/assets/`);
+        writeFileSync(destFile, text);
+      }
+    }
     for (const file of collectAllFiles(dest).filter(f => f.endsWith(".md"))) {
       const destFile = join(dest, file);
       const text = readFileSync(destFile, "utf8");

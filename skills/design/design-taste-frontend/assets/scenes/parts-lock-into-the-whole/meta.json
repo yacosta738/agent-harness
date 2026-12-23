@@ -1,4 +1,6 @@
 {
+  "tempers": ["quiet", "lively", "loud"],
+  "kinds": ["software"],
   "id": "parts-lock-into-the-whole",
   "name": "Parts lock into the whole",
   "family": "grid-reassembly",
@@ -9,6 +11,10 @@
   "types": [
     "software"
   ],
+  "tones": [
+    "tech"
+  ],
+  "intensity": "lively",
   "trigger": "scroll",
   "hold": 1,
   "restH": 1,
@@ -17,10 +23,16 @@
   "reduced": "The finished screen beside the heading and spec list.",
   "phone": "The finished composition: the screen with its toolbar and main pane, the spec under it.",
   "maxPerPage": 1,
-  "weight": 1,
+  "weight": 0,
   "needs": {
     "ui": "the product's real screen as HTML cut along its own panels (a toolbar, a sidebar, a main pane, an inspector), 2 to 4 detail layers marked data-layer",
-    "words": "one word that sits in the screen's title, a heading and 3-4 spec rows"
+    "words": "one word that sits in the screen's title, a heading and 3-4 spec rows",
+    "carry": [
+      "list"
+    ],
+    "list": [
+      "product-ui"
+    ]
   },
   "never": "an illustration drawn for the page or a screenshot cut into tiles; a screen that cannot be cut into meaningful parts; a caption under the screen; a hardware, game or any page whose screen is not the product itself (it assembles the product's own UI, so it runs on software only)",
   "avoidWith": [
@@ -43,5 +55,6 @@
   },
   "avoidMoments": [
     "lines-rise"
-  ]
+  ],
+  "retired": "By name only. The scene obscures the words or leaves too much of its hold empty."
 }
