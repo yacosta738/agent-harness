@@ -857,7 +857,8 @@ function generateSkillsDir(outDir, target) {
             continue;
           }
           const parentDest = join(destDir, ancestor.name);
-          const targetFile = join(parentDest, relative(ancestor.source, resolved));
+          const targetFile = join(parentDest,
+              relative(ancestor.source, resolved));
           if (checkBundleFile(parentDest, targetFile) === true) {
             return toPosix(relative(dirname(destFile), targetFile));
           }
