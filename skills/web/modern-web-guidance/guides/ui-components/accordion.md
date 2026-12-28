@@ -2,8 +2,7 @@
 
 Build accordions from a set of adjacent `details` elements.
 
-If the accordion is a distinct section of the page, group its items in an element with an accessible
-name, such as a `section` labeled by the group heading.
+If the accordion is a distinct section of the page, group its items in an element with an accessible name, such as a `section` labeled by the group heading.
 
 ```html
 <section class="accordion" aria-labelledby="faq-heading">
@@ -19,28 +18,21 @@ name, such as a `section` labeled by the group heading.
 </section>
 ```
 
-**Warning:** Do not put headings inside `summary`. JAWS and TalkBack expose `summary` as a button
-and drop any heading inside it, so their users cannot move between items by heading.
+**Warning:** Do not put headings inside `summary`. JAWS and TalkBack expose `summary` as a button and drop any heading inside it, so their users cannot move between items by heading.
 If each item needs its own heading, build a custom accordion instead (see below).
 
 Accessibility notes:
-
-- Do not wrap every small accordion in a landmark or `region`; that adds navigation noise for screen
-  reader users.
+- Do not wrap every small accordion in a landmark or `region`; that adds navigation noise for screen reader users.
 - Do not add arrow key navigation, roving `tabindex`, or `Home`/`End` handling.
-  Accordion contents are often long enough to need scrolling, and arrow keys on a focused trigger
-  are how keyboard users scroll.
-- If a heading for the entire accordion is not desirable, use an `aria-label` on the container
-  element to provide an accessible name for the group.
+Accordion contents are often long enough to need scrolling, and arrow keys on a focused trigger are how keyboard users scroll.
+- If a heading for the entire accordion is not desirable, use an `aria-label` on the container element to provide an accessible name for the group.
 
 ## Exclusive accordions
 
 An exclusive accordion only allows one item to be open at a time.
 
-To make an accordion exclusive, add the same `name` to each `details` element that should be part of
-the exclusive group.
-Ensure that `name` is not used elsewhere on the page unless it is intended to be part of the same
-exclusive accordion group.
+To make an accordion exclusive, add the same `name` to each `details` element that should be part of the exclusive group.
+Ensure that `name` is not used elsewhere on the page unless it is intended to be part of the same exclusive accordion group.
 
 ```html
 <section class="accordion" aria-labelledby="faq-heading">
@@ -57,18 +49,12 @@ exclusive accordion group.
 ```
 
 Avoid exclusive accordions, as they can produce suboptimal user experience:
-
-- Sometimes users want to reference between the contents of multiple items, which exclusive
-  accordions prevent.
-- They also can cause content to shift out of the user’s view which can cause significant problems
-  for those using screen magnifiers.
+- Sometimes users want to reference between the contents of multiple items, which exclusive accordions prevent.
+- They also can cause content to shift out of the user’s view which can cause significant problems for those using screen magnifiers.
 
 ### Keeping one item always open
 
-To require that one item is always open, stop the open item’s `summary` from closing it and expose
-it as disabled. Opening another item still closes it through `name`. This compounds the downsides
-above, since users can never reclaim the space, so only use it when the layout depends on an item
-being open.
+To require that one item is always open, stop the open item’s `summary` from closing it and expose it as disabled. Opening another item still closes it through `name`. This compounds the downsides above, since users can never reclaim the space, so only use it when the layout depends on an item being open.
 
 ```html
 <section class="accordion always-open" aria-labelledby="plans-heading">
@@ -98,8 +84,7 @@ document.addEventListener("toggle", event => {
 }, { capture: true });
 ```
 
-Keep the disabled `summary` focusable so focus is not lost when the item a user just opened becomes
-disabled, but exclude it from hover and pointer styles so it does not look clickable:
+Keep the disabled `summary` focusable so focus is not lost when the item a user just opened becomes disabled, but exclude it from hover and pointer styles so it does not look clickable:
 
 ```css
 /* :where() keeps the guard from raising specificity */
@@ -114,12 +99,9 @@ summary:where(:not([aria-disabled="true"])) {
 
 ## Optional: Expand/Collapse All button
 
-For non-exclusive accordions, a single button that expands or collapses every item can improve user
-experience.
-Give it `aria-expanded` and keep it in sync with the items, so screen readers announce the change
-(VoiceOver does not reliably announce a label change on its own).
-Mark it expanded only once every item is open; in a mixed state it reads "Expand all" and pressing
-it opens everything.
+For non-exclusive accordions, a single button that expands or collapses every item can improve user experience.
+Give it `aria-expanded` and keep it in sync with the items, so screen readers announce the change (VoiceOver does not reliably announce a label change on its own).
+Mark it expanded only once every item is open; in a mixed state it reads "Expand all" and pressing it opens everything.
 
 ```html
 <section class="accordion" id="support-accordion" aria-labelledby="support">
@@ -163,31 +145,20 @@ document.addEventListener("toggle", event => {
 }, { capture: true }); // toggle does not bubble, hence capture
 ```
 
-Separate buttons are also possible and improve discoverability, at the cost of _feedback_: there are
-states where one of the buttons will produce no visible result, and disabling it accessibly
-introduces challenges and increases complexity.
+Separate buttons are also possible and improve discoverability, at the cost of _feedback_: there are states where one of the buttons will produce no visible result, and disabling it accessibly introduces challenges and increases complexity.
 
 ## Styling
 
-The disclosed content lives in the `::details-content` pseudo-element. While closed it is hidden
-with `content-visibility: hidden`, not `display: none`, which is what keeps it findable and lets its
-size animate. Style the item on `details`, the trigger on `summary`, and the content on
-`details::details-content`.
+The disclosed content lives in the `::details-content` pseudo-element. While closed it is hidden with `content-visibility: hidden`, not `display: none`, which is what keeps it findable and lets its size animate. Style the item on `details`, the trigger on `summary`, and the content on `details::details-content`.
 
 ### Customizing the marker
 
-`summary` renders as a list item, so its disclosure triangle is a `::marker`. Remove it with
-`list-style: none` and draw your own with `::before`, which unlike `::marker` can be sized,
-positioned, and animated.
-Render the icon as a mask so it follows the text color, and rotate it for the closed state so one
-icon serves both states and both writing directions.
-See `icons` (via `npx -y modern-web-guidance@latest retrieve "icons"`) for more details on including
-and customizing icons via CSS.
+`summary` renders as a list item, so its disclosure triangle is a `::marker`. Remove it with `list-style: none` and draw your own with `::before`, which unlike `::marker` can be sized, positioned, and animated.
+Render the icon as a mask so it follows the text color, and rotate it for the closed state so one icon serves both states and both writing directions.
+See `icons` (via `npx -y modern-web-guidance@latest retrieve "icons"`) for more details on including and customizing icons via CSS.
 
-Prefer keeping the marker directly next to the label text, not pushed to the opposite edge of the
-summary, especially for accordions that can get wide.
-A marker far from its label makes it harder for users to associate with the correct label, and falls
-outside the field of view of users with low vision or screen magnification.
+Prefer keeping the marker directly next to the label text, not pushed to the opposite edge of the summary, especially for accordions that can get wide.
+A marker far from its label makes it harder for users to associate with the correct label, and falls outside the field of view of users with low vision or screen magnification.
 Right before the label text is preferable to right after, as it facilitates vertical scanning.
 
 ```css
@@ -229,9 +200,7 @@ summary {
 
 ### Slide up/down animation
 
-To animate opening and closing, transition `block-size` between `0` and its intrinsic size, and
-transition `content-visibility` discretely so the content stays rendered until the collapse
-finishes.
+To animate opening and closing, transition `block-size` between `0` and its intrinsic size, and transition `content-visibility` discretely so the content stays rendered until the collapse finishes.
 
 ```css
 details::details-content {
@@ -260,15 +229,11 @@ details:not([open])::details-content {
 }
 ```
 
-See `animate-to-intrinsic-sizes` (via
-`npx -y modern-web-guidance@latest retrieve "animate-to-intrinsic-sizes"`) for more details.
+See `animate-to-intrinsic-sizes` (via `npx -y modern-web-guidance@latest retrieve "animate-to-intrinsic-sizes"`) for more details.
 
 ## Excluding a `details` element’s contents from find-in-page
 
-If it’s undesirable for a `details` element’s contents to be included in what’s matched with the
-browser’s find-in-page feature, hide the closed contents with `display: none`. To keep the slide
-animation, set the collapsed size in `@starting-style`. See `animate-element-entry-exit` (via
-`npx -y modern-web-guidance@latest retrieve "animate-element-entry-exit"`) for more details.
+If it’s undesirable for a `details` element’s contents to be included in what’s matched with the browser’s find-in-page feature, hide the closed contents with `display: none`. To keep the slide animation, set the collapsed size in `@starting-style`. See `animate-element-entry-exit` (via `npx -y modern-web-guidance@latest retrieve "animate-element-entry-exit"`) for more details.
 
 ```css
 .accordion.unsearchable > details {
@@ -288,14 +253,11 @@ animation, set the collapsed size in `@starting-style`. See `animate-element-ent
 
 ## Custom accordion
 
-Use a custom accordion only when each item is a section of the page that needs its own heading, such
-as a FAQ or a long reference page where screen reader users move between items by heading.
+Use a custom accordion only when each item is a section of the page that needs its own heading, such as a FAQ or a long reference page where screen reader users move between items by heading.
 It costs JavaScript for every behavior, including exclusivity, so prefer `details` everywhere else.
 
-Place the `button` inside the heading so the heading keeps its semantics, and put the content
-element immediately after the heading.
-Hide the content with `hidden="until-found"` so it stays findable, or with plain `hidden` to exclude
-it from find-in-page.
+Place the `button` inside the heading so the heading keeps its semantics, and put the content element immediately after the heading.
+Hide the content with `hidden="until-found"` so it stays findable, or with plain `hidden` to exclude it from find-in-page.
 `aria-controls` on the trigger is optional; screen readers gain nothing from it.
 
 ```html
@@ -323,26 +285,18 @@ document.addEventListener("beforematch", event => {
 });
 ```
 
-To make it exclusive, hide the other items' content and reset their triggers in both handlers, since
-find-in-page can also open an item.
-See `custom-button-actions` (via
-`npx -y modern-web-guidance@latest retrieve "custom-button-actions"`) for more details on custom
-commands and `search-hidden-content` (via
-`npx -y modern-web-guidance@latest retrieve "search-hidden-content"`) for `hidden="until-found"`.
+To make it exclusive, hide the other items' content and reset their triggers in both handlers, since find-in-page can also open an item.
+See `custom-button-actions` (via `npx -y modern-web-guidance@latest retrieve "custom-button-actions"`) for more details on custom commands and `search-hidden-content` (via `npx -y modern-web-guidance@latest retrieve "search-hidden-content"`) for `hidden="until-found"`.
 
 ## Fallback strategies
 
 ### Mutually exclusive `details`
 
-Baseline status for Mutually exclusive <details> elements: Newly available. It's been Baseline since
-2024-09-03.
-Supported by: Chrome 120 (Dec 2023), Edge 120 (Dec 2023), Firefox 130 (Sep 2024), and Safari 17.2
-(Dec 2023).
+Baseline status for Mutually exclusive <details> elements: Newly available. It's been Baseline since 2024-09-03.
+Supported by: Chrome 120 (Dec 2023), Edge 120 (Dec 2023), Firefox 130 (Sep 2024), and Safari 17.2 (Dec 2023).
 
-In browsers that don't support `name` on `details`, several items stay open, which is still a
-working (non-exclusive) accordion.
-If the exclusivity is crucial to the user experience, you can implement a fallback. It also keeps
-always-open accordions working, since the open item still closes when another opens:
+In browsers that don't support `name` on `details`, several items stay open, which is still a working (non-exclusive) accordion.
+If the exclusivity is crucial to the user experience, you can implement a fallback. It also keeps always-open accordions working, since the open item still closes when another opens:
 
 ```javascript
 // Only needed where the name attribute is unsupported
@@ -362,31 +316,23 @@ if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
 ### Expand all and Collapse all
 
 Baseline status for Invoker commands: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2 (Dec 2025).
 
-If your Baseline target does not support invoker commands, the button does nothing. Feature-detect
-with `Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")` and fall back to a `click`
-listener that runs the same loop. See `custom-button-actions` (via
-`npx -y modern-web-guidance@latest retrieve "custom-button-actions"`) for more details.
+If your Baseline target does not support invoker commands, the button does nothing. Feature-detect with `Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")` and fall back to a `click` listener that runs the same loop. See `custom-button-actions` (via `npx -y modern-web-guidance@latest retrieve "custom-button-actions"`) for more details.
 
 ### Open and close animation
 
 Baseline status for ::details-content: Newly available. It's been Baseline since 2025-09-16.
-Supported by: Chrome 131 (Nov 2024), Edge 131 (Nov 2024), Firefox 143 (Sep 2025), and Safari 18.4
-(Mar 2025).
+Supported by: Chrome 131 (Nov 2024), Edge 131 (Nov 2024), Firefox 143 (Sep 2025), and Safari 18.4 (Mar 2025).
 
 Browser support for interpolate-size: Limited availability.
 Supported by: Chrome 129 (Sep 2024) and Edge 129 (Sep 2024).
 Unsupported in: Firefox and Safari.
 
 Baseline status for transition-behavior: Newly available. It's been Baseline since 2024-08-06.
-Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4 (Mar 2024).
 
-The animation is a progressive enhancement and needs no fallback. Without `interpolate-size`, items
-open and close instantly. Without `transition-behavior`, the content hides at the start of the
-collapse and the height animates empty, while opening still animates.
+The animation is a progressive enhancement and needs no fallback. Without `interpolate-size`, items open and close instantly. Without `transition-behavior`, the content hides at the start of the collapse and the height animates empty, while opening still animates.
 
 ### Custom accordion
 
@@ -394,5 +340,4 @@ Browser support for hidden="until-found": Limited availability.
 Supported by: Chrome 102 (May 2022), Edge 102 (May 2022), and Firefox 148 (Feb 2026).
 Unsupported in: Safari.
 
-Where `until-found` is unsupported, the attribute behaves as plain `hidden`: the content is hidden
-but not findable, and the accordion still works.
+Where `until-found` is unsupported, the attribute behaves as plain `hidden`: the content is hidden but not findable, and the accordion still works.

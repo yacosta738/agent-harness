@@ -1,4 +1,6 @@
 {
+  "tempers": ["quiet", "lively", "loud"],
+  "kinds": ["software"],
   "id": "product-assembles-into-its-action",
   "name": "Product assembles into its action",
   "family": "object-scrub",
@@ -9,6 +11,10 @@
   "types": [
     "software"
   ],
+  "tones": [
+    "tech"
+  ],
+  "intensity": "lively",
   "trigger": "scroll",
   "hold": 1,
   "restH": 1,
@@ -17,10 +23,17 @@
   "reduced": "The copy and its step list beside the finished screen.",
   "phone": "The finished composition: the copy and its steps above the finished screen.",
   "maxPerPage": 1,
-  "weight": 1,
+  "weight": 0,
   "needs": {
     "ui": "the product's real screen as HTML in its finished state, each part marked with the step it arrives at (data-at)",
-    "words": "4 to 6 steps a user would really take, one list item a step in the same order, 4-10 words each; the action labelled with the figure the screen built; a closing line of 4-8 words"
+    "words": "4 to 6 steps a user would really take, one list item a step in the same order, 4-10 words each; the action labelled with the figure the screen built; a closing line of 4-8 words",
+    "carry": [
+      "steps",
+      "figures"
+    ],
+    "list": [
+      "product-ui"
+    ]
   },
   "never": "a screenshot cut into parts; a counter or progress bar; a heading that counts the steps wrongly; beside the hero's product window (it carries another view); a hardware, game or any page whose screen is not the product itself (it assembles the product's own UI, so it runs on software only)",
   "avoidWith": [
@@ -43,5 +56,6 @@
   },
   "avoidMoments": [
     "lines-rise"
-  ]
+  ],
+  "retired": "By name only. The scene obscures the words or leaves too much of its hold empty."
 }

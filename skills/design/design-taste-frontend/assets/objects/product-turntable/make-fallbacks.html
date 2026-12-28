@@ -1,35 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title>Turntable stills</title>
-  <link href="data:," rel="icon">
-  <style>
-    body {
-      background: #8a8a8a;
-      display: grid;
-      font: 13px/1.4 system-ui, sans-serif;
-      gap: 12px;
-      grid-template-columns: repeat(2, 480px);
-      margin: 0;
-      padding: 16px;
-    }
-
-    .host {
-      height: 360px;
-      position: relative;
-      width: 480px;
-    }
-
-    figure {
-      margin: 0;
-    }
-
-    figcaption {
-      padding: 4px 0;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turntable stills</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin: 0; padding: 16px; font: 13px/1.4 system-ui, sans-serif; background: #8a8a8a; display: grid; grid-template-columns: repeat(2, 480px); gap: 12px; }
+  .host { position: relative; width: 480px; height: 360px; }
+  figure { margin: 0; } figcaption { padding: 4px 0; }
+</style>
 </head>
 <body>
 <!--
@@ -40,33 +20,24 @@
 -->
 <script type="module">
   import turntable from './object.js';
-
   const forms = ['camera', 'chair', 'speaker', 'cup'];
-  const inks = {
-    light: {bg: '#ffffff', ink: '#161616', muted: '#5a5a5a', accent: '#6e6e6e'},
-    dark: {bg: '#121212', ink: '#efefef', muted: '#a8a8a8', accent: '#9a9a9a'}
-  };
+  const inks = { light: { bg: '#ffffff', ink: '#161616', muted: '#5a5a5a', accent: '#6e6e6e' }, dark: { bg: '#121212', ink: '#efefef', muted: '#a8a8a8', accent: '#9a9a9a' } };
   const out = {};
-  for (const form of forms) {
-    for (const kind of ['light', 'dark']) {
-      const fig = document.createElement('figure');
-      fig.innerHTML = `<div class="host"></div><figcaption>fallback-${form}-${kind}.png</figcaption>`;
-      document.body.append(fig);
-      const host = fig.firstChild;
-      host.scrollIntoView({block: 'center'});
-      const ctl = turntable.mount(host,
-          {palette: inks[kind], params: {form, transparent: 1, autoplay: 0, cell: 1.5}});
-      await new Promise(r => setTimeout(r, 900));
-      ctl.stage.redraw();
-      const c = host.querySelector('canvas');
-      const url = c ? c.toDataURL('image/png') : null;
-      out[`fallback-${form}-${kind}.png`] = url;
-      // one live context at a time: keep the still as a picture and free the canvas
-      ctl.destroy();
-      if (url) {
-        host.innerHTML = `<img src="${url}" alt="" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated">`;
-      }
-    }
+  for (const form of forms) for (const kind of ['light', 'dark']) {
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<div class="host"></div><figcaption>fallback-${form}-${kind}.png</figcaption>`;
+    document.body.append(fig);
+    const host = fig.firstChild;
+    host.scrollIntoView({ block: 'center' });
+    const ctl = turntable.mount(host, { palette: inks[kind], params: { form, transparent: 1, autoplay: 0, cell: 1.5 } });
+    await new Promise(r => setTimeout(r, 900));
+    ctl.stage.redraw();
+    const c = host.querySelector('canvas');
+    const url = c ? c.toDataURL('image/png') : null;
+    out[`fallback-${form}-${kind}.png`] = url;
+    // one live context at a time: keep the still as a picture and free the canvas
+    ctl.destroy();
+    if (url) host.innerHTML = `<img src="${url}" alt="" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated">`;
   }
   window.__stills = out;
   document.documentElement.dataset.ready = '1';

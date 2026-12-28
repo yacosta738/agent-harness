@@ -1,14 +1,12 @@
 # Objects (`assets/objects/print-*`)
 
-Everyday things modelled in 3D in code: a cup and saucer, a bicycle wheel, a desk lamp, a desk
-globe,
+Everyday things modelled in 3D in code: a cup and saucer, a bicycle wheel, a desk lamp, a desk globe,
 playing cards. Each one is shown as a **render** (the default: a studio render in its own materials,
 the page's accent on one part, soft shadows and the reflections of a softbox) or as a **print** of
 that render (halftone, engraving, dither or type). It turns slowly, leans toward the pointer and
 takes one small step on a click (the lamp switches on, the cards fan out).
 
 **Where it goes**
-
 - **A product page without photographs**: the object of the product's own kind is the product's
   picture: the hero (`hero` preset, or `tile` in a hero split) and the statement's picture, as a
   render. A desk lamp for a lamp maker, a cup for a tableware maker, a wheel for a maker of wheels.
@@ -25,13 +23,13 @@ takes one small step on a click (the lamp switches on, the cards fan out).
   sample or a stand-in. The section's heading and text say what the product is. Leave
   `aria-label` alone or name the thing plainly ("A desk lamp, switched on").
 
-| id            | the render                                                                                                               | prints                           | click                       |
-|---------------|--------------------------------------------------------------------------------------------------------------------------|----------------------------------|-----------------------------|
-| `print-cup`   | porcelain cup of coffee on its saucer, the glaze in the accent                                                           | halftone, engraving              | rings run across the coffee |
-| `print-wheel` | road wheel: tan-wall tyre, alloy rim, 24 spokes, hub in the accent                                                       | halftone (spokes as solid lines) | it spins up                 |
-| `print-lamp`  | balanced-arm desk lamp: stepped base, paired rods, chrome springs, a domed shade; base and shade enamelled in the accent | halftone                         | it switches on              |
-| `print-globe` | desk globe, real coastlines, brass meridian, walnut stand                                                                | engraving                        | it spins                    |
-| `print-cards` | playing cards, the ace of diamonds face up, backs in the accent                                                          | halftone                         | the cards fan out           |
+| id | the render | prints | click |
+|---|---|---|---|
+| `print-cup` | porcelain cup of coffee on its saucer, the glaze in the accent | halftone, engraving | rings run across the coffee |
+| `print-wheel` | road wheel: tan-wall tyre, alloy rim, 24 spokes, hub in the accent | halftone (spokes as solid lines) | it spins up |
+| `print-lamp` | balanced-arm desk lamp: stepped base, paired rods, chrome springs, a domed shade; base and shade enamelled in the accent | halftone | it switches on |
+| `print-globe` | desk globe, real coastlines, brass meridian, walnut stand | engraving | it spins |
+| `print-cards` | playing cards, the ace of diamonds face up, backs in the accent | halftone | the cards fan out |
 
 `index.json` lists them; each folder's `meta.json` has the object's own notes, and `demo.html` shows
 it full screen with switches for the picture and the paper.
@@ -60,25 +58,21 @@ it full screen with switches for the picture and the paper.
 - `auto.js` mounts every `[data-print]`. The host is an empty `div`; in a `.panel`,
   `.panel__screen` or `.frame` it fills it and draws over the panel's ground.
 - **Where it sits** (`data-print-place`, or picked from the box it is in):
-    - `card` in a `.panel`: large, cut by the bottom-left edge, as on x.ai's and Figma's feature
-      cards; the bottom-right corner stays clear for the pause button. In a panel about as tall as
-      wide (a card on a phone) it is cut less, so the thing still reads. The card's text sits above
-      the
-      panel, never over the object.
-    - `tile` in a `.panel--top` or a square frame: whole, standing low.
-    - `hero` in a wide `.frame`: large, right of centre, the text in the clear left half. In a frame
-      about as tall as wide (a phone) it sits smaller and low, under the text.
-    - `none`: centred on its own paper.
+  - `card` in a `.panel`: large, cut by the bottom-left edge, as on x.ai's and Figma's feature
+    cards; the bottom-right corner stays clear for the pause button. In a panel about as tall as wide
+    (a card on a phone) it is cut less, so the thing still reads. The card's text sits above the
+    panel, never over the object.
+  - `tile` in a `.panel--top` or a square frame: whole, standing low.
+  - `hero` in a wide `.frame`: large, right of centre, the text in the clear left half. In a frame
+    about as tall as wide (a phone) it sits smaller and low, under the text.
+  - `none`: centred on its own paper.
 - **Options**: `data-print-params='{"angle":-20}'` over the preset (every param is in `meta.json`);
-  a print: `data-print-params='{"effect":"halftone"}'`.
-  `data-print-palette='{"bg":..,"ink":..,"accent":..}'`.
-- **Colours**: on a dealt ground it draws on that ground's paper with an ink that reads on it and
-  the
+  a print: `data-print-params='{"effect":"halftone"}'`. `data-print-palette='{"bg":..,"ink":..,"accent":..}'`.
+- **Colours**: on a dealt ground it draws on that ground's paper with an ink that reads on it and the
   page's accent; elsewhere in the page tokens (`--bg`, `--surface`, `--ink`, `--accent`). The accent
   goes on one part (the glaze, the hub, the shade and base, the card backs; the globe's sea when the
   accent is a blue or teal).
-  Until that ground has drawn (it bakes one panel at a time, slowly on a CPU renderer, and a bake
-  can
+  Until that ground has drawn (it bakes one panel at a time, slowly on a CPU renderer, and a bake can
   fail), the object lays the ground's paper under itself, flat, and gives it back when the ground
   draws (`data-print-paper` is `own` or `ground`), so a print for dark paper never stands on a pale,
   undrawn panel. `blank-ground.html` tests it (`data-ready` is `pass` or `fail`).
@@ -117,8 +111,7 @@ it full screen with switches for the picture and the paper.
 
 ## Light on a laptop GPU
 
-- All objects of a page share **2 live WebGL contexts** (`config.maxLive` in `print3d.js`), so a
-  page
+- All objects of a page share **2 live WebGL contexts** (`config.maxLive` in `print3d.js`), so a page
   with its baked grounds and one other effect stays within 3.
 - An object holds a context only while something on it moves near the screen (its turn, the
   pointer, a step). A still object draws once, keeps that frame as a plain picture and frees its
@@ -140,8 +133,7 @@ it full screen with switches for the picture and the paper.
 and `fallback-dark.png` are print plates (red ink, green accent, blue the silhouette);
 `fallback-render.png` and `fallback-render-dark.png` are twice as wide: the plates on the left (red
 the floor's shadow, green the accent part, blue the coverage) and the render in colour on the right,
-its accent part in a neutral grey that the page's accent replaces. An object whose picture depends
-on
+its accent part in a neutral grey that the page's accent replaces. An object whose picture depends on
 the palette lists extra plates (`plates`) and picks them with `poster(palette, dark, render)`: the
 globe has `-sea` posters for a blue accent. Make them again after every change to a model.
 
