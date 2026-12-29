@@ -1,7 +1,7 @@
 # Styling Web Components
 
-Shadow DOM is a style boundary: page rules don't reach in and component rules don't leak out, except
-**inherited** properties (including custom properties). Cross it deliberately through the channels
+Shadow DOM is a style boundary: page rules don't reach in and component rules don't leak out, except **inherited**
+properties (including custom properties). Cross it deliberately through the channels
 below.
 
 ## `:host`, `:host()`, `:host-context()`
@@ -101,8 +101,8 @@ When a custom element wraps a native control (`<my-button>` around a real `<butt
 routinely trip people up:
 
 - **Form controls don't inherit typography.** `color` and custom properties cross the boundary, but
-  `<button>`, `<input>`, and `<select>` take `font` and friends from the UA stylesheet, which does
-  *not* inherit. The wrapped control therefore renders in the platform font, not the page font,
+  `<button>`, `<input>`, and `<select>` take `font` and friends from the UA stylesheet, which does *not* inherit. The
+  wrapped control therefore renders in the platform font, not the page font,
   until you set `font: inherit` (and usually `color: inherit`) on it inside the shadow tree. This is
   the single most common miss.
 - **`:host` styles don't reach the inner element.** Setting `background`/`border`/`padding` on
@@ -112,8 +112,8 @@ routinely trip people up:
 - **`display: contents` + `all: inherit` is a real tradeoff, not a shortcut.** Collapsing the host
   with `display: contents` and resetting the inner control with `all: inherit` is currently the only
   generic way to pass arbitrary styles through to a wrapped native element without consumers
-  learning per-component parts or custom properties — and removing the host's own box is usually
-  *the point* of the pattern (composition compensating for a missing built-in inheritance). Two real
+  learning per-component parts or custom properties — and removing the host's own box is usually *the point* of the
+  pattern (composition compensating for a missing built-in inheritance). Two real
   caveats: `all: inherit` wipes UA defaults, so scope to specific properties or use `revert` when
   you want defaults back; and the concrete blocker — `getBoundingClientRect()` and
   `getClientRects()` return zero for `display: contents` elements, so anchor positioning against the
@@ -124,8 +124,8 @@ routinely trip people up:
 A custom element can expose internal boolean states through `ElementInternals` via
 `this.#internals.states.add('busy')` and `.delete('busy')` (see `custom-elements` (via
 `npx -y modern-web-guidance@latest retrieve "custom-elements"`) for lifecycle usage), and those
-states become a styling channel across the boundary — like `::part` and custom properties, but for
-*state* rather than structure or values. Match them inside the shadow tree with
+states become a styling channel across the boundary — like `::part` and custom properties, but for *state* rather than
+structure or values. Match them inside the shadow tree with
 `:host(:state(name))`, and from a consumer's stylesheet with `tag-name:state(name)`:
 
 ```css

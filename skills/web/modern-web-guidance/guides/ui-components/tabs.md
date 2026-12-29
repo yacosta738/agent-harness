@@ -65,8 +65,7 @@ arrowing from the first tab to the fifth would pay it for every tab along the wa
   the page around).
 
 With either pattern, focus entering the group must land on the selected item. By default it returns
-to the last focused item instead, which is wrong once selection can change without focus
-(find-in-page, script).
+to the last focused item instead, which is wrong once selection can change without focus (find-in-page, script).
 Use `nomemory` and move `focusgroupstart` to the selected tab:
 
 ```html

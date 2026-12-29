@@ -75,8 +75,8 @@ function sortBy(button) {
 
 * Compare text with `Intl.Collator` (`numeric: true, sensitivity: 'base'`), not `<` or
   `localeCompare` in a loop.
-* Compare numbers, dates and currency as numbers. Read the raw value from a `data-value` attribute
-  (or `<time datetime>`) when the displayed text is formatted, for example `12,104` or `$1.2k`.
+* Compare numbers, dates and currency as numbers. Read the raw value from a `data-value` attribute (or
+  `<time datetime>`) when the displayed text is formatted, for example `12,104` or `$1.2k`.
 * Declare the type per column with `data-type` rather than guessing from content.
 * `Array.prototype.sort` is stable, so equal rows keep their previous relative order.
 
@@ -161,8 +161,7 @@ scroll it. Give the table a `min-inline-size` so columns do not collapse.
 ## Fallbacks
 
 Baseline status for Invoker commands: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2 (Dec 2025).
 
 If your Baseline target does not support invoker commands, the `command` event never fires and the
 header buttons do nothing. Feature-detect support and, only when it is missing, add a `click`

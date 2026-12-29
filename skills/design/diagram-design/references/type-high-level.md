@@ -464,8 +464,8 @@ regardless of name. The rules:
   evenly among all verticals (§2.9), so visual alignment between a chevron and its bar/row is
   approximate — the *label* is what matters, not the y-pixel match.
 
-- **Ordering convention:** declare verticals top-down in the order: bar-paired first
-  (Orchestration), then crosscut-paired in the same order the crosscuts appear below the cluster.
+- **Ordering convention:** declare verticals top-down in the order: bar-paired first (Orchestration), then
+  crosscut-paired in the same order the crosscuts appear below the cluster.
   This keeps the visual reading order consistent.
 
 - **No edges:** vertical chevrons emit no connectors themselves. They are *labels for a column of
@@ -474,8 +474,8 @@ regardless of name. The rules:
 - **No node placement:** no `kind: node` may be assigned to a vertical chevron. Nodes always belong
   to a horizontal phase.
 
-- **Right strip presence:** if any vertical chevron exists, the right strip is reserved
-  (`effective_w = 964`) and **all** horizontal chevron widths and cluster geometry shrink
+- **Right strip presence:** if any vertical chevron exists, the right strip is reserved (`effective_w = 964`) and
+  **all** horizontal chevron widths and cluster geometry shrink
   accordingly. Do not draw a vertical chevron on top of the cluster.
 
 The visual contract: the vertical chevron's column visually "owns" the bar/cross-cutting row at its

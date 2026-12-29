@@ -22,13 +22,13 @@ metadata (e.g., "Retrieved API_KEY") never the actual secret value
 
 ### "Module-Level Secret Access"
 
-**Cause:** Attempting to access secrets during module initialization before env is available
-**Solution:** Cache secrets in request scope only, not at module level
+**Cause:** Attempting to access secrets during module initialization before env is available **Solution:** Cache secrets
+in request scope only, not at module level
 
 ### "Secret not found in store"
 
-**Cause:** Secret name doesn't exist, case mismatch, missing workers scope, or incorrect store_id
-**Solution:** Verify secret exists with `wrangler secrets-store secret list <store-id> --remote`,
+**Cause:** Secret name doesn't exist, case mismatch, missing workers scope, or incorrect store_id **Solution:** Verify
+secret exists with `wrangler secrets-store secret list <store-id> --remote`,
 check name matches exactly (case-sensitive), ensure secret has `workers` scope, and verify correct
 store_id
 
@@ -77,8 +77,8 @@ get method:
 
 ### "Binding already exists"
 
-**Cause:** Duplicate binding in dashboard or conflict between wrangler.jsonc and dashboard
-**Solution:** Remove duplicate from dashboard Settings → Bindings, check for conflicts, or delete
+**Cause:** Duplicate binding in dashboard or conflict between wrangler.jsonc and dashboard **Solution:** Remove
+duplicate from dashboard Settings → Bindings, check for conflicts, or delete
 old Worker secret with `wrangler secret delete API_KEY`
 
 ### "Account secret quota exceeded"

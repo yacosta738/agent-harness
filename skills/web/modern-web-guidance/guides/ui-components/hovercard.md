@@ -299,8 +299,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 
@@ -390,8 +390,8 @@ When using the polyfill, the CSS API changes slightly to account for the lack of
 and property support:
 
 - **Pseudo-classes:** The polyfill cannot define real `:interest-source` and `:interest-target`
-  pseudo-classes, so it applies `.interest-source` and `.interest-target` classes instead.
-  **MANDATORY:** Combine them with `:is()` to support both native and polyfilled states.
+  pseudo-classes, so it applies `.interest-source` and `.interest-target` classes instead. **MANDATORY:** Combine them
+  with `:is()` to support both native and polyfilled states.
 
 ```css
 /* Styles to apply when the effect is being previewed */
@@ -465,8 +465,8 @@ Without a bundler, import from a CDN inside a `<script type="module">`:
 **Polyfill caveats:**
 
 - **No implicit anchors:** The polyfill does not support implicit anchor associations (such as those
-  created by `popovertarget`, `commandfor`, `interestfor`, or `showPopover({ source })`). You
-  **MUST** set a unique explicit `anchor-name` on each trigger and a matching `position-anchor` on
+  created by `popovertarget`, `commandfor`, `interestfor`, or `showPopover({ source })`). You **MUST** set a unique
+  explicit `anchor-name` on each trigger and a matching `position-anchor` on
   the positioned element.
 - **No `position-area` with `position-try-fallbacks`:** `position-area` with
   `position-try-fallbacks` is not supported by the polyfill. When using the polyfill on elements

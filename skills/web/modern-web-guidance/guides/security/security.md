@@ -45,8 +45,8 @@ The right starting point depends on the application and whether you can update t
 directly:
 
 - **Auditing and hardening a codebase directly**: Apply Phase 1 code hygiene, wire up Phase 2
-  reporting (`Reporting-Endpoints` and `report-to`), and enforce Phase 3 headers
-  (`Content-Security-Policy` with nonces/hashes, `'strict-dynamic'`, `'report-sample'`,
+  reporting (`Reporting-Endpoints` and `report-to`), and enforce Phase 3 headers (`Content-Security-Policy` with
+  nonces/hashes, `'strict-dynamic'`, `'report-sample'`,
   `object-src 'none'`, `base-uri 'none'`, `frame-ancestors 'none'` (or `'self'`), and
   `require-trusted-types-for 'script'`, plus COOP, CORP, Fetch Metadata, HSTS,
   `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy`) directly by updating
@@ -169,8 +169,8 @@ validate the sender and receiver.
   equality against a list of trusted origins (or use the `Origin` API when comparing against
   URLs/elements, checking schemeful same-site relationships, or distinguishing opaque sandboxed
   iframe origins; see `validate-origins` (via
-  `npx -y modern-web-guidance@latest retrieve "validate-origins"`)). Do **not** trust wildcards
-  (`*`), substring checks, or unverified payloads.
+  `npx -y modern-web-guidance@latest retrieve "validate-origins"`)). Do **not** trust wildcards (`*`), substring checks,
+  or unverified payloads.
 - **DO**: Always specify a target origin (rather than the wildcard `*`) when calling `postMessage`
   to send sensitive data, ensuring only the intended origin can receive it.
 - **DO**: Validate and sanitize the properties of incoming message payloads before performing
@@ -212,8 +212,8 @@ Cross-Site WebSocket Hijacking (CSWSH).
   browsers send `Sec-Fetch-*` on WebSocket upgrades (so rejecting missing headers breaks
   connections, while allowing missing headers leaves those browsers unprotected), and
   `Sec-Fetch-Site: same-site` still permits untrusted subdomains.
-- **DO NOT**: Pass authentication tokens or secrets in WebSocket URL query parameters
-  (`wss://example.com/ws?token=...`) or `Sec-WebSocket-Protocol` headers — both leak credentials
+- **DO NOT**: Pass authentication tokens or secrets in WebSocket URL query parameters (`wss://example.com/ws?token=...`)
+  or `Sec-WebSocket-Protocol` headers — both leak credentials
   into server access logs and proxies.
 - **DO**: Authenticate WebSocket sessions by pairing strict server-side `Origin` validation with
   hardened session cookies (§1.3 — note that `__Host-` cookies are host-only and will not be sent to
@@ -372,8 +372,8 @@ Once filtered and triaged, analyze the reports against the following common scen
       origin.
 - **Scenario**: Trusted Types violations on specific sinks.
     - **Condition**: Legacy code paths still write strings to `innerHTML` etc.
-    - **Decision**: Refactor those sinks (per §1.2) or route them through a Trusted Types policy
-      (§3.3) before enforcing.
+    - **Decision**: Refactor those sinks (per §1.2) or route them through a Trusted Types policy (§3.3) before
+      enforcing.
 
 #### 3.2 Enforcing Content Security Policy (CSP)
 
@@ -388,8 +388,7 @@ on the enforced header so any regressions remain visible.
 - `base-uri 'none'` — blocks `<base>` tag hijacking of relative URLs.
 - `frame-ancestors 'none'` (or `'self'` when same-origin framing is needed) — prevents clickjacking
   alongside `X-Frame-Options: DENY` (or `SAMEORIGIN`; see §1.4).
-- `require-trusted-types-for 'script'` — enforces Trusted Types runtime checks on DOM XSS sinks
-  (§3.3).
+- `require-trusted-types-for 'script'` — enforces Trusted Types runtime checks on DOM XSS sinks (§3.3).
 - `report-to <endpoint>` — sends violation reports to the endpoint defined in `Reporting-Endpoints`.
 - *Optional*: `form-action 'self'` prevents form submissions to attacker-controlled origins.
 
@@ -591,8 +590,8 @@ alongside — or before — the CSP and isolation rollouts.
 #### X-Content-Type-Options
 
 - **DO**: Set `X-Content-Type-Options: nosniff` to block MIME-type sniffing.
-- **DO**: Ensure the server serves correct `Content-Type` headers for all resources
-  (`application/javascript` for scripts, `application/json` for APIs, `text/html` for documents,
+- **DO**: Ensure the server serves correct `Content-Type` headers for all resources (`application/javascript` for
+  scripts, `application/json` for APIs, `text/html` for documents,
   etc.) so the browser can strictly enforce the `nosniff` constraint.
 
 #### Referrer Policy

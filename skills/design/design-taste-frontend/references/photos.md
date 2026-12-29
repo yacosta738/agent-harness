@@ -20,8 +20,7 @@ a drawing or an empty box would.
    `data-subject`.
 2. **The library** (`scripts/photos.mjs`): Wikimedia Commons and Unsplash frames, vetted one by one.
    They are
-   stock of another place, so they fill **detail slots only**: hands, tools, materials, a process
-   (an oven, dough, a
+   stock of another place, so they fill **detail slots only**: hands, tools, materials, a process (an oven, dough, a
    roasting drum, stems, a hammer on a bar). Never the hero, a room, a shopfront, a product or a
    person, and never more
    than **1 in 3 of the page's pictures**. `pick` deals exactly that by default and prints the cap
@@ -47,8 +46,7 @@ a drawing or an empty box would.
    game's setting). Each one is a stand-in, looked at full size and listed in the report; `fetch`
    prints
    `data-source="stand-in"`.
-4. **Nothing**: the real UI, or type; a product's own render only when the brief asks for 3D
-   (`effects-objects.md`,
+4. **Nothing**: the real UI, or type; a product's own render only when the brief asks for 3D (`effects-objects.md`,
    Product renders). Never a near fit, never mood in place of the subject.
 
 With no client photographs, say so plainly in the report: strong pages run on a half-day shoot with
@@ -69,8 +67,8 @@ cafe's bar). A place whose trade leads with land (a guesthouse, a lodge, a remot
 region its brief
 names as `--place "<region>"` (or the brief itself, `--brief BRIEF.md`, which reads the region from
 it) and leads with that region's landscape: a place hero always carries a photograph when
-any frame fits, and the `statement` hero is left for a place the library holds no frame of
-(`sections.md` section 4). Every frame is listed in the report as a stand-in to replace; nothing on
+any frame fits, and the `statement` hero is left for a place the library holds no frame of (`sections.md` section 4).
+Every frame is listed in the report as a stand-in to replace; nothing on
 the page says so (no caption, no note). **The count decides, not the trade:** when `pick`, with each
 word repeated until it says "no new
 motif left", and a live search (`search --trade <trade>`, below) has added what passes the full-size
@@ -86,14 +84,12 @@ replace:
 - **A hero** (`--draft-lead`): the client has no hero photograph yet. A place hero is still Recipe
   3: the frame is the
   full-bleed top photograph with nothing on it.
-- **The land around a place** (`--place "<region>"`): a place whose brief names its region
-  (Westfjords, Lofoten, the
+- **The land around a place** (`--place "<region>"`): a place whose brief names its region (Westfjords, Lofoten, the
   Lake District, a town) is dealt that region's landscape as its lead, because a remote place is
   sold by where it
   stands. `--own-land` adds the land sections (area, road) when the brief says the business is that
   landscape (a
-  tour, a lodge on its own land). Another region's land, a cafe's street and the sky are never dealt
-  (PH-03, PH-50).
+  tour, a lodge on its own land). Another region's land, a cafe's street and the sky are never dealt (PH-03, PH-50).
 
 ## A product without photographs (PH-04)
 
@@ -115,8 +111,8 @@ no maker's name, logo or badge readable, no face passed off as a customer, one l
 across the set. The
 page is the full product page (`sections.md`, Product), never the short page. Every stand-in is
 listed in the report
-with the client's photograph to shoot in its place, and nothing on the page says so. A render
-(`effects-objects.md`, Product renders) only when the brief asks for 3D or a render. The report
+with the client's photograph to shoot in its place, and nothing on the page says so. A render (`effects-objects.md`,
+Product renders) only when the brief asks for 3D or a render. The report
 lists the shots to
 take: the product on one plain backdrop, three angles, a detail of each part the page names, the
 product in use. A
@@ -200,8 +196,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   studio, blacksmith). No trade for a
   restaurant, a ceramics studio, a patisserie, a salon, a jeweller, a goldsmith, a locksmith: its
   own photographs, else
-  stand-ins from a live search (`search --trade restaurant`, the table above), else type. A
-  **workshop**
+  stand-ins from a live search (`search --trade restaurant`, the table above), else type. A **workshop**
   names its craft (`--trade blacksmith`, `weaving`, `letterpress`): only that craft's frames are
   dealt, so a smith's page
   never shows a weaver's loom; no craft named, nothing is dealt.
@@ -307,12 +302,11 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   a page (a smaller
   file, a crop or a mirror of a frame is the same frame) and never three near-identical ones. On a
   product page
-  the product whole in three sections at most, its use, its parts and the people with it in the rest
-  (`sections.md`, Product, rule 2).
+  the product whole in three sections at most, its use, its parts and the people with it in the rest (`sections.md`,
+  Product, rule 2).
 - **Hero**: plain full colour, as the client's own (Recipe 3 on a place: a full-bleed top
   photograph, 480 px tall, with
-  nothing on it and the words below it); a software or product hero ends inside the screen.
-  **Rooms**: one detail per
+  nothing on it and the words below it); a software or product hero ends inside the screen. **Rooms**: one detail per
   room beside its facts, a place's rooms are the client's own photographs first. **Menu or goods**:
   the list in plain
   text beside the offer's composition, never one photograph per line, never a tab. **Photo bands**:
@@ -374,8 +368,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   width. `--big id` adds the largest file to a full-bleed band only when it is within the 250 KB
   cap; `--lqip` puts the
   picture's 24px colours behind it.
-- A photograph in a nav menu or a tab panel drops `loading="lazy"`; neither holds more than it must
-  (carousels and
+- A photograph in a nav menu or a tab panel drops `loading="lazy"`; neither holds more than it must (carousels and
   sideways rows are never built). `object-position` is the subject's place (`focus`), so a phone's
   square crop keeps the cup or the hand; a
   `wide` one (a row of three) keeps `--ratio: 66.7%` on its frame at every width.
@@ -390,8 +383,7 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   blend mode, and no canvas over half of it. Mixed light gets a crop and one ratio system, not an
   effect. A print is a
   tech page's one effect, on a non-photo ground.
-- **Hover** (PH-25, one wording with `motion.md`): a photograph in a card that links zooms to 1.03
-  (1.02 to 1.03 is the
+- **Hover** (PH-25, one wording with `motion.md`): a photograph in a card that links zooms to 1.03 (1.02 to 1.03 is the
   range) over 600 ms inside its own mask (the frame is `overflow: hidden`, never grows or moves); a
   photograph outside a
   linked card does nothing, so on a place every photograph that leads somewhere is a link (a room to

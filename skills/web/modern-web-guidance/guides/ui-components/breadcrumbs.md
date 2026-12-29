@@ -195,8 +195,7 @@ Unsupported in: Firefox and Safari.
 
 Baseline status for sibling-count() and sibling-index(): Newly available. It's been Baseline since
 2026-08-18.
-Supported by: Chrome 138 (Jun 2025), Edge 138 (Jun 2025), Firefox 154 (Aug 2026), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 138 (Jun 2025), Edge 138 (Jun 2025), Firefox 154 (Aug 2026), and Safari 26.2 (Dec 2025).
 
 - Without support, later segments paint on top: slants are unaffected, but arrow tips are hidden.
   Put the stacking rules in `@supports (z-index: sibling-index())`, and gate the arrow shape on both

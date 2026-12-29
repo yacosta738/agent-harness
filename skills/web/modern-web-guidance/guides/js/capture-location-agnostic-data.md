@@ -4,8 +4,8 @@ Recording chronological data that should remain identical regardless of the view
 as birthdates, daily alarms, credit card expirations, or monthly billing cycles—has historically
 been error-prone with the legacy `Date` object. Because a `Date` always represents a specific
 instant in time and is displayed using the viewer's local time zone, saving a date like
-`"1990-01-01"` can result in users west of UTC seeing `"1989-12-31"`, while modeling partial dates
-(like a month-only card expiry) forces arbitrary placeholder days that cause overflow bugs.
+`"1990-01-01"` can result in users west of UTC seeing `"1989-12-31"`, while modeling partial dates (like a month-only
+card expiry) forces arbitrary placeholder days that cause overflow bugs.
 
 The `Temporal` API provides a family of location-agnostic **"Plain" types** that carry no time zone
 offset and represent calendar dates and wall-clock times exactly as read off a calendar or clock:

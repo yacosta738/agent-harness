@@ -86,8 +86,8 @@ or long-press, see `context-menu` (via `npx -y modern-web-guidance@latest retrie
 Name each menu with `aria-labelledby` pointing at its trigger. Keep decorative submenu indicators in
 CSS, or add `aria-hidden="true"`. Give triggers with `aria-expanded="true"` a visible active style
 so users can tell which menu is open. Outside a menu bar, style each trigger as a standalone button:
-it is its own `Tab` stop, and the styling must say so. Anything that links triggers
-(`role="menubar"`, arrow keys between them, preview on focus) belongs to the application menu bar.
+it is its own `Tab` stop, and the styling must say so. Anything that links triggers (`role="menubar"`, arrow keys
+between them, preview on focus) belongs to the application menu bar.
 
 ### Position the menu with CSS Anchor Positioning
 
@@ -122,8 +122,8 @@ Use CSS anchor positioning, not JavaScript coordinates. Both `command="toggle-po
 
 Keep `--below` last so it applies only when neither side fits. It opens directly under the trigger,
 so on a narrow screen it covers the sibling items beneath the trigger; that is the accepted
-trade-off for staying next to the trigger. Also let the submenu shrink to the area
-(`min-inline-size: 0`, `max-inline-size` minus the indent). A fallback that does not fit is skipped,
+trade-off for staying next to the trigger. Also let the submenu shrink to the area (`min-inline-size: 0`,
+`max-inline-size` minus the indent). A fallback that does not fit is skipped,
 and if none fit the browser keeps the base placement, so a submenu that is a few pixels too wide
 silently covers its trigger.
 
@@ -492,8 +492,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 
@@ -578,8 +578,7 @@ from script when it fails:
   positioning are unaffected.
 
 Baseline status for ToggleEvent source: Newly available. It's been Baseline since 2026-05-11.
-Supported by: Chrome 140 (Sep 2025), Edge 140 (Sep 2025), Firefox 145 (Nov 2025), and Safari 26.5
-(May 2026).
+Supported by: Chrome 140 (Sep 2025), Edge 140 (Sep 2025), Firefox 145 (Nov 2025), and Safari 26.5 (May 2026).
 
 If targeting earlier implementations where `showPopover({ source })` does not establish an implicit
 anchor (no `source` on `ToggleEvent.prototype`), give each trigger a unique `anchor-name` and each
@@ -588,8 +587,7 @@ menu a matching `position-anchor` from script, instead of writing per-menu CSS r
 ### Fallbacks & browser support for Invoker commands
 
 Baseline status for Invoker commands: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2 (Dec 2025).
 
 Without invokers, `command="toggle-popover"` does nothing. Use `popovertarget` instead, which has
 longer support and is supported by the popover polyfill.
@@ -601,8 +599,7 @@ longer support and is supported by the popover polyfill.
 ### Fallbacks & browser support for `:has()`
 
 Baseline status for :has(): Widely available. It's been Baseline since 2023-12-19.
-Supported by: Chrome 105 (Sep 2022), Edge 105 (Sep 2022), Firefox 121 (Dec 2023), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 105 (Sep 2022), Edge 105 (Sep 2022), Firefox 121 (Dec 2023), and Safari 15.4 (Mar 2022).
 
 If targeting browsers without `:has()`, add a class to each menu popover instead of selecting
 `[popover]:has(> [focusgroup~="menu"])`.
@@ -610,8 +607,7 @@ If targeting browsers without `:has()`, add a class to each menu popover instead
 ### Fallbacks & browser support for `sign()`
 
 Baseline status for abs() and sign(): Newly available. It's been Baseline since 2025-06-26.
-Supported by: Chrome 138 (Jun 2025), Edge 138 (Jun 2025), Firefox 118 (Sep 2023), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 138 (Jun 2025), Edge 138 (Jun 2025), Firefox 118 (Sep 2023), and Safari 15.4 (Mar 2022).
 
 If your Baseline target lacks `sign()`, skip `--bridge-side` and pick the edge and the apex nudge
 with `clamp()`: a large multiplier pushes `--pointer-x` past either bound, so the result is one end

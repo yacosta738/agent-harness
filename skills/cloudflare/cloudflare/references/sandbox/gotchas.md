@@ -40,8 +40,8 @@ async function execWithRetry(sandbox, cmd) {
 
 ### "Connection refused: container port not found"
 
-**Cause:** Missing `EXPOSE` directive in Dockerfile **Solution:** Add `EXPOSE <port>` to Dockerfile
-(only needed for `wrangler dev`, production
+**Cause:** Missing `EXPOSE` directive in Dockerfile **Solution:** Add `EXPOSE <port>` to Dockerfile (only needed for
+`wrangler dev`, production
 auto-exposes)
 
 ### "Preview URLs not working"

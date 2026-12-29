@@ -16,8 +16,8 @@ than making the entire item draggable. Then set up the pointer drag:
   acceptable on a small dedicated handle (the rest of the item and the page still scroll) but would
   trap scrolling if applied to the whole item or list.
 - Because the pointer leaves the handle as soon as the drag moves, `:active` on the handle isn't
-  enough to keep the grabbing cursor. Toggle a class on the root element for the length of the drag
-  (removed in the drag-end cleanup) and set `cursor: grabbing` on it and its descendants.
+  enough to keep the grabbing cursor. Toggle a class on the root element for the length of the drag (removed in the
+  drag-end cleanup) and set `cursor: grabbing` on it and its descendants.
 
 ## Keep movement active while reordering
 

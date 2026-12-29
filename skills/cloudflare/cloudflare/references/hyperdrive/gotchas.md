@@ -18,8 +18,8 @@ external calls, or upgrade to paid plan for more connections
 
 ### "connection_refused"
 
-**Cause:** Database refusing connections due to firewall, connection limits, or service down
-**Solution:** Check firewall allows Cloudflare IPs, verify DB listening on port, confirm service
+**Cause:** Database refusing connections due to firewall, connection limits, or service down **Solution:** Check
+firewall allows Cloudflare IPs, verify DB listening on port, confirm service
 running, and validate credentials
 
 ### "Query timeout (deadline exceeded)"
@@ -41,8 +41,7 @@ self-signed, verify DB has SSL enabled, and check cert expiry
 
 ### "Queries not being cached"
 
-**Cause:** Query is mutating (INSERT/UPDATE/DELETE), contains volatile functions (NOW (), RANDOM
-()),
+**Cause:** Query is mutating (INSERT/UPDATE/DELETE), contains volatile functions (NOW (), RANDOM ()),
 or caching disabled **Solution:** Verify query is non-mutating SELECT, avoid volatile functions,
 confirm caching
 enabled, use `wrangler dev --remote` to test, and set `prepare=true` for postgres.js

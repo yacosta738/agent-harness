@@ -153,8 +153,8 @@ open picker and Up/Down still navigate items sequentially, regardless of rows an
 To add horizontal navigation that follows the grid, you can intercept `keydown` for the `Left` and
 `Right` arrow keys and route focus to the nearest option in the pressed direction (e.g. using
 `getBoundingClientRect()`).
-To determine the appropriate next/previous item, use DOM methods that operate on actual geometry
-(e.g. `getBoundingClientRect()`) rather than parsing CSS strings like `grid-template-columns` or
+To determine the appropriate next/previous item, use DOM methods that operate on actual geometry (e.g.
+`getBoundingClientRect()`) rather than parsing CSS strings like `grid-template-columns` or
 `grid-column`, which can be brittle and error-prone for complex grids, subgrid, RTL, and other
 layout scenarios.
 That said, do not unnecessarily overengineer; use what invariants you know are true about the layout

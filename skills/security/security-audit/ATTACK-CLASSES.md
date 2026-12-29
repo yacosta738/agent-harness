@@ -76,8 +76,7 @@ caches, search indexes, analytics).
 
 **Access control** (subagent_type: `general`)
 Verify that a caller cannot do something outside its authority. Go beyond checking whether
-permission checks exist — verify they check the *right* permission for the *right* resource via the
-*right* mechanism:
+permission checks exist — verify they check the *right* permission for the *right* resource via the *right* mechanism:
 
 - Is there a path to the same state change that checks a different (weaker) permission?
 - Can a field in the request body override what the permission system intended to restrict?
@@ -113,8 +112,8 @@ For each major workflow:
 - **State machine violations**: Can you skip steps? Go backwards? Reach an invalid state? What
   happens if you replay a completed flow? What about partial failure — if step 2 of 3 fails, is step
   1 rolled back?
-- **Race conditions with business impact**: Concurrent operations that produce invalid states
-  (double-spend, double-approve, lost updates). Focus on operations that check-then-act
+- **Race conditions with business impact**: Concurrent operations that produce invalid states (double-spend,
+  double-approve, lost updates). Focus on operations that check-then-act
   non-atomically.
 - **Numeric/quantity manipulation**: Negative values, zero values, overflow, precision loss, type
   coercion between string and number.

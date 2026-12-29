@@ -116,8 +116,8 @@ summary:where(:not([aria-disabled="true"])) {
 
 For non-exclusive accordions, a single button that expands or collapses every item can improve user
 experience.
-Give it `aria-expanded` and keep it in sync with the items, so screen readers announce the change
-(VoiceOver does not reliably announce a label change on its own).
+Give it `aria-expanded` and keep it in sync with the items, so screen readers announce the change (VoiceOver does not
+reliably announce a label change on its own).
 Mark it expanded only once every item is open; in a mixed state it reads "Expand all" and pressing
 it opens everything.
 
@@ -336,8 +336,7 @@ commands and `search-hidden-content` (via
 
 Baseline status for Mutually exclusive <details> elements: Newly available. It's been Baseline since
 2024-09-03.
-Supported by: Chrome 120 (Dec 2023), Edge 120 (Dec 2023), Firefox 130 (Sep 2024), and Safari 17.2
-(Dec 2023).
+Supported by: Chrome 120 (Dec 2023), Edge 120 (Dec 2023), Firefox 130 (Sep 2024), and Safari 17.2 (Dec 2023).
 
 In browsers that don't support `name` on `details`, several items stay open, which is still a
 working (non-exclusive) accordion.
@@ -362,8 +361,7 @@ if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
 ### Expand all and Collapse all
 
 Baseline status for Invoker commands: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2 (Dec 2025).
 
 If your Baseline target does not support invoker commands, the button does nothing. Feature-detect
 with `Object.hasOwn(HTMLButtonElement.prototype, "commandForElement")` and fall back to a `click`
@@ -373,16 +371,14 @@ listener that runs the same loop. See `custom-button-actions` (via
 ### Open and close animation
 
 Baseline status for ::details-content: Newly available. It's been Baseline since 2025-09-16.
-Supported by: Chrome 131 (Nov 2024), Edge 131 (Nov 2024), Firefox 143 (Sep 2025), and Safari 18.4
-(Mar 2025).
+Supported by: Chrome 131 (Nov 2024), Edge 131 (Nov 2024), Firefox 143 (Sep 2025), and Safari 18.4 (Mar 2025).
 
 Browser support for interpolate-size: Limited availability.
 Supported by: Chrome 129 (Sep 2024) and Edge 129 (Sep 2024).
 Unsupported in: Firefox and Safari.
 
 Baseline status for transition-behavior: Newly available. It's been Baseline since 2024-08-06.
-Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4 (Mar 2024).
 
 The animation is a progressive enhancement and needs no fallback. Without `interpolate-size`, items
 open and close instantly. Without `transition-behavior`, the content hides at the start of the

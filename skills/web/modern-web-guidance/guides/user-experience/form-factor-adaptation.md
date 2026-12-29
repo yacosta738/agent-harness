@@ -38,8 +38,8 @@ controls so extended hit areas do not overlap each other or reach past the edge 
 ### Let components respond to their container
 
 Use container queries instead of viewport-width media queries for component layout, so a component
-adapts wherever it is placed. Keep media queries for what a container can't know: the input device
-(such as `pointer: coarse` for touch screens) and user settings (such as `prefers-color-scheme`).
+adapts wherever it is placed. Keep media queries for what a container can't know: the input device (such as
+`pointer: coarse` for touch screens) and user settings (such as `prefers-color-scheme`).
 
 ```css
 .product-list {
@@ -95,8 +95,8 @@ html {
 
 ### Balance headings and prettify body text
 
-Apply `text-wrap: balance` to short headings (`h1, h2, h3`) and `text-wrap: pretty` to body text
-(`p, li`) to prevent typographic orphans. For full text-wrapping rules, see
+Apply `text-wrap: balance` to short headings (`h1, h2, h3`) and `text-wrap: pretty` to body text (`p, li`) to prevent
+typographic orphans. For full text-wrapping rules, see
 `improve-text-layout-and-legibility` (via
 `npx -y modern-web-guidance@latest retrieve "improve-text-layout-and-legibility"`). DO NOT apply
 either property to `*`: both incur layout overhead, and `balance` only helps short blocks of text.
@@ -150,8 +150,7 @@ body { overflow-wrap: break-word; }
 ### Text wrapping
 
 Baseline status for text-wrap: balance: Newly available. It's been Baseline since 2024-05-13.
-Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 121 (Dec 2023), and Safari 17.5
-(May 2024).
+Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 121 (Dec 2023), and Safari 17.5 (May 2024).
 
 Browser support for text-wrap: pretty: Limited availability.
 Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), and Safari 26 (Sep 2025).

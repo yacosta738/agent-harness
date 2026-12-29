@@ -22,8 +22,8 @@ This guide implements a fully styled horizontal progress bar with style customiz
 1. **Use a native `<progress>` element**: It provides built-in accessibility and platform-consistent
    behavior.
 2. Use `max` if a scale different from the default 0-1 scale is needed.
-3. For a specific progress value, set a `value` attribute. Omit `value` for an indeterminate state
-   (e.g. before more concrete feedback starts).
+3. For a specific progress value, set a `value` attribute. Omit `value` for an indeterminate state (e.g. before more
+   concrete feedback starts).
 4. Use `<label for="...">`, `aria-labelledby`, or `aria-label` to associate the progress element
    with a label.
 
@@ -73,8 +73,8 @@ progress {
 - MANDATORY: Do NOT group `-webkit-` and `-moz-` pseudo-elements in the same rule. The rule will be
   deemed invalid and will be ignored. `:is()` and `:where()` do not help here, as they don't support
   pseudo-elements.
-- Each browser-targeted pseudo-element should appear exactly once. State-specific customizations
-  (such as the indeterminate segment size and animation) should be routed through custom properties
+- Each browser-targeted pseudo-element should appear exactly once. State-specific customizations (such as the
+  indeterminate segment size and animation) should be routed through custom properties
   set on the `progress` element itself.
 - Optional: Transition `inline-size` on the fill so determinate value changes animate instead of
   jumping. Firefox sizes the fill in layout and ignores it, which is harmless.

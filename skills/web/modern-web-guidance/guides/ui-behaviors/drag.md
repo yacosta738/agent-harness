@@ -108,8 +108,8 @@ element:
 </button>
 ```
 
-Ensure the draggable element can also be moved or operated using a single pointer without dragging
-(for example, clicks or taps). What the UI for this looks like depends on the use case. A few
+Ensure the draggable element can also be moved or operated using a single pointer without dragging (for example, clicks
+or taps). What the UI for this looks like depends on the use case. A few
 examples:
 
 - Kanban boards: a "move to column" menu or buttons

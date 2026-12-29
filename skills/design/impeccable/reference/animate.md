@@ -119,8 +119,8 @@ interaction, and region:
 ```
 
 For keyboard or multi-step interactions pass `--steps <json-file>` instead of `--click`, such as
-`[{"click":"#toggle"},{"press":"Enter"}]`; steps are click, hover, press (navigation keys), and wait
-(milliseconds). Capture each entrance and exit separately: for an exit, `--setup <json-file>` runs
+`[{"click":"#toggle"},{"press":"Enter"}]`; steps are click, hover, press (navigation keys), and wait (milliseconds).
+Capture each entrance and exit separately: for an exit, `--setup <json-file>` runs
 the same kind of steps and lets them settle before the first frame, such as opening the panel whose
 close is under review. The fixed capture points are before, first animated, evenly spaced middle,
 last animated, and settled frames. Inspect each directory's frame PNGs, `filmstrip.png`, and

@@ -58,8 +58,8 @@ alarm()
 
 ### "Constructor Runs on Every Wake"
 
-**Problem:** Expensive init logic slows all requests **Cause:** Constructor runs on every wake
-(first request after eviction OR after hibernation)
+**Problem:** Expensive init logic slows all requests **Cause:** Constructor runs on every wake (first request after
+eviction OR after hibernation)
 **Solution:** Lazy initialization or cache in storage
 
 **Critical understanding:** Constructor runs in two scenarios:
@@ -93,13 +93,13 @@ getHeavyData()
 
 ### "Durable Object Overloaded (503 errors)"
 
-**Problem:** 503 errors under load **Cause:** Single DO exceeding ~1K req/s throughput limit
-**Solution:** Shard across multiple DOs (see [Patterns: Sharding](./patterns.md))
+**Problem:** 503 errors under load **Cause:** Single DO exceeding ~1K req/s throughput limit **Solution:** Shard across
+multiple DOs (see [Patterns: Sharding](./patterns.md))
 
 ### "Storage Quota Exceeded (Write failures)"
 
-**Problem:** Write operations failing **Cause:** DO storage exceeding 10GB limit or account quota
-**Solution:** Cleanup with alarms, use `deleteAll()` for old data, upgrade plan
+**Problem:** Write operations failing **Cause:** DO storage exceeding 10GB limit or account quota **Solution:** Cleanup
+with alarms, use `deleteAll()` for old data, upgrade plan
 
 ### "CPU Time Exceeded (Terminated)"
 
@@ -108,8 +108,8 @@ limit **Solution:** Increase `limits.cpu_ms` in wrangler.jsonc (max 300s) or chu
 
 ### "WebSockets Disconnect on Eviction"
 
-**Problem:** Connections drop unexpectedly **Cause:** DO evicted from memory without hibernation API
-**Solution:** Use WebSocket hibernation handlers + client reconnection logic
+**Problem:** Connections drop unexpectedly **Cause:** DO evicted from memory without hibernation API **Solution:** Use
+WebSocket hibernation handlers + client reconnection logic
 
 ### "Migration Failed (Deploy error)"
 

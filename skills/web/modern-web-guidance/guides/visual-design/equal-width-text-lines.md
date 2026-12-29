@@ -83,8 +83,7 @@ with each line's font-size.
 ### For `text-wrap: balance`
 
 Baseline status for text-wrap: balance: Newly available. It's been Baseline since 2024-05-13.
-Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 121 (Dec 2023), and Safari 17.5
-(May 2024).
+Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 121 (Dec 2023), and Safari 17.5 (May 2024).
 
 ### For `text-fit`
 

@@ -80,7 +80,7 @@ Read these references as needed:
 ## Notes
 
 - Apple documentation to use as primary references:
-  -
+    -
   `https://developer.apple.com/documentation/appintents/making-actions-and-content-discoverable-and-widely-available`
     - `https://developer.apple.com/documentation/appintents/creating-your-first-app-intent`
     -

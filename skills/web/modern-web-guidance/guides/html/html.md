@@ -417,8 +417,8 @@ modern web forms.
   validation, and autofill respectively — and reinforce each other.
 
 - **DON'T** use `autocomplete="off"` on credential, address, payment, or contact fields. Browsers
-  and password managers ignore it there by design. Use a specific token instead
-  (`autocomplete="email"`, `"street-address"`, `"cc-number"`, etc.).
+  and password managers ignore it there by design. Use a specific token instead (`autocomplete="email"`,
+  `"street-address"`, `"cc-number"`, etc.).
 - **DON'T** use `autocomplete="off"` unless handling highly sensitive tracking tokens (violates
   standard password manager overrides). Use standard inputs `type="email"`, `type="tel"`.
 

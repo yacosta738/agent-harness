@@ -24,8 +24,8 @@ Run comprehensive checks across 5 dimensions. Score each dimension 0-4 using the
 - **Reduce Motion ignored**: parallax and large slides with no crossfade alternative
 - **Contrast**: text failing contrast in either appearance, light or dark
 
-**Score 0-4**: 0=Screen reader unusable, 1=Major gaps (unlabeled controls, no scaling), 2=Partial
-(labels exist, order or scaling breaks), 3=Good (minor gaps), 4=Excellent (labeled, ordered, scales
+**Score 0-4**: 0=Screen reader unusable, 1=Major gaps (unlabeled controls, no scaling), 2=Partial (labels exist, order
+or scaling breaks), 3=Good (minor gaps), 4=Excellent (labeled, ordered, scales
 cleanly, Reduce Motion honored)
 
 ### 2. Performance
@@ -47,8 +47,8 @@ cleanly, Reduce Motion honored)
 
 **Check for**:
 
-- **Hard-coded colors**: raw hex instead of semantic system colors (iOS) / Material color roles
-  (Android) / design tokens
+- **Hard-coded colors**: raw hex instead of semantic system colors (iOS) / Material color roles (Android) / design
+  tokens
 - **Broken dark appearance**: missing dark variants, poor contrast in dark, quick inverts
 - **Dynamic Color** (Android 12+): no static fallback scheme, or ignored where it fits
 - **Off-platform materials**: hand-rolled visual materials where system materials or tonal elevation

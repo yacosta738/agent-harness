@@ -132,8 +132,8 @@ invoking the Signal API.
     * Always feature-detect Signal API methods before invoking them
       (`if (PublicKeyCredential.signalAllAcceptedCredentials)` and
       `if (PublicKeyCredential.signalCurrentUserDetails)`).
-    * All `userId` and credential ID parameters passed to Signal API methods
-      (`signalAllAcceptedCredentials`, `signalCurrentUserDetails`) MUST be **valid unpadded
+    * All `userId` and credential ID parameters passed to Signal API methods (`signalAllAcceptedCredentials`,
+      `signalCurrentUserDetails`) MUST be **valid unpadded
       Base64URL-encoded strings**. Validate `userId` and `allAcceptedCredentialIds` before calling
       the API so malformed IDs are skipped safely rather than throwing on load.
 * **Initiating Page Load Sync**:
@@ -244,8 +244,8 @@ window.addEventListener('DOMContentLoaded', loadManagementPanel);
 
 An AAGUID (Authenticator Attestation Globally Unique Identifier) is a 128-bit identifier that
 represents the model of the authenticator, not a specific instance. It is included in the
-authenticator data during passkey registration and can be used to determine which passkey provider
-(e.g. Google Password Manager, iCloud Keychain, 1Password) created a credential.
+authenticator data during passkey registration and can be used to determine which passkey provider (e.g. Google Password
+Manager, iCloud Keychain, 1Password) created a credential.
 
 AAGUID should only be used to help users with passkey management. It can be modified unless
 cryptographically attested, which platform passkeys currently don't support.
@@ -305,8 +305,7 @@ if (aaguid === '00000000-0000-0000-0000-000000000000') {
 
 Baseline status for the api.PublicKeyCredential.getClientCapabilities_static capability: Newly
 available. It's been Baseline since 2025-02-06.
-Supported by: Chrome 133 (Feb 2025), Edge 133 (Feb 2025), Firefox 135 (Feb 2025), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 133 (Feb 2025), Edge 133 (Feb 2025), Firefox 135 (Feb 2025), and Safari 17.4 (Mar 2024).
 
 Load `webauthn-polyfills` so `PublicKeyCredential.getClientCapabilities()` is available whenever
 `PublicKeyCredential` is supported:

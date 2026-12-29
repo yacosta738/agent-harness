@@ -68,8 +68,8 @@ license to add color elsewhere.
 
 ### Terminal skin (opt-in alternate)
 
-A self-contained palette for the terminal-window primitive
-(see [primitive-terminal.md](primitive-terminal.md)) — a CLI-chrome register for dev-tool posts and
+A self-contained palette for the terminal-window primitive (see [primitive-terminal.md](primitive-terminal.md)) — a
+CLI-chrome register for dev-tool posts and
 technical social cards. It does not replace the default skin above and isn't affected by onboarding;
 it's a second, fixed skin you opt into per-diagram.
 

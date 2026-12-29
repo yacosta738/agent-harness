@@ -37,8 +37,8 @@ Reading the numbers:
 | Effect, object or component module loaded, never mounted                              | 1 or 2                | 3 or more             |
 | Broken request, sideways overflow                                                     |                       | any                   |
 
-Sizes are KiB (1024 bytes). The 2.2x rule already covers a 2x screen; a photo that is also upscaled
-(natural under 0.75x shown) warns. "Never mounted" counts entry files only (`effect.js`,
+Sizes are KiB (1024 bytes). The 2.2x rule already covers a 2x screen; a photo that is also upscaled (natural under 0.75x
+shown) warns. "Never mounted" counts entry files only (`effect.js`,
 `object.js`, `component.js`, a ui `fragment.js`); shared helpers such as `photo-kit` never count. An
 object has no marker, so objects are judged by count: more object modules loaded than canvases or
 fallback hosts drawn.
@@ -65,8 +65,8 @@ rest, system.js outlines a failed visual in red, `shoot.mjs` names pictures stil
 - **Fonts.** At most four font files (`layout-v4.md` section 5; perf.mjs warns above four): preload
   the regular and the display weight, `font-display: swap`, request only used weights.
 - **Size images.** AVIF or WebP through `srcset` at 2x the shown width, never more (a full-bleed
-  hero 2880w at 1440, 780w at 390), the hero under 400 KiB and every other photograph under 250 KiB
-  (the check warns at 350 for one image), the page's images under 2,400 KiB at 1440 (the table's
+  hero 2880w at 1440, 780w at 390), the hero under 400 KiB and every other photograph under 250 KiB (the check warns at
+  350 for one image), the page's images under 2,400 KiB at 1440 (the table's
   FAIL; 1,200 warns), `width` and `height` (or an `aspect-ratio`) on every one and a `--g-alt` fill
   while it loads. Lazy and `decoding="async"` below the first screen, never lazy in it; the hero
   eager with `fetchpriority="high"`. A photo below the fold is an `<img>`, not a CSS background. A

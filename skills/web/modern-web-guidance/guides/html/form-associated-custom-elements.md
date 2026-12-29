@@ -1,7 +1,7 @@
 # Form-Associated Custom Elements
 
-Do not fall back to a hidden `<input>` to surface a custom control's value to a form. Use
-**Form-Associated Custom Elements** (FACE): with `formAssociated` and `ElementInternals`, the
+Do not fall back to a hidden `<input>` to surface a custom control's value to a form. Use **Form-Associated Custom
+Elements** (FACE): with `formAssociated` and `ElementInternals`, the
 element submits its own value, participates in validation, and reflects form state natively.
 
 ```javascript
@@ -78,9 +78,9 @@ Key points:
   attribute inside the callback prevents re-enabling when an ancestor `<fieldset>` is re-enabled,
   and the host already matches `:disabled` automatically.
 - Follow platform conventions for dispatched events and prefer the built-in `input` and `change`
-  events over custom ones. `input` fires when the value changes as a direct result of user action
-  (typing, dragging a slider); `change` fires once per stream of changes, when the user commits
-  (releasing the slider, blurring the field). Construct them with `InputEvent` and `Event`
+  events over custom ones. `input` fires when the value changes as a direct result of user action (typing, dragging a
+  slider); `change` fires once per stream of changes, when the user commits (releasing the slider, blurring the field).
+  Construct them with `InputEvent` and `Event`
   respectively.
 
 ## Accessibility considerations

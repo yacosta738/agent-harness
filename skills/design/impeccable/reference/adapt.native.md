@@ -49,8 +49,8 @@ Translate idioms; never transplant them:
 | Semantic system colors, materials         | Material color roles, tonal elevation          |
 | System push/sheet transitions             | Container transform, shared-axis, fade-through |
 
-Rebuild navigation and controls in the target's vocabulary; carry over the brand's expressive layer
-(palette intent, type accent, motion personality) through the target's theming system.
+Rebuild navigation and controls in the target's vocabulary; carry over the brand's expressive layer (palette intent,
+type accent, motion personality) through the target's theming system.
 
 ### Web → native (porting a website or web app)
 

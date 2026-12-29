@@ -52,8 +52,8 @@ result), never placeholder tiles. State colours (red for critical, amber for deg
 the world's palette only where they carry meaning, and a headline number that moves over time shows
 its recent history, with the onset marked when something changed.
 
-Comps two and three vary the product's organisation, never its world coverage: the navigation model
-(side rail, top bar, command-first), how the work areas divide the screen, which data leads, the
+Comps two and three vary the product's organisation, never its world coverage: the navigation model (side rail, top bar,
+command-first), how the work areas divide the screen, which data leads, the
 density, and where the signature move sits. Each must be recognisably different from the first at
 thumbnail size; a variant only its prompt can tell apart adds no choice. A variant that adds world
 material, texture, or ornament goes further in the wrong direction; on a working screen, more world

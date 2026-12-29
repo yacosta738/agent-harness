@@ -18,8 +18,8 @@ constraints that must be satisfied before any implementation attempt:
   Mismatches result in `SecurityError` exceptions on the client side. **DO NOT** derive `rpId` from
   `window.location.hostname` on the client (for example, when calling WebAuthn Signal API methods),
   because `window.location.hostname` will not match a parent-domain or related-origin RP ID
-  configured on the server; always read `rpId` from the server-provided WebAuthn options
-  (`publicKey.rp.id` or `publicKey.rpId`) or backend API responses.
+  configured on the server; always read `rpId` from the server-provided WebAuthn options (`publicKey.rp.id` or
+  `publicKey.rpId`) or backend API responses.
 
 ## 2. The AAGUID UX Caveat
 
@@ -40,8 +40,7 @@ vetted open source libraries per language instead of hand-rolling cryptography:
 
 * **JavaScript/TypeScript**: SimpleWebAuthn (github.com/MasterKale/SimpleWebAuthn)
 * **Python**: py_webauthn (github.com/duo-labs/py_webauthn)
-* **Java**: Java WebAuthn Server (github.com/Yubico/java-webauthn-server), WebAuthn4J
-  (github.com/webauthn4j/webauthn4j)
+* **Java**: Java WebAuthn Server (github.com/Yubico/java-webauthn-server), WebAuthn4J (github.com/webauthn4j/webauthn4j)
 * **.NET**: .NET library for FIDO2 (github.com/abergs/fido2-net-lib)
 * **Go**: WebAuthn Go Library (github.com/go-webauthn/webauthn)
 * **Ruby**: WebAuthn Ruby (github.com/cedarcode/webauthn-ruby)

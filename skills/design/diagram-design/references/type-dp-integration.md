@@ -438,8 +438,8 @@ realistic platform integration shows:
 - 4–6 consumer nodes
 - 1–3 footer nodes (identity, observability, backup, …)
 
-That's **14–20 nodes**. The complexity is the point — the diagram is making a claim about the
-*number of distinct integration surfaces*. Compressing them collapses the claim.
+That's **14–20 nodes**. The complexity is the point — the diagram is making a claim about the *number of distinct
+integration surfaces*. Compressing them collapses the claim.
 
 When this gets unwieldy:
 

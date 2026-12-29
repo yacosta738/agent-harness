@@ -62,8 +62,7 @@ asset exists, check path case-sensitivity, redeploy if needed
 
 ### "429 Too Many Requests on free tier"
 
-**Cause:** `run_worker_first` patterns invoke Worker for many requests, hitting free tier limits
-(100k req/day)
+**Cause:** `run_worker_first` patterns invoke Worker for many requests, hitting free tier limits (100k req/day)
 **Solution:** Use more selective patterns with negative exclusions, or upgrade to paid plan
 
 ### "Smart Placement increases latency"

@@ -10,8 +10,8 @@ Local Network Access splits access into two granular permissions and `Permission
 based on the IP address space lattice (`public` → `local` → `loopback`), enforcing checks **only**
 when a request crosses from a *less private* address space into a *more private* address space:
 
-- **`local-network`**: Required when connecting from a `public` origin to the `local` address space
-  (RFC 1918 private IPv4 ranges `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, link-local
+- **`local-network`**: Required when connecting from a `public` origin to the `local` address space (RFC 1918 private
+  IPv4 ranges `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, link-local
   `169.254.0.0/16` / `fe80::/10`, IPv6 Unique Local Addresses `fc00::/7`, and `.local` mDNS
   hostnames).
 - **`loopback-network`**: Required when connecting from a `public` or `local` origin to the
@@ -25,8 +25,8 @@ the `--ip-address-space-overrides=127.0.0.1:8080=public,[::1]:8080=public` Chrom
 manually toggle **Local network** and **Loopback network** between `Ask`, `Allow`, and `Block` in
 browser **Site settings**.
 
-**MANDATORY:** Serve any web application that initiates local or loopback network requests from a
-**Secure Context (`https://`)**. Local Network Access permissions are denied automatically in
+**MANDATORY:** Serve any web application that initiates local or loopback network requests from a **Secure Context (
+`https://`)**. Local Network Access permissions are denied automatically in
 insecure (`http://`) top-level contexts.
 
 **DO NOT** rely on deprecated Private Network Access (PNA) preflight headers

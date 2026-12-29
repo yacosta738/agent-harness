@@ -104,8 +104,8 @@ function moveToRootTrigger(from, direction) {
 ```
 
 4. **Hover switches open menus.** On `pointerenter` of a top-level trigger while another top-level
-   menu is open: hide it, focus the hovered trigger without a ring
-   (`focus({ focusVisible: false })`), and preview on focus previews it. Nothing open: do nothing.
+   menu is open: hide it, focus the hovered trigger without a ring (`focus({ focusVisible: false })`), and preview on
+   focus previews it. Nothing open: do nothing.
    Keep `:hover` on top-level triggers: with nothing open it is plain button feedback, with a menu
    open the hover switches menus and focus follows.
 5. **Entering from a trigger.** `ArrowDown` on a previewed trigger focuses the first item; on a
@@ -201,8 +201,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 
@@ -287,8 +287,7 @@ from script when it fails:
   positioning are unaffected.
 
 Baseline status for ToggleEvent source: Newly available. It's been Baseline since 2026-05-11.
-Supported by: Chrome 140 (Sep 2025), Edge 140 (Sep 2025), Firefox 145 (Nov 2025), and Safari 26.5
-(May 2026).
+Supported by: Chrome 140 (Sep 2025), Edge 140 (Sep 2025), Firefox 145 (Nov 2025), and Safari 26.5 (May 2026).
 
 If targeting earlier implementations where `showPopover({ source })` does not establish an implicit
 anchor (no `source` on `ToggleEvent.prototype`), give each trigger a unique `anchor-name` and each
@@ -297,8 +296,7 @@ menu a matching `position-anchor` from script, instead of writing per-menu CSS r
 ### Fallbacks & browser support for Invoker commands
 
 Baseline status for Invoker commands: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2 (Dec 2025).
 
 Without invokers, `command="toggle-popover"` does nothing. Use `popovertarget` instead, which has
 longer support and is supported by the popover polyfill.
@@ -310,8 +308,7 @@ longer support and is supported by the popover polyfill.
 ### Fallbacks & browser support for `:has()`
 
 Baseline status for :has(): Widely available. It's been Baseline since 2023-12-19.
-Supported by: Chrome 105 (Sep 2022), Edge 105 (Sep 2022), Firefox 121 (Dec 2023), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 105 (Sep 2022), Edge 105 (Sep 2022), Firefox 121 (Dec 2023), and Safari 15.4 (Mar 2022).
 
 If targeting browsers without `:has()`, add a class to each menu popover instead of selecting
 `[popover]:has(> [focusgroup~="menu"])`.
@@ -319,8 +316,7 @@ If targeting browsers without `:has()`, add a class to each menu popover instead
 ### Fallbacks & browser support for `sign()`
 
 Baseline status for abs() and sign(): Newly available. It's been Baseline since 2025-06-26.
-Supported by: Chrome 138 (Jun 2025), Edge 138 (Jun 2025), Firefox 118 (Sep 2023), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 138 (Jun 2025), Edge 138 (Jun 2025), Firefox 118 (Sep 2023), and Safari 15.4 (Mar 2022).
 
 If your Baseline target lacks `sign()`, skip `--bridge-side` and pick the edge and the apex nudge
 with `clamp()`: a large multiplier pushes `--pointer-x` past either bound, so the result is one end

@@ -146,8 +146,8 @@ plain HTML folder) with no CSP, the boot writes the one-line config itself and r
 on.
 
 If output is `{ ok: false, error: "config_invalid", message, path }`, the config at `path` exists
-but `message` names what is wrong with it: repair that field in the existing file
-([live-setup.md](live-setup.md) describes each field), keep every other field as it is, and boot
+but `message` names what is wrong with it: repair that field in the existing file ([live-setup.md](live-setup.md)
+describes each field), keep every other field as it is, and boot
 again. Never replace the file with the common-case config below.
 
 If output is `{ ok: false, error: "config_missing", path }`, the boot could not decide alone. A
@@ -202,8 +202,8 @@ discovery calls.
   --element-id "ANCHOR_ID" --classes "class1,class2" --tag "section" --text "ANCHOR_TEXT"
 ```
 
-`--position` ← `event.insert.position`; anchor flags map exactly like wrap's. The scaffold has
-**no** `data-impeccable-variant="original"`; variants are net-new HTML+CSS at `insertLine`. On
+`--position` ← `event.insert.position`; anchor flags map exactly like wrap's. The scaffold has **no**
+`data-impeccable-variant="original"`; variants are net-new HTML+CSS at `insertLine`. On
 source-preview targets the scaffold carries `sourceWritten: false` with `wrapperBlock`: splice
 variants into `wrapperBlock` at the marker and replace `[replaceStartLine, replaceEndLine]` with the
 spliced block in ONE edit, exactly as the wrap section describes; when
@@ -239,8 +239,8 @@ treat it as the successful output and skip the command. `event.scaffoldAttempted
 `scaffoldError` means preflight could not finish; use the command below.
 
 **On source-preview targets `event.scaffold` carries `sourceWritten: false`.** The helper did NOT
-write the wrapper; it hands you `scaffold.wrapperBlock` plus the picked element's source range
-(`replaceStartLine`, `replaceEndLine`, 1-indexed). Write the wrapper **and** all variants in ONE
+write the wrapper; it hands you `scaffold.wrapperBlock` plus the picked element's source range (`replaceStartLine`,
+`replaceEndLine`, 1-indexed). Write the wrapper **and** all variants in ONE
 edit: splice your variants into `wrapperBlock` at the "Variants: insert below this line" marker,
 then replace lines `[replaceStartLine, replaceEndLine]` with the result. A separate scaffold write
 reloads the framework before your variant write lands and strands the browser at 0/N.
@@ -348,12 +348,11 @@ must read as the same brand side by side. Absence of DESIGN.md is never an excus
 
 #### Phase B: Pick mode (default vs departure)
 
-**Default** preserves the identity and varies expression within it; right for ~90% of sessions.
-**Departure** rejects the identity; trigger ONLY on the user's explicit ask in the current request
+**Default** preserves the identity and varies expression within it; right for ~90% of sessions. **Departure** rejects
+the identity; trigger ONLY on the user's explicit ask in the current request
 or prompt ("redesign this", "rebuild from scratch", "something completely different"); a stale
 critique or old note is not authorization. Unsure means default: wrong-default costs "three on-brand
-variants with similar feel" (recoverable), wrong-departure costs three off-brand variants
-(unrecoverable).
+variants with similar feel" (recoverable), wrong-departure costs three off-brand variants (unrecoverable).
 
 #### Phase C: Plan three variants
 
@@ -545,8 +544,8 @@ wipe it.
    `<!-- impeccable-variants-start ID --><div data-impeccable-variants="ID" data-impeccable-variant-count="3" style="display: contents"><div data-impeccable-variant="original">THE ELEMENT, UNCHANGED</div><!-- Variants: insert below this line --></div><!-- impeccable-variants-end ID -->`.
    Insert your variant divs after the marker, then `--reply EVENT_ID done --file <served file>`. Put
    the start marker and the end marker each on a line of its own: accept replaces whole lines from
-   marker to marker, so a marker that shares its line with other markup takes that markup with it
-   (in a one-line or minified file, break the line around the element first). Never drop the
+   marker to marker, so a marker that shares its line with other markup takes that markup with it (in a one-line or
+   minified file, break the line around the element first). Never drop the
    original slot: discard restores the element from it and refuses a wrapper without one. This edit
    is temporary; a regen wiping it is fine.
 3. **On accept, write to true source** (accept refuses generated files, so `_acceptResult.handled`

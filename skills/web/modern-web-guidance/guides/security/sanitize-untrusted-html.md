@@ -85,8 +85,8 @@ Browser support for Sanitizer API: Limited availability.
 Supported by: Chrome 146 (Mar 2026), Edge 146 (Mar 2026), and Firefox 148 (Feb 2026).
 Unsupported in: Safari.
 
-If the native Sanitizer API is not available in your target browsers, load a library like
-**DOMPurify** only when native support is missing, to avoid shipping it to browsers that don't need
+If the native Sanitizer API is not available in your target browsers, load a library like **DOMPurify** only when native
+support is missing, to avoid shipping it to browsers that don't need
 it. Use `in` checks for feature detection so the check itself works in older browsers.
 
 ```javascript

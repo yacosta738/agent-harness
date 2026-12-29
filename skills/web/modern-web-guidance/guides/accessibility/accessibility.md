@@ -75,8 +75,8 @@ Contents:
   that is tangentially related to the main content, and the `<footer>` element as a container for
   information about the related content, such as the author, copyright information, and links to
   related documents. (1.3.1 Info and Relationships (Level A))
-- **Use one `<main>` landmark per page:** Avoid using multiple `<main>` elements on a single page.
-  (1.3.1 Info and Relationships (Level A))
+- **Use one `<main>` landmark per page:** Avoid using multiple `<main>` elements on a single page. (1.3.1 Info and
+  Relationships (Level A))
 - **Provide distinguishable accessible names for navigation regions:** If a page contains multiple
   `<nav>` elements, apply the `aria-label` attribute to each element and set its value to a
   distinguishable accessible name for the region. For example: `<nav aria-label="Primary">`,
@@ -132,8 +132,8 @@ Contents:
   to identify individual rows in the table, and the `<th>` and `<td>` elements to identify header
   and data cells respectively. (1.3.1 Info and Relationships (Level A))
 - **Do use the `scope` attribute on `<th>` elements:** The `scope` attribute indicates whether the
-  `<th>` element represents a row header (`<th scope="row">`) or a column header
-  (`<th scope="col">`). (1.3.1 Info and Relationships (Level A))
+  `<th>` element represents a row header (`<th scope="row">`) or a column header (`<th scope="col">`). (1.3.1 Info and
+  Relationships (Level A))
 - **Mandatory - Don't use tables for layout:** Screen readers will announce redundant information
   about the layout, which may be confusing for screen reader users, while the use of tabular markup
   has an impact on the reading and keyboard focus order of content. Use CSS Grid/Flexbox for visual
@@ -253,8 +253,8 @@ Contents:
   also prevent activation (such as pointer clicks and keyboard triggers) in JavaScript. (4.1.2 Name,
   Role, Value (Level A))
 - **Mandatory - Don't hide interactive elements from screen readers:** Do not apply
-  `aria-hidden="true"` to interactive elements that receive focus, or to their parent elements.
-  (4.1.2 Name, Role, Value (Level A))
+  `aria-hidden="true"` to interactive elements that receive focus, or to their parent elements. (4.1.2 Name, Role, Value
+  (Level A))
 - **Mandatory - Don't suppress the roles of interactive elements:** Applying `role="presentation"`
   or `role="none"` to an interactive element strips its semantics. The element will still be exposed
   to assistive technologies and announced by screen readers, but its role and any state information
@@ -285,8 +285,7 @@ accessible description. Names are short and identify the element; descriptions a
 - **Prefer `aria-labelledby` over `aria-label` when a visible label exists:** This avoids
   duplication, improves maintainability, and translates better. (Best Practice)
 - **Don't use `title` as a naming mechanism:** The value of this attribute is only displayed on
-  mouse hover, and cannot be displayed or otherwise accessed using the keyboard in any browser.
-  (Best Practice)
+  mouse hover, and cannot be displayed or otherwise accessed using the keyboard in any browser. (Best Practice)
     - **Caveat:** `<iframe>` is an exception, as the `title` attribute is the standard way of
       providing an accessible name for this element.
 - **Don't use `placeholder` as a naming mechanism:** While the value of this attribute is initially
@@ -297,8 +296,7 @@ accessible description. Names are short and identify the element; descriptions a
 - **Don't put `aria-label`/`aria-labelledby` on elements that shouldn't be named:** Examples include
   plain `<div>`, `<span>`, and other custom elements without a role. These attributes are only
   intended for providing accessible names for elements that have explicit or implicit widget (for
-  example, button, link, and tab), landmark, image, or iframe roles. (1.3.1 Info and Relationships
-  (Level A))
+  example, button, link, and tab), landmark, image, or iframe roles. (1.3.1 Info and Relationships (Level A))
     - **Caveat:** Custom elements may have an implicit role set via `ElementInternals`, so the
       absence of a `role` attribute isn't conclusive.
 
@@ -365,8 +363,7 @@ accessible description. Names are short and identify the element; descriptions a
 ### Descriptions
 
 - **Identify instructions, error messages, and any other important information explicitly related to
-  a control as a description:** Examples of descriptions include: (1.3.1 Info and Relationships
-  (Level A))
+  a control as a description:** Examples of descriptions include: (1.3.1 Info and Relationships (Level A))
     - A list of password requirements when creating an account
     - An error message related to a field in a previously submitted form
     - Additional instructions, such as "You must agree to the terms and conditions before you can
@@ -441,12 +438,11 @@ the page doesn't shift.
 - **Do declare changes in the page's human language:** If there is a language change on the page,
   apply the `lang` attribute to the parent/container element for the affected content, and set the
   value of this attribute to the shortcode for the language of the affected content. For example:
-  `<p>In Germany, you may be greeted by someone saying <span lang="de">Guten Morgen</span>.</p>`.
-  (3.1.2 Language of Parts (Level AA))
+  `<p>In Germany, you may be greeted by someone saying <span lang="de">Guten Morgen</span>.</p>`. (3.1.2 Language of
+  Parts (Level AA))
 - **Don't set the value of the `lang` attribute to a value that doesn't match the human language of
   the content:** This causes screen readers and other text-to-speech software to announce the
-  content in a non-understandable manner. (3.1.1 Language of Page (Level A), 3.1.2 Language of Parts
-  (Level AA))
+  content in a non-understandable manner. (3.1.1 Language of Page (Level A), 3.1.2 Language of Parts (Level AA))
 
 ### Titles
 
@@ -465,8 +461,7 @@ the page doesn't shift.
   browser tab, so pages are distinguishable when users have multiple tabs open, and are typically
   announced by screen readers when the page is opened. (2.4.2 Page Titled (Level A))
 - **Avoid using the same title for multiple pages, or using ambiguous page titles:** In such cases,
-  pages are indistinguishable without reviewing the actual page content itself. (2.4.2 Page Titled
-  (Level A))
+  pages are indistinguishable without reviewing the actual page content itself. (2.4.2 Page Titled (Level A))
 
 ### Iframes
 
@@ -510,23 +505,22 @@ the page doesn't shift.
   dialog box. (2.4.3 Focus Order (Level A))
 - **Don't apply `tabindex="0"` to interactive elements that are already focusable by default:**
   Native elements like the `<button>`, `<a>` (only with the associated `href` attribute), and
-  `<input>` elements are already keyboard focusable, and therefore do not require `tabindex="0"`.
-  (2.4.3 Focus Order (Level A))
-- **Don't apply `tabindex="0"` to static, non-interactive, and hidden elements:** Only elements that
-  (when activated) perform a specific action should be included in a page's tab order. Static,
+  `<input>` elements are already keyboard focusable, and therefore do not require `tabindex="0"`. (2.4.3 Focus Order
+  (Level A))
+- **Don't apply `tabindex="0"` to static, non-interactive, and hidden elements:** Only elements that (when activated)
+  perform a specific action should be included in a page's tab order. Static,
   non-interactive, and hidden elements (whether hidden temporarily or permanently) must not be
   focusable. (2.4.3 Focus Order (Level A))
 - **Mandatory - Don't use positive `tabindex` values:** Never apply `tabindex="1"` (or any value >
-    0) to elements, as doing so imposes a tab order on the page that bears no resemblance to the
-       intended or expected tab order. (2.4.3 Focus Order (Level A))
+  0) to elements, as doing so imposes a tab order on the page that bears no resemblance to the
+  intended or expected tab order. (2.4.3 Focus Order (Level A))
 
 ### Keyboard handlers
 
 - **Attach <kbd>Enter</kbd>/<kbd>Space</kbd> handlers for custom simulated interactive elements:**
   When implementing a custom keyboard handler for button-like elements, <kbd>Enter</kbd> should be a
   `keydown` handler and <kbd>Space</kbd> should be a `keyup` handler (matching native `<button>`
-  behavior where <kbd>Enter</kbd> repeats and <kbd>Space</kbd> triggers on release). (2.1.1 Keyboard
-  (Level A))
+  behavior where <kbd>Enter</kbd> repeats and <kbd>Space</kbd> triggers on release). (2.1.1 Keyboard (Level A))
 - **Don't attach keyboard handlers to native interactive elements:** Native elements such as the
   `<button>`, `<input>`, and `<a>` (with the required `href` attribute) elements already support
   the <kbd>Enter</kbd> and (except for the `<a>` element) the <kbd>Space</kbd> keys by default, so
@@ -595,14 +589,12 @@ function toggleWidgetState() {
 
 - **Do size interactive elements to have a target of at least 24x24 CSS pixels:** Enforce the target
   size of elements using `min-block-size` / `min-inline-size` or through padding rather than
-  `width` / `height` so that content grows the target but not shrink it. (2.5.8 Target Size
-  (Minimum) (Level AA))
+  `width` / `height` so that content grows the target but not shrink it. (2.5.8 Target Size (Minimum) (Level AA))
     - **Caveat:** Interactive elements _may_ have a target of less than 24x24 CSS pixels _as long
       as_ they are positioned in such a way that if a 24 CSS pixel diameter circle is centered on
       the bounding box of each element, the circles do not intersect nearby targets or circles for
       other targets that are less than 24x24 CSS pixels.
-- **Bump targets up on coarse pointers:** `@media (pointer: coarse) { … }`. (2.5.8 Target Size
-  (Minimum) (Level AA))
+- **Bump targets up on coarse pointers:** `@media (pointer: coarse) { … }`. (2.5.8 Target Size (Minimum) (Level AA))
 - **Don't use `touch-action: none;` for custom gestures:** This disables page scrolling through the
   element. Scope to the axis you actually need - `pan-y` for horizontal swipes (the page still
   scrolls vertically), and `pan-x` for vertical swipes. Reserve `none` for elements where no native
@@ -616,11 +608,10 @@ function toggleWidgetState() {
   the value of this attribute for people who use screen readers. (1.1.1 Non-text Content (Level A))
 - **Do provide informative visual descriptions:** Describe the purpose of the image (for example,
   "Search", not "Magnifying glass"). (1.1.1 Non-text Content (Level A))
-- **Do apply `alt=""` to decorative visuals:** This prevents screen readers from announcing them.
-  (1.1.1 Non-text Content (Level A))
+- **Do apply `alt=""` to decorative visuals:** This prevents screen readers from announcing them. (1.1.1 Non-text
+  Content (Level A))
 - **Don't use clichéd prefixes:** Avoid terms like "Image of…" and "Picture of…". (Best Practice)
-- **Don't use underscores in filenames:** Use dashes if the filename might be announced as fallback.
-  (Best Practice)
+- **Don't use underscores in filenames:** Use dashes if the filename might be announced as fallback. (Best Practice)
 
 #### Code Example: Providing a text description for `<img>` elements
 
@@ -706,15 +697,15 @@ function toggleWidgetState() {
 - **Mandatory - Provide synchronous captions for videos:** Supply WebVTT captions for audio tracks
   within video content. The captions should be verbatim and synchronous with the audio track, and
   include all of the dialogue as well as meaningful non-speech content such as sound effects and
-  other important information conveyed within the soundtrack (for example, "Ominous music plays").
-  (1.2.2 Captions (Prerecorded) (Level A))
+  other important information conveyed within the soundtrack (for example, "Ominous music plays"). (1.2.2 Captions
+  (Prerecorded) (Level A))
     - **Caveat:** Captions are not required if the video is a decorative alternative for text that
       is already present and is clearly identified as such.
 - **Do provide an audio description for videos:** Include an additional audio track within the video
   that augments the visual content displayed on-screen. The audio description should convey
   information about the scene that is not described or spoken in the main audio track, and should be
-  conveyed during existing pauses in the dialogue. (1.2.3 Audio Description or Media Alternative
-  (Prerecorded) (Level A), 1.2.5 Audio Description (Prerecorded) (Level AA))
+  conveyed during existing pauses in the dialogue. (1.2.3 Audio Description or Media Alternative (Prerecorded) (Level
+  A), 1.2.5 Audio Description (Prerecorded) (Level AA))
 
 #### Code Example: Video and audio content with captions and transcript
 
@@ -740,8 +731,8 @@ function toggleWidgetState() {
 - **Alt text for CSS generated content:** Use the alternative text argument of `content` (e.g.
   `content: url(icon.svg) / "Save";`) and keep meaningful text in the DOM. See
   `accessible-generated-content` (via
-  `npx -y modern-web-guidance@latest retrieve "accessible-generated-content"`) for more details.
-  (1.1.1 Non-text Content (Level A))
+  `npx -y modern-web-guidance@latest retrieve "accessible-generated-content"`) for more details. (1.1.1 Non-text Content
+  (Level A))
 
 ### Content Visibility Decision Matrix
 
@@ -837,16 +828,15 @@ attention or prevent safe continuation (e.g., data loss, session timeouts, or ne
 - **Debounce frequently-changing regions:** If a region can update many times per second (e.g. a
   combobox's result count as the user types), debounce so users aren't spammed. (Best Practice)
 - **Delay slightly when other announcements may collide:** When the user is typing or focus is being
-  managed, a small delay before announcing keeps live-region updates from overlapping other speech.
-  (Best Practice)
+  managed, a small delay before announcing keeps live-region updates from overlapping other speech. (Best Practice)
 - **Don't add live-region updates to inert DOM:** When dialogs open or sections become `inert`,
   queued or debounced messages will be unannounced — or announced from DOM the user can't reach.
   Coordinate live-region updates with dialog/inert state changes. (4.1.3 Status Messages (Level AA))
 
 ## 9. Color
 
-See `color` (via `npx -y modern-web-guidance@latest retrieve "color"`) for accessible color
-(contrast requirements, light and dark color schemes, Forced Colors Mode, etc).
+See `color` (via `npx -y modern-web-guidance@latest retrieve "color"`) for accessible color (contrast requirements,
+light and dark color schemes, Forced Colors Mode, etc).
 
 ## 10. Typography
 
@@ -902,11 +892,11 @@ maintain.
   non-modal overlays, framework constraints, or layouts where `<dialog>`'s top-layer/positioning
   behavior conflicts with the design), apply `inert` to outside content to ensure it cannot be
   interacted with by keyboard, pointer, or assistive technology. This requires structuring elements
-  in such a way that the custom overlay is not a descendant of the element with `inert` set on it.
-  (1.3.2 Meaningful Sequence (Level A), 2.4.3 Focus Order (Level A))
+  in such a way that the custom overlay is not a descendant of the element with `inert` set on it. (1.3.2 Meaningful
+  Sequence (Level A), 2.4.3 Focus Order (Level A))
 - **Apply `role="dialog"` to the custom overlay:** When applied to the element used as the container
-  for the custom overlay, it ensures that it is exposed as a dialog box to assistive technologies.
-  (4.1.2 Name, Role, Value (Level A))
+  for the custom overlay, it ensures that it is exposed as a dialog box to assistive technologies. (4.1.2 Name, Role,
+  Value (Level A))
 - **Move focus to the overlay:** Ensure keyboard and screen reader focus moves to the container for
   the overlay so that people using a screen reader and people using the keyboard alone can start
   navigating its contents. Don't leave focus in outside content. (1.3.2 Meaningful Sequence (Level

@@ -25,8 +25,7 @@ or check source file integrity
 
 ### "ERR_DURATION_TOO_SHORT"
 
-**Cause:** Video must be at least 0.1 seconds long **Solution:** Ensure video has valid duration
-(not a single frame)
+**Cause:** Video must be at least 0.1 seconds long **Solution:** Ensure video has valid duration (not a single frame)
 
 ## Troubleshooting
 

@@ -12,8 +12,8 @@ natively.
 
 > [!NOTE]
 > This guide demonstrates anchor-positioning and popover mechanics — it does not prescribe a
-specific accessible UI pattern. The trigger and panel below are shown as a plain
-**button-revealing-a-button-group**. If you need a true ARIA menu (`role="menu"` with arrow-key
+specific accessible UI pattern. The trigger and panel below are shown as a plain **button-revealing-a-button-group**. If
+you need a true ARIA menu (`role="menu"` with arrow-key
 navigation), a combobox, a disclosure widget, or any other named pattern, layer that pattern's full
 semantics and keyboard contract on top of the positioning techniques shown here.
 
@@ -101,8 +101,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 
@@ -196,8 +196,8 @@ Without a bundler, import from a CDN inside a `<script type="module">`:
 **Polyfill caveats:**
 
 - **No implicit anchors:** The polyfill does not support implicit anchor associations (such as those
-  created by `popovertarget`, `commandfor`, `interestfor`, or `showPopover({ source })`). You
-  **MUST** set a unique explicit `anchor-name` on each trigger and a matching `position-anchor` on
+  created by `popovertarget`, `commandfor`, `interestfor`, or `showPopover({ source })`). You **MUST** set a unique
+  explicit `anchor-name` on each trigger and a matching `position-anchor` on
   the positioned element.
 - **No `position-area` with `position-try-fallbacks`:** `position-area` with
   `position-try-fallbacks` is not supported by the polyfill. When using the polyfill on elements

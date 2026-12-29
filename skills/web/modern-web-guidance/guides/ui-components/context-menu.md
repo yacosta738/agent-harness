@@ -166,8 +166,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 
@@ -221,8 +221,7 @@ To prevent popovers from showing before the polyfill loads, hide them with CSS:
 ### Fallback for Invoker Commands
 
 Baseline status for Invoker commands: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2 (Dec 2025).
 
 If your Baseline target does not support Invoker Commands, use `popovertarget`.
 
@@ -279,8 +278,7 @@ buttonTrigger.addEventListener("click", (event) => {
 ```
 
 Baseline status for ToggleEvent source: Newly available. It's been Baseline since 2026-05-11.
-Supported by: Chrome 140 (Sep 2025), Edge 140 (Sep 2025), Firefox 145 (Nov 2025), and Safari 26.5
-(May 2026).
+Supported by: Chrome 140 (Sep 2025), Edge 140 (Sep 2025), Firefox 145 (Nov 2025), and Safari 26.5 (May 2026).
 
 To differentiate the position based on trigger when `ToggleEvent` source is not available, but
 anchor positioning is, set the `position-area` in each of the triggers.

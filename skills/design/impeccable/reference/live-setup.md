@@ -16,10 +16,10 @@ Create the file at the `path` the boot reported (default `.impeccable/live/confi
 }
 ```
 
-`files` is the inject target: **the HTML files the browser actually loads**, not necessarily source
-(tracked vs generated does not matter here; wrap has its own generated-file guard). Entries are
-literal paths or globs. `exclude` (optional) skips files a `files` glob would otherwise include
-(email templates, demo fixtures). `cspChecked` records that the CSP step below has run; absent on
+`files` is the inject target: **the HTML files the browser actually loads**, not necessarily source (tracked vs
+generated does not matter here; wrap has its own generated-file guard). Entries are
+literal paths or globs. `exclude` (optional) skips files a `files` glob would otherwise include (email templates, demo
+fixtures). `cspChecked` records that the CSP step below has run; absent on
 first setup.
 
 **Hard-excluded paths (cannot be overridden):** `**/node_modules/**` and `**/.git/**`; injecting
@@ -130,8 +130,8 @@ Idempotency: if `__impeccableLiveDev` already exists in the file, the patch is a
 
 ### append-string
 
-Two-point patch: declare a dev-only string, interpolate it into the CSP value at both directives
-(leading space so it concatenates cleanly; convert literals to template strings as part of the
+Two-point patch: declare a dev-only string, interpolate it into the CSP value at both directives (leading space so it
+concatenates cleanly; convert literals to template strings as part of the
 edit):
 
 ```ts

@@ -56,8 +56,8 @@ if (capabilities.conditionalCreate) {
 
 ### 5. Server-Side User Presence Verification
 
-* The server-side verification endpoint MUST relax the User Presence (UP) requirement
-  (`requireUserPresence: false`) **ONLY** when verifying credentials produced by a
+* The server-side verification endpoint MUST relax the User Presence (UP) requirement (`requireUserPresence: false`)
+  **ONLY** when verifying credentials produced by a
   conditional-create trigger. Strict presence verification must remain active for standard explicit
   creations.
 
@@ -137,8 +137,7 @@ async function triggerConditionalCreate(loginAbortController) {
 
 Baseline status for the api.PublicKeyCredential.getClientCapabilities_static capability: Newly
 available. It's been Baseline since 2025-02-06.
-Supported by: Chrome 133 (Feb 2025), Edge 133 (Feb 2025), Firefox 135 (Feb 2025), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 133 (Feb 2025), Edge 133 (Feb 2025), Firefox 135 (Feb 2025), and Safari 17.4 (Mar 2024).
 
 Load `webauthn-polyfills` so `PublicKeyCredential.getClientCapabilities()` is available whenever
 `PublicKeyCredential` is supported:
@@ -170,8 +169,7 @@ managers in sync with the server credential state.
 
 Baseline status for the api.PublicKeyCredential.parseCreationOptionsFromJSON_static capability:
 Newly available. It's been Baseline since 2025-03-31.
-Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 119 (Oct 2023), and Safari 18.4
-(Mar 2025).
+Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 119 (Oct 2023), and Safari 18.4 (Mar 2025).
 
 Load `webauthn-polyfills` so `PublicKeyCredential.parseCreationOptionsFromJSON()` and
 `PublicKeyCredential.prototype.toJSON()` are available whenever `PublicKeyCredential` is supported:

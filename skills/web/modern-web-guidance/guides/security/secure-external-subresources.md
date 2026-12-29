@@ -23,16 +23,16 @@ bytes match the cryptographic hash declared by your application.
   `sha384-` (recommended default), `sha512-`, or `sha256-`.
 - **Pin external subresources to immutable, versioned URLs**: Always reference third-party assets
   using immutable, version-pinned or content-addressed URLs (such as
-  `https://cdn.example.com/ui@2.4.0/app.min.js`) rather than mutable floating URLs
-  (`latest/app.min.js`), which expose your site to silent supply-chain changes and break SRI as soon
-  as the remote file updates. If you must load a mutable third-party script that updates in place
-  (such as a vendor analytics tag), omit `integrity` on that URL and restrict it with Content
+  `https://cdn.example.com/ui@2.4.0/app.min.js`) rather than mutable floating URLs (`latest/app.min.js`), which expose
+  your site to silent supply-chain changes and break SRI as soon
+  as the remote file updates. If you must load a mutable third-party script that updates in place (such as a vendor
+  analytics tag), omit `integrity` on that URL and restrict it with Content
   Security Policy (`strict-dynamic` / nonces) or iframe sandboxing instead.
 - **Space-separate multiple digests when an endpoint may serve multiple valid payloads**: All
   browsers that support SRI implement `sha256-`, `sha384-`, and `sha512-`. If a URL may legitimately
   return one of several known-good payloads (such as during an A/B test, staged CDN rollout, or
-  content-negotiated build), list multiple digests of the same algorithm separated by whitespace
-  (for example, `integrity="sha384-variantA... sha384-variantB..."`). The browser accepts the
+  content-negotiated build), list multiple digests of the same algorithm separated by whitespace (for example,
+  `integrity="sha384-variantA... sha384-variantB..."`). The browser accepts the
   response if it matches *any* listed digest of the strongest algorithm present.
 - **Serve cross-origin subresources with CORS headers**: Browsers can only verify the integrity of a
   cross-origin response when it is CORS-readable (`Access-Control-Allow-Origin: *` for anonymous
@@ -71,10 +71,10 @@ together:
 - **`integrity="sha384-..."`**: Blocks execution or application of the resource if the response
   bytes do not match the expected digest (for a blocked `<link rel="stylesheet">`,
   `linkElement.sheet` remains `null` and an `error` event fires).
-- **`crossorigin="anonymous"`** (recommended default for public CDN assets) or
-  **`crossorigin="use-credentials"`**: Required whenever `integrity` is set on a cross-origin
-  resource. Omitting `crossorigin` causes the browser to fetch the resource in `no-cors` mode
-  (producing an opaque response that cannot be hash-verified) and block the resource.
+- **`crossorigin="anonymous"`** (recommended default for public CDN assets) or **`crossorigin="use-credentials"`**:
+  Required whenever `integrity` is set on a cross-origin
+  resource. Omitting `crossorigin` causes the browser to fetch the resource in `no-cors` mode (producing an opaque
+  response that cannot be hash-verified) and block the resource.
 - **`referrerpolicy="no-referrer"`** (recommended default for third-party CDNs) or
   **`referrerpolicy="strict-origin-when-cross-origin"`**: Overrides the document referrer policy to
   prevent leaking any origin or path information in the `Referer` request header to the third-party
@@ -139,8 +139,8 @@ Follow these CSS syntax and security rules when authoring `url()` modifiers:
 - **Always pair cross-origin `integrity()` with `cross-origin(anonymous)`**: While `@font-face`
   `src` and `mask-image` already fetch in anonymous `cors` mode by default, `background-image`,
   `content`, `border-image-source`, and `@import` default to `no-cors` mode (producing an opaque
-  response that cannot be hash-verified) and external SVG `filter` defaults to `same-origin` mode
-  (blocking cross-origin URLs outright). Including `cross-origin(anonymous)` (or
+  response that cannot be hash-verified) and external SVG `filter` defaults to `same-origin` mode (blocking cross-origin
+  URLs outright). Including `cross-origin(anonymous)` (or
   `cross-origin(use-credentials)`) ensures consistent CORS verification across every CSS property.
 - **Place modifiers inside `url("...")` in `@import` and `@font-face` rules**: Keep
   `cross-origin()`, `referrer-policy()`, and `integrity()` inside `url("..." ...)`, while keeping

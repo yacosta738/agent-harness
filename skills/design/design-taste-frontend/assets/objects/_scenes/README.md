@@ -86,8 +86,8 @@ One per object, copy and change the `src` and the words:
   panel, never over a dealt effect ground.
 - **One moving scene per group**: in a section (or a `[data-scene-group]`) only the first
   `product-turntable` or `dither-sequence` moves by itself, or the one with `data-scene-loop`; the
-  others hold still until the pointer reaches them. A moving scene puts the shared 32 px pause disc
-  (`.loop-pause`) in the box's bottom-right corner: keep that corner clear.
+  others hold still until the pointer reaches them. A moving scene puts the shared 32 px pause disc (`.loop-pause`) in
+  the box's bottom-right corner: keep that corner clear.
 - Text goes above or beside the panel, never over the scene. No caption that explains the effect,
   no chips; the photograph's credit goes in the page's one credit line.
 - **Credits**: `import { credits } from 'assets/objects/_scenes/kit.js'`; `credits([entry, ...])`

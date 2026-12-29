@@ -5,8 +5,8 @@ Interaction to Next Paint (INP) responsiveness. To prevent this, yield control b
 periodically with `scheduler.yield()`, which pauses an already-running task so the browser can
 handle pending user input and rendering before continuing.
 
-`scheduler.yield()` only splits a single running task—it does not order separate work streams
-(`'user-blocking'`, `'user-visible'`, `'background'`), defer non-urgent background work before it
+`scheduler.yield()` only splits a single running task—it does not order separate work streams (`'user-blocking'`,
+`'user-visible'`, `'background'`), defer non-urgent background work before it
 starts, or abort and reprioritize queued tasks via `TaskController`. **DO NOT** replace
 `scheduler.postTask()` or `TaskController` with `scheduler.yield()` alone when scheduling work at
 different priorities; see `schedule-tasks-by-priority` (via

@@ -538,8 +538,8 @@ Run §2 of this reference with these inputs:
   shifts every value by 8 from `140 + j*112 + 50`). ✓
 - Node 4 (HQ Review): step=3, lane="SVY" (k=3) → x = 534-50 = 484, y = 276+8 = 284. ✓
 - Node 5 (Error Checks): step=4, lane="IT" (k=1) → x = 646-50 = 596, y = 116+8 = 124. ✓
-- Node 10 (Public Release): step=9, lane="CMM" (k=5) → x = 1208-50 = 1158, y = 436+8 = 444. ✓ *(
-  Rendered uses x=1156 — 2-px tolerance from chip-width rounding on the step "10" label.)*
+- Node 10 (Public Release): step=9, lane="CMM" (k=5) → x = 1208-50 = 1158, y = 436+8 = 444. ✓ *(Rendered uses x=1156 —
+  2-px tolerance from chip-width rounding on the step "10" label.)*
 
 The two coord drifts on the rightmost two nodes (chip width=20 for two-digit step numbers shifts the
 chip but not the node center math) are an artifact of the existing hand-tuned example, not a formula
@@ -562,8 +562,8 @@ To document a different process, change only the value of these inputs:
   The routing rule (§3.1) fills in the geometry.
 
 Everything else — viewBox sizing, chip positions, legend layout, dark-mode token swap — is
-derivable. The YAML is the **source of truth**; the SVG is one of many possible renderings of it
-(light/dark/full all derive from the same inputs with different style tokens).
+derivable. The YAML is the **source of truth**; the SVG is one of many possible renderings of it (light/dark/full all
+derive from the same inputs with different style tokens).
 
 ---
 
@@ -573,8 +573,8 @@ derivable. The YAML is the **source of truth**; the SVG is one of many possible 
   chips). Gallery default.
 - `assets/example-process-dark.html` — same, dark skin.
 - `assets/example-process-full.html` — same, editorial-card frame.
-- `assets/example-process-extended.html` — exercises §4 color override: Build app in slate-blue
-  (data quality), Train enumerators in rust-red (governance), Publish results in olive-green (data
+- `assets/example-process-extended.html` — exercises §4 color override: Build app in slate-blue (data quality), Train
+  enumerators in rust-red (governance), Publish results in olive-green (data
   products). Focal accent on Pilot test step + node unchanged.
 - `assets/example-process-extended-dark.html` — extended pattern, dark skin.
 - `assets/example-process-extended-full.html` — extended pattern, editorial-card frame.

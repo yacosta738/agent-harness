@@ -483,8 +483,7 @@ Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 125 (Apr 2024)
 2023).
 
 Baseline status for inert: Widely available. It's been Baseline since 2023-04-11.
-Supported by: Chrome 102 (May 2022), Edge 102 (May 2022), Firefox 112 (Apr 2023), and Safari 15.5
-(May 2022).
+Supported by: Chrome 102 (May 2022), Edge 102 (May 2022), Firefox 112 (Apr 2023), and Safari 15.5 (May 2022).
 
 When the drawer [also acts as a sidebar](#implementation-for-a-drawer-that-also-acts-as-a-sidebar),
 it uses `popover="manual"` and implements dismissal entirely from JavaScript, so it does not depend
@@ -497,6 +496,6 @@ at all. Drop the `popover="manual"` attribute, replace top-layer promotion with 
 and a high `z-index`, replace `::backdrop` with a sibling element styled identically (using the same
 `--drawer-backdrop` custom property), toggle visibility from a class instead of `showPopover()`/
 `hidePopover()`, and call `closeBtn.focus({preventScroll: true})` in `openDrawer()` after making the
-drawer visible (`preventScroll` avoids scrolling the container early). The rest of the component
-(scroll snap, the scroll-driven backdrop animation, the `IntersectionObserver`, and the dismissal
+drawer visible (`preventScroll` avoids scrolling the container early). The rest of the component (scroll snap, the
+scroll-driven backdrop animation, the `IntersectionObserver`, and the dismissal
 handlers) is unchanged.

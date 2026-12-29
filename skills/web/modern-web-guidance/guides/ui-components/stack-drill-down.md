@@ -734,8 +734,7 @@ Supported by: Chrome 58 (Apr 2017), Edge 16 (Oct 2017), Firefox 55 (Aug 2017), S
 2019), and Safari iOS 12.2 (Mar 2019).
 
 Baseline status for inert: Widely available. It's been Baseline since 2023-04-11.
-Supported by: Chrome 102 (May 2022), Edge 102 (May 2022), Firefox 112 (Apr 2023), and Safari 15.5
-(May 2022).
+Supported by: Chrome 102 (May 2022), Edge 102 (May 2022), Firefox 112 (Apr 2023), and Safari 15.5 (May 2022).
 
 The features that may require fallbacks are scroll-snap-events and scroll-driven-animations, both of
 which have robust fallback or progressive enhancement stories, and are safe to use for this use

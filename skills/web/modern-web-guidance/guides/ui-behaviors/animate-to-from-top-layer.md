@@ -120,8 +120,7 @@ dialog[open]::backdrop,
 ## Fallback strategies
 
 Baseline status for @starting-style: Newly available. It's been Baseline since 2024-08-06.
-Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.5
-(May 2024).
+Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.5 (May 2024).
 
 Browser support for overlay: Limited availability.
 Supported by: Chrome 117 (Sep 2023) and Edge 117 (Sep 2023).
@@ -130,8 +129,7 @@ Unsupported in: Firefox and Safari.
 ### Fallbacks & browser support for transition-behavior
 
 Baseline status for transition-behavior: Newly available. It's been Baseline since 2024-08-06.
-Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4 (Mar 2024).
 
 Browser support for the css.properties.transition-behavior.transitionable_display capability:
 Limited availability.
@@ -257,8 +255,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 

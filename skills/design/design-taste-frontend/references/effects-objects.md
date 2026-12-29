@@ -158,8 +158,8 @@ its still by default: the `<img class="product-render__img">` it wrote,
 `specs/stills/<poster>-<variant>-<colour>.webp` (`-half.webp` in its `srcset`, `-dark` on a dark
 ground; `<poster>.stills.json` lists them with the box the product fills), placed so the product
 fills the place's share: no canvas and no WebGL on the page. **Stills by default, live only when
-asked (`data-product-mode="live"`), at most one live context:** `auto` (the default) shows the still
-(run `make-posters.mjs` first: with no still made it would turn), `image` the still only, `still`
+asked (`data-product-mode="live"`), at most one live context:** `auto` (the default) shows the still (run
+`make-posters.mjs` first: with no still made it would turn), `image` the still only, `still`
 rendered once at the frame's size and kept as an `<img>`, its context freed, `live` the turn. A
 close-up (`detail-*`, `detail:<part>`) keeps the sides where the rest
 of the product runs off at or past the frame's edge (the frame clips it), never a hard cut inside.

@@ -155,8 +155,7 @@ if (document.startViewTransition) {
 ### `view-transition-class`
 
 Baseline status for view-transition-class: Newly available. It's been Baseline since 2025-10-14.
-Supported by: Chrome 125 (May 2024), Edge 125 (May 2024), Firefox 144 (Oct 2025), and Safari 18.2
-(Dec 2024).
+Supported by: Chrome 125 (May 2024), Edge 125 (May 2024), Firefox 144 (Oct 2025), and Safari 18.2 (Dec 2024).
 
 Browsers that do not recognize `view-transition-class` or the `::view-transition-group(.class)`
 selector ignore those CSS rules while still running the DOM update (and any base view transition if

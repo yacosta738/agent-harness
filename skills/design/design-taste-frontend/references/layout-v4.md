@@ -2,8 +2,8 @@
 
 The layout spec for every page (house rules 3, 4 and 6). `system.css` implements the tokens, the
 section box, the grid and the hero frame; `assets/layout/` holds the heroes (`layout.css`,
-`layout.js`, `heroes.json`, `hero-<id>.html`), the hero dealer (`deal.mjs`) and the check
-(`layout-check.js`, `check.mjs`). Link `layout.css` after `system.css`, `ui/cards.css`,
+`layout.js`, `heroes.json`, `hero-<id>.html`), the hero dealer (`deal.mjs`) and the check (`layout-check.js`,
+`check.mjs`). Link `layout.css` after `system.css`, `ui/cards.css`,
 `motion/motion.css` and (tech) `backgrounds/backgrounds.css`; load `layout.js` after `system.js`
 (`starter.html` does both). Tokens, buttons and the nav: `system.md`.
 
@@ -129,8 +129,8 @@ fails a section that is not one or two screens at the tablet too (the default ru
       testing:
       a 480x688 diff in `div.hero__art` lost its lower edge at 820, `fold-card` FAIL); never 1 to
       95px
-      of a box under the fold. Below 1024 `.at-over` pieces hide; give the main piece a `.fit` width
-      (it narrows), never a fixed one. Shoot 820x1180 and 768x1024 and read the first screen's foot.
+      of a box under the fold. Below 1024 `.at-over` pieces hide; give the main piece a `.fit` width (it narrows), never
+      a fixed one. Shoot 820x1180 and 768x1024 and read the first screen's foot.
 - **Docked strip:** software and product may dock one row under the hero's content (real customer
   logos with permission, a rating line the brief gives, or three facts), at most 96px, still, hidden
   on a phone unless it ends by H - 24 - bar. Service and place dock nothing.
@@ -158,8 +158,8 @@ adds `--kind gaming` (its own weights, never `ui`): `--has film,photo` when the 
 trailer or key art, `--has setting` without art files (stand-in photographs of its setting from
 `photos.mjs search`: it prints the `photo` hero, the game's name set large on the calm side; a
 game never deals `statement` or `word`, and always passes `--has`); hardware adds `--kind tech`.
-A product or hardware with no photographs of its own passes `--has photo` for its stand-ins
-(`photos.md`, A product without photographs); `--has object` only for a cut-out or when the brief
+A product or hardware with no photographs of its own passes `--has photo` for its stand-ins (`photos.md`, A product
+without photographs); `--has object` only for a cut-out or when the brief
 asks for 3D or a render, and it always prints the `product` hero: the product whole on the
 full-width stage, its widest view, never a `split` column or an order form alone (`sections.md`,
 Product). A product page is dealt only the `product`, `photo` and `film` heroes: a `split`,
@@ -200,8 +200,8 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
 
 - 1440: `.hero.hero--photo` on `html[data-type="place"]`, `--photo: 480px` (the photograph at y 72
   to 552, its subject in the middle 640px), `--hgap: 40px`. Under it: the h1 at 48/53 on columns 1
-  to 6 (x 120 to 708, y 592, at most three lines); from the split line (x 732) the sub-line at 20/30
-  (the kind of place and where, with today's hours; at most two lines, 80 characters) and one filled
+  to 6 (x 120 to 708, y 592, at most three lines); from the split line (x 732) the sub-line at 20/30 (the kind of place
+  and where, with today's hours; at most two lines, 80 characters) and one filled
   48px main-action button 24px under it. The row ends by about y 760, never past 836.
 - A shop or bookshop may take a letterbox inside the column instead: 1200 x 504, 24px under the
   header (`--photo: 528px`).
@@ -223,8 +223,8 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
   1280px)`. Lines at x 80 and 1360 at 1440 (a place: 1200 at x 120 to 1320), x 24 and 366 at 390.
   The same all the way down.
 - **12 columns, 24px gutter** (12 on a phone). Column starts at 1440: 80, 189, 297, 406, 515, 623,
-  732, 841, 949, 1058, 1167, 1275; spans 3 = 302, 4 = 410, 5 = 519, 6 = 628, 7 = 737. On a place
-  (1200): starts 120, 222, 324, 426, 528, 630, 732, 834, 936, 1038, 1140, 1242; spans 282, 384, 486,
+  732, 841, 949, 1058, 1167, 1275; spans 3 = 302, 4 = 410, 5 = 519, 6 = 628, 7 = 737. On a place (1200): starts 120,
+  222, 324, 426, 528, 630, 732, 834, 936, 1038, 1140, 1242; spans 282, 384, 486,
   588, 690. On a phone one 342 column or two 165 tiles 12 apart; nothing narrower than 165.
 - **Every block starts on the left line or a column start,** and every block that ends on the right
   ends on a column end, the last on the right line. Anything wider than half the `.wrap` runs the
@@ -242,8 +242,8 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
 - **Pictures:** a photograph spans 0 to the viewport as a layer, or starts and ends on the column
   lines (628, 410, 302 wide; place 588, 384, 282), one ratio per row (4:5, 4:3, 3:2 or 1:1; a place
   4:5, 4:3, 1:1). No photograph taller than 708px outside the hero.
-- **Bleed:** full width only for layers: a section's photograph or ground behind its words
-  (`img.layer`, `aria-hidden`, covering 90% or more of the section; the hero holds one layer).
+- **Bleed:** full width only for layers: a section's photograph or ground behind its words (`img.layer`, `aria-hidden`,
+  covering 90% or more of the section; the hero holds one layer).
   Never out to one side only: a cut window is cut by its frame inside the `.wrap`. A picture wall
   is `.wall` (gap 0 or 2px), from line to line.
 - **Nothing** crosses a section edge, is cut off (no sliced heading, no ellipsis), staggered or

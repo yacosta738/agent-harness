@@ -11,8 +11,8 @@ still; a lamp switches on and off on a click; a robot's joints move.
 
 Use it when the **brief asks for 3D or a render** (a configurator, a product that exists only as a
 model): the render is the product's picture, in the hero and the statement. A product without
-photographs and without that ask is shown in photographs, its own or stand-ins
-(`references/photos.md`). Never for a product that has photographs, never on a place page, never
+photographs and without that ask is shown in photographs, its own or stand-ins (`references/photos.md`). Never for a
+product that has photographs, never on a place page, never
 captioned, never a product of another kind. One product render a page.
 
 ## Mount: the product at anchor scale
@@ -50,12 +50,10 @@ talks about, the loaded scene where the copy promises what it carries. Every pro
 is
 shown in a picture (a child seat with its belts, the crates, a lamp's light on the desk).
 
-**A close-up** (`detail-*`, `detail:<part>`) frames the named parts and centres them on the frame
-(their box, `focus`
+**A close-up** (`detail-*`, `detail:<part>`) frames the named parts and centres them on the frame (their box, `focus`
 in the manifest, fills the place's share); the rest of the product runs off the frame's edges (the
 frame clips it),
-never a hard cut inside it. So that holds in a wide tile too, a close-up's shot is made wide enough
-(`cover`, default 2:
+never a hard cut inside it. So that holds in a wide tile too, a close-up's shot is made wide enough (`cover`, default 2:
 a frame up to twice as wide as tall, 1 : 1.25 tall) with the product running on past the parts as
 far as it goes, and its
 still is cropped evenly round the parts' centre, never to the product's own box.
@@ -269,8 +267,8 @@ buckles, a crate's slats, a bag's flap), and a scene goes where the copy promise
   one still frame, drawn sharp, and the context freed. A turning product has a pause button in its
   frame's bottom-right corner.
 - **At most one live context** for a product: only the first product render mounted turns (when the
-  page asks for the turn, or no still was made); a second holds still. The page's cap of 4 contexts
-  (`window.__tpGl`) counts it.
+  page asks for the turn, or no still was made); a second holds still. The page's cap of 4 contexts (`window.__tpGl`)
+  counts it.
 - **Cost**: every part is evaluated per ray step, skipped when its bounding sphere is further than
   the nearest part so far. About 20 parts renders like a print object; 60-70 (a bicycle with its
   spokes) is fine on a laptop GPU and slow on a CPU renderer (posters: about 90 s). Keep under 90.
@@ -282,5 +280,5 @@ buckles, a crate's slats, a bag's flap), and a scene goes where the copy promise
 The three specs in `specs/` (a city bicycle, a desk lamp, a robot arm) are worked examples, each
 with
 its views, a scene and colourways (run `make-posters.mjs` on a spec to make its stills; until then
-each frame renders itself once): `views.html` shows them at anchor scale with colour switches
-(`?only=bike|lamp|arm`, `?mode=still|live`); `demo.html` the turntable (`?turn=0`, `?fallback=1`).
+each frame renders itself once): `views.html` shows them at anchor scale with colour switches (`?only=bike|lamp|arm`,
+`?mode=still|live`); `demo.html` the turntable (`?turn=0`, `?fallback=1`).

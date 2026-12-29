@@ -1,653 +1,654 @@
 <!doctype html>
 <html data-radius="soft" lang="en">
 <head>
-  <script>window.__tpGlMax = 16;   /* a gallery shows many live effects at once; a page of a site keeps the default 4 (fx.js) */</script>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title>Effect components</title>
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-  <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap"
-      rel="stylesheet">
-  <link href="../system.css" rel="stylesheet">
-  <link href="./base.css" rel="stylesheet">
-  <style>
-    :root {
-      --container: 1200px;
-      --font-display: "Geist", system-ui, sans-serif;
-      --font-mono: "Geist Mono", ui-monospace, monospace;
-      --font-text: "Geist", system-ui, sans-serif;
-      --display-tracking: -0.03em;
-      --display-weight: 560;
-    }
+    <script>window.__tpGlMax = 16;   /* a gallery shows many live effects at once; a page of a site keeps the default 4 (fx.js) */</script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Effect components</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400..600&display=swap"
+            rel="stylesheet">
+    <link href="../system.css" rel="stylesheet">
+    <link href="./base.css" rel="stylesheet">
+    <style>
+        :root {
+            --container: 1200px;
+            --font-display: "Geist", system-ui, sans-serif;
+            --font-mono: "Geist Mono", ui-monospace, monospace;
+            --font-text: "Geist", system-ui, sans-serif;
+            --display-tracking: -0.03em;
+            --display-weight: 560;
+        }
 
-    body {
-      min-height: 100vh;
-    }
+        body {
+            min-height: 100vh;
+        }
 
-    .top {
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-      height: 64px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
+        .top {
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
 
-    .top .container {
-      align-items: center;
-      display: flex;
-      gap: 16px;
-      height: 100%;
-      justify-content: space-between;
-    }
+        .top .container {
+            align-items: center;
+            display: flex;
+            gap: 16px;
+            height: 100%;
+            justify-content: space-between;
+        }
 
-    .brand {
-      align-items: center;
-      display: flex;
-      font-weight: 560;
-      gap: 10px;
-      letter-spacing: -0.01em;
-    }
+        .brand {
+            align-items: center;
+            display: flex;
+            font-weight: 560;
+            gap: 10px;
+            letter-spacing: -0.01em;
+        }
 
-    .brand small {
-      color: var(--muted);
-      font: 400 13px/1 var(--font-mono);
-    }
+        .brand small {
+            color: var(--muted);
+            font: 400 13px/1 var(--font-mono);
+        }
 
-    .top nav {
-      align-items: center;
-      display: flex;
-      gap: 20px;
-    }
+        .top nav {
+            align-items: center;
+            display: flex;
+            gap: 20px;
+        }
 
-    .top nav a.link {
-      font-size: 14px;
-    }
+        .top nav a.link {
+            font-size: 14px;
+        }
 
-    .swatches {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      display: flex;
-      gap: 4px;
-      padding: 3px;
-    }
+        .swatches {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            display: flex;
+            gap: 4px;
+            padding: 3px;
+        }
 
-    .swatches button {
-      background: var(--sw-bg);
-      border: 0;
-      border-radius: 999px;
-      cursor: pointer;
-      height: 30px;
-      padding: 0;
-      position: relative;
-      width: 30px;
-    }
+        .swatches button {
+            background: var(--sw-bg);
+            border: 0;
+            border-radius: 999px;
+            cursor: pointer;
+            height: 30px;
+            padding: 0;
+            position: relative;
+            width: 30px;
+        }
 
-    .swatches button::after {
-      background: var(--sw-accent);
-      border-radius: 999px;
-      box-shadow: 0 0 0 1px color-mix(in oklab, var(--sw-ink) 25%, transparent);
-      content: "";
-      inset: 9px;
-      position: absolute;
-    }
+        .swatches button::after {
+            background: var(--sw-accent);
+            border-radius: 999px;
+            box-shadow: 0 0 0 1px color-mix(in oklab, var(--sw-ink) 25%, transparent);
+            content: "";
+            inset: 9px;
+            position: absolute;
+        }
 
-    .swatches button[aria-pressed="true"] {
-      box-shadow: 0 0 0 2px var(--ink);
-    }
+        .swatches button[aria-pressed="true"] {
+            box-shadow: 0 0 0 2px var(--ink);
+        }
 
-    .swatches button:focus-visible {
-      outline-offset: 3px;
-    }
+        .swatches button:focus-visible {
+            outline-offset: 3px;
+        }
 
-    .intro {
-      align-items: end;
-      display: grid;
-      gap: 48px;
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-      padding-block: 64px 40px;
-    }
+        .intro {
+            align-items: end;
+            display: grid;
+            gap: 48px;
+            grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+            padding-block: 64px 40px;
+        }
 
-    .intro h1 {
-      font-size: clamp(34px, 2.2vw + 18px, 52px);
-      line-height: 1.05;
-      max-width: 15ch;
-    }
+        .intro h1 {
+            font-size: clamp(34px, 2.2vw + 18px, 52px);
+            line-height: 1.05;
+            max-width: 15ch;
+        }
 
-    .intro p {
-      color: var(--muted);
-      font-size: var(--t-body);
-      line-height: 1.55;
-      margin-top: 16px;
-      max-width: 52ch;
-    }
+        .intro p {
+            color: var(--muted);
+            font-size: var(--t-body);
+            line-height: 1.55;
+            margin-top: 16px;
+            max-width: 52ch;
+        }
 
-    .index {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: flex-start;
-    }
+        .index {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: flex-start;
+        }
 
-    @media (max-width: 1023px) {
-      .intro {
-        gap: 28px;
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
+        @media (max-width: 1023px) {
+            .intro {
+                gap: 28px;
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
 
-    .index a {
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--ink);
-      display: inline-flex;
-      font-size: 13px;
-      gap: 8px;
-      height: 30px;
-      padding: 0 11px;
-      transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
-    }
+        .index a {
+            align-items: center;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--ink);
+            display: inline-flex;
+            font-size: 13px;
+            gap: 8px;
+            height: 30px;
+            padding: 0 11px;
+            transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+        }
 
-    .index a span {
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
+        .index a span {
+            color: var(--muted);
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
 
-    .index a:hover {
-      background: color-mix(in oklab, var(--ink) 4%, var(--bg));
-      border-color: var(--line-strong);
-    }
+        .index a:hover {
+            background: color-mix(in oklab, var(--ink) 4%, var(--bg));
+            border-color: var(--line-strong);
+        }
 
-    /* every part spans two rows of the list (its notes, its stage) as a subgrid, so the two parts of a
-       half-width pair share one notes height and one stage height: their stages start and end level */
-    .list {
-      column-gap: 24px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding-bottom: 120px;
-      row-gap: 0;
-    }
+        /* every part spans two rows of the list (its notes, its stage) as a subgrid, so the two parts of a
+           half-width pair share one notes height and one stage height: their stages start and end level */
+        .list {
+            column-gap: 24px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding-bottom: 120px;
+            row-gap: 0;
+        }
 
-    .sc {
-      display: grid;
-      grid-column: 1 / -1;
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-      min-width: 0;
-      padding-top: 72px;
-      row-gap: 20px;
-      scroll-margin-top: 88px;
-    }
+        .sc {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-row: span 2;
+            grid-template-rows: subgrid;
+            min-width: 0;
+            padding-top: 72px;
+            row-gap: 20px;
+            scroll-margin-top: 88px;
+        }
 
-    .sc:first-child {
-      padding-top: 0;
-    }
+        .sc:first-child {
+            padding-top: 0;
+        }
 
-    .sc.is-half {
-      grid-column: auto;
-    }
+        .sc.is-half {
+            grid-column: auto;
+        }
 
-    .sc.is-half .sc__stage:not(.is-center) {
-      display: grid;
-    }
+        .sc.is-half .sc__stage:not(.is-center) {
+            display: grid;
+        }
 
-    .sc__meta {
-      align-content: start;
-      align-items: baseline;
-      column-gap: 14px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      row-gap: 6px;
-    }
+        .sc__meta {
+            align-content: start;
+            align-items: baseline;
+            column-gap: 14px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            row-gap: 6px;
+        }
 
-    .sc__note {
-      color: var(--muted);
-      font-size: 13px;
-      grid-column: 2;
-      margin: 2px 0 0;
-    }
+        .sc__note {
+            color: var(--muted);
+            font-size: 13px;
+            grid-column: 2;
+            margin: 2px 0 0;
+        }
 
-    .sc__note::before {
-      color: var(--ink);
-      content: "Try it: ";
-      font-weight: 500;
-    }
+        .sc__note::before {
+            color: var(--ink);
+            content: "Try it: ";
+            font-weight: 500;
+        }
 
-    .sc__no {
-      color: var(--muted);
-      font: 500 12px/1 var(--font-mono);
-      padding-top: 2px;
-    }
+        .sc__no {
+            color: var(--muted);
+            font: 500 12px/1 var(--font-mono);
+            padding-top: 2px;
+        }
 
-    .sc__name {
-      font: 500 20px/1.25 var(--font-text);
-      letter-spacing: -0.015em;
-      margin: 0;
-    }
+        .sc__name {
+            font: 500 20px/1.25 var(--font-text);
+            letter-spacing: -0.015em;
+            margin: 0;
+        }
 
-    .sc__for {
-      color: var(--muted);
-      font-size: 14px;
-      grid-column: 2;
-      line-height: 1.55;
-      margin: 0;
-      max-width: 72ch;
-    }
+        .sc__for {
+            color: var(--muted);
+            font-size: 14px;
+            grid-column: 2;
+            line-height: 1.55;
+            margin: 0;
+            max-width: 72ch;
+        }
 
-    .sc__fx {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      grid-column: 2;
-      margin-top: 6px;
-    }
+        .sc__fx {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            grid-column: 2;
+            margin-top: 6px;
+        }
 
-    .sc__fx li {
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: var(--r-sm);
-      color: var(--muted);
-      display: inline-flex;
-      font: 400 11.5px/1 var(--font-mono);
-      height: 24px;
-      padding: 0 8px;
-    }
+        .sc__fx li {
+            align-items: center;
+            border: 1px solid var(--line);
+            border-radius: var(--r-sm);
+            color: var(--muted);
+            display: inline-flex;
+            font: 400 11.5px/1 var(--font-mono);
+            height: 24px;
+            padding: 0 8px;
+        }
 
-    .sc__fx li.is-on {
-      background: color-mix(in oklab, var(--ink) 5%, var(--bg));
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
+        .sc__fx li.is-on {
+            background: color-mix(in oklab, var(--ink) 5%, var(--bg));
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
 
-    .sc__fx li.is-on::before {
-      background: var(--accent);
-      border-radius: 99px;
-      content: "";
-      height: 6px;
-      margin-right: 7px;
-      width: 6px;
-    }
+        .sc__fx li.is-on::before {
+            background: var(--accent);
+            border-radius: 99px;
+            content: "";
+            height: 6px;
+            margin-right: 7px;
+            width: 6px;
+        }
 
-    .sc__stage {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      min-width: 0;
-      padding: clamp(20px, 4vw, 56px);
-      position: relative;
-    }
+        .sc__stage {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            min-width: 0;
+            padding: clamp(20px, 4vw, 56px);
+            position: relative;
+        }
 
-    .sc__stage.is-tall {
-      padding-block: clamp(56px, 8vw, 120px);
-    }
+        .sc__stage.is-tall {
+            padding-block: clamp(56px, 8vw, 120px);
+        }
 
-    .sc__stage.is-flush {
-      border: 0;
-      padding: 0;
-    }
+        .sc__stage.is-flush {
+            border: 0;
+            padding: 0;
+        }
 
-    .sc__stage.is-center {
-      display: grid;
-      min-height: 320px;
-      place-items: center;
-    }
+        .sc__stage.is-center {
+            display: grid;
+            min-height: 320px;
+            place-items: center;
+        }
 
-    /* one object, at a size a page would give it */
-    #fx-dither-object .sc__stage {
-      display: grid;
-      justify-items: center;
-    }
+        /* one object, at a size a page would give it */
+        #fx-dither-object .sc__stage {
+            display: grid;
+            justify-items: center;
+        }
 
-    #fx-dither-object .cx-obj {
-      width: min(100%, 720px);
-    }
+        #fx-dither-object .cx-obj {
+            width: min(100%, 720px);
+        }
 
-    .sc__pick {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      grid-column: 2;
-      margin-top: 8px;
-    }
+        .sc__pick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            grid-column: 2;
+            margin-top: 8px;
+        }
 
-    .sc__pick button {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      cursor: pointer;
-      font: 500 13px/1 var(--font-text);
-      height: 30px;
-      padding: 0 12px;
-    }
+        .sc__pick button {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            cursor: pointer;
+            font: 500 13px/1 var(--font-text);
+            height: 30px;
+            padding: 0 12px;
+        }
 
-    .sc__pick button:hover {
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
+        .sc__pick button:hover {
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
 
-    .sc__pick button[aria-pressed="true"] {
-      background: color-mix(in oklab, var(--ink) 6%, var(--bg));
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
+        .sc__pick button[aria-pressed="true"] {
+            background: color-mix(in oklab, var(--ink) 6%, var(--bg));
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
 
-    /* the search list opens below its field: leave it room inside the frame */
-    #fx-search .sc__stage {
-      min-height: 440px;
-      padding-top: 72px;
-      place-items: start center;
-    }
+        /* the search list opens below its field: leave it room inside the frame */
+        #fx-search .sc__stage {
+            min-height: 440px;
+            padding-top: 72px;
+            place-items: start center;
+        }
 
-    .sc__stage:empty::after {
-      color: var(--muted);
-      content: "Loading";
-      font-size: 13px;
-    }
+        .sc__stage:empty::after {
+            color: var(--muted);
+            content: "Loading";
+            font-size: 13px;
+        }
 
-    .foot {
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 14px;
-      padding: 40px 0 64px;
-    }
+        .foot {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 14px;
+            padding: 40px 0 64px;
+        }
 
-    .foot p {
-      margin: 0 0 8px;
-      max-width: 80ch;
-    }
+        .foot p {
+            margin: 0 0 8px;
+            max-width: 80ch;
+        }
 
-    .foot a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--line-strong);
-      text-underline-offset: 4px;
-    }
+        .foot a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-color: var(--line-strong);
+            text-underline-offset: 4px;
+        }
 
-    @media (max-width: 899px) {
-      .list {
-        grid-template-columns: minmax(0, 1fr);
-      }
+        @media (max-width: 899px) {
+            .list {
+                grid-template-columns: minmax(0, 1fr);
+            }
 
-      .sc.is-half {
-        grid-column: 1 / -1;
-      }
+            .sc.is-half {
+                grid-column: 1 / -1;
+            }
 
-      .top nav a.link {
-        display: none;
-      }
-    }
+            .top nav a.link {
+                display: none;
+            }
+        }
 
-    @media (max-width: 639px) {
-      .intro {
-        padding-block: 48px 32px;
-      }
+        @media (max-width: 639px) {
+            .intro {
+                padding-block: 48px 32px;
+            }
 
-      .sc {
-        padding-top: 48px;
-      }
+            .sc {
+                padding-top: 48px;
+            }
 
-      .sc__meta {
-        grid-template-columns: 1fr;
-      }
+            .sc__meta {
+                grid-template-columns: 1fr;
+            }
 
-      .sc__no {
-        display: none;
-      }
+            .sc__no {
+                display: none;
+            }
 
-      .sc__for, .sc__fx, .sc__note, .sc__pick {
-        grid-column: 1;
-      }
+            .sc__for, .sc__fx, .sc__note, .sc__pick {
+                grid-column: 1;
+            }
 
-      .sc__stage.is-center {
-        min-height: 240px;
-      }
+            .sc__stage.is-center {
+                min-height: 240px;
+            }
 
-      .brand small {
-        display: none;
-      }
-    }
-  </style>
+            .brand small {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
 <header class="top">
-  <div class="container">
-    <div class="brand">Effect components <small id="count"></small></div>
-    <nav aria-label="Palette and links">
-      <a class="link" href="../effects/gallery.html">Effects library</a>
-      <div aria-label="Page palette" class="swatches" id="swatches" role="group"></div>
-    </nav>
-  </div>
+    <div class="container">
+        <div class="brand">Effect components <small id="count"></small></div>
+        <nav aria-label="Palette and links">
+            <a class="link" href="../effects/gallery.html">Effects library</a>
+            <div aria-label="Page palette" class="swatches" id="swatches" role="group"></div>
+        </nav>
+    </div>
 </header>
 
 <main>
-  <section class="intro container">
-    <div>
-      <h1>Effects as parts of the page, not only behind it</h1>
-      <p id="lede">Feature cards, real objects drawn in dither, type, numbers, buttons, borders,
-        icons, a street map of the real place, a globe, charts and a photograph in its own colours.
-        Every part takes its colours from the page palette: switch it at the top right. Parts that
-        loop have a pause button.</p>
-    </div>
-    <nav aria-label="Components" class="index" id="index"></nav>
-  </section>
-  <div class="container list" id="list"></div>
+    <section class="intro container">
+        <div>
+            <h1>Effects as parts of the page, not only behind it</h1>
+            <p id="lede">Feature cards, real objects drawn in dither, type, numbers, buttons, borders,
+                icons, a street map of the real place, a globe, charts and a photograph in its own colours.
+                Every part takes its colours from the page palette: switch it at the top right. Parts that
+                loop have a pause button.</p>
+        </div>
+        <nav aria-label="Components" class="index" id="index"></nav>
+    </section>
+    <div class="container list" id="list"></div>
 </main>
 
 <footer class="foot">
-  <div class="container">
-    <p>Each component is a folder in <code>assets/components</code> with its markup, CSS, script and
-      a meta.json that says what it is for and which effects suit it. Use one strong effect moment
-      per page; the rest stay quiet. <code>_lab.html?c=fx-chart&amp;fx=ruled-grounds&amp;palette=white-link-blue</code>
-      shows one part with another effect.</p>
-    <p>Brand marks from <a href="https://simpleicons.org/">Simple Icons</a>. Meeting room photograph
-      by Breather (<a href="https://unsplash.com/photos/DEdM9Vs6s8w">Unsplash licence</a>), from the
-      skill's photo kit. Map data © <a
-          href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
-  </div>
+    <div class="container">
+        <p>Each component is a folder in <code>assets/components</code> with its markup, CSS, script and
+            a meta.json that says what it is for and which effects suit it. Use one strong effect moment
+            per page; the rest stay quiet.
+            <code>_lab.html?c=fx-chart&amp;fx=ruled-grounds&amp;palette=white-link-blue</code>
+            shows one part with another effect.</p>
+        <p>Brand marks from <a href="https://simpleicons.org/">Simple Icons</a>. Meeting room photograph
+            by Breather (<a href="https://unsplash.com/photos/DEdM9Vs6s8w">Unsplash licence</a>), from the
+            skill's photo kit. Map data © <a
+                    href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    </div>
 </footer>
 
 <script type="module">
-  import fx from '../effects/fx.js';
+    import fx from '../effects/fx.js';
 
-  // component id, layout and stage style, in page order
-  const COMPONENTS = [
-    {id: 'fx-feature-card', stage: 'is-flush'},
-    {
-      id: 'fx-dither-object',
-      stage: 'is-flush',
-      note: 'pick an object, then point at it and move across: sound rings out of the cups, the seat swivels, the lens zooms, the rotors spin up and the drone lifts off. One object is live at a time, as on a real page.'
-    },
-    {id: 'fx-headline', stage: 'is-tall'},
-    {
-      id: 'fx-button',
-      half: true,
-      stage: 'is-center',
-      note: 'hover or tab to a button. The light runs only while it is pointed at.'
-    },
-    {id: 'fx-prompt', half: true, stage: 'is-center'},
-    {id: 'fx-icon-tiles', stage: 'is-flush'},
-    {id: 'fx-stat'},
-    {id: 'fx-globe', stage: 'is-flush'},
-    {id: 'fx-map', stage: 'is-flush'},
-    {id: 'fx-chart', half: true, stage: 'is-flush'},
-    {id: 'fx-bars', half: true, stage: 'is-flush'},
-    {id: 'fx-band', stage: 'is-flush'},
-    {id: 'fx-spotlight', stage: 'is-flush'},
-    {id: 'fx-photo', stage: 'is-flush'},
-    {id: 'fx-avatar', half: true, stage: 'is-center'},
-    {id: 'fx-search', half: true, stage: 'is-center'},
-    {id: 'fx-logos'},
-    {id: 'fx-tabs'},
-    {id: 'fx-pricing', stage: 'is-flush'},
-    {id: 'fx-progress', stage: 'is-center'},
-  ];
+    // component id, layout and stage style, in page order
+    const COMPONENTS = [
+        {id: 'fx-feature-card', stage: 'is-flush'},
+        {
+            id: 'fx-dither-object',
+            stage: 'is-flush',
+            note: 'pick an object, then point at it and move across: sound rings out of the cups, the seat swivels, the lens zooms, the rotors spin up and the drone lifts off. One object is live at a time, as on a real page.'
+        },
+        {id: 'fx-headline', stage: 'is-tall'},
+        {
+            id: 'fx-button',
+            half: true,
+            stage: 'is-center',
+            note: 'hover or tab to a button. The light runs only while it is pointed at.'
+        },
+        {id: 'fx-prompt', half: true, stage: 'is-center'},
+        {id: 'fx-icon-tiles', stage: 'is-flush'},
+        {id: 'fx-stat'},
+        {id: 'fx-globe', stage: 'is-flush'},
+        {id: 'fx-map', stage: 'is-flush'},
+        {id: 'fx-chart', half: true, stage: 'is-flush'},
+        {id: 'fx-bars', half: true, stage: 'is-flush'},
+        {id: 'fx-band', stage: 'is-flush'},
+        {id: 'fx-spotlight', stage: 'is-flush'},
+        {id: 'fx-photo', stage: 'is-flush'},
+        {id: 'fx-avatar', half: true, stage: 'is-center'},
+        {id: 'fx-search', half: true, stage: 'is-center'},
+        {id: 'fx-logos'},
+        {id: 'fx-tabs'},
+        {id: 'fx-pricing', stage: 'is-flush'},
+        {id: 'fx-progress', stage: 'is-center'},
+    ];
 
-  const PALETTES = [
-    {
-      id: 'blue-black-cornflower',
-      name: 'Night, cornflower',
-      bg: '#0a0d14',
-      surface: '#131824',
-      ink: '#e9edf3',
-      muted: '#8891a1',
-      accent: '#5ab9fc',
-      accentInk: '#0a0d14'
-    },
-    {
-      id: 'graphite-safety-orange',
-      name: 'Graphite, orange',
-      bg: '#18191b',
-      surface: '#222427',
-      ink: '#eff0f1',
-      muted: '#9c9ea3',
-      accent: '#ff4a1f',
-      accentInk: '#18191b'
-    },
-    {
-      id: 'white-link-blue',
-      name: 'White, blue',
-      bg: '#ffffff',
-      surface: '#f4f4f4',
-      ink: '#111111',
-      muted: '#6b6b6b',
-      accent: '#1a4be0',
-      accentInk: '#ffffff'
-    },
-    {
-      id: 'moss-sand',
-      name: 'Sand, moss',
-      bg: '#ddd6c6',
-      surface: '#d2cab8',
-      ink: '#2a2a26',
-      muted: '#59574e',
-      accent: '#4f6238',
-      accentInk: '#ffffff'
-    },
-    {
-      id: 'cobalt-field',
-      name: 'Cobalt field',
-      bg: '#0034eb',
-      surface: '#002fd6',
-      ink: '#ffffff',
-      muted: '#dfe4f2',
-      accent: '#e9e34a',
-      accentInk: '#111111'
-    },
-  ];
+    const PALETTES = [
+        {
+            id: 'blue-black-cornflower',
+            name: 'Night, cornflower',
+            bg: '#0a0d14',
+            surface: '#131824',
+            ink: '#e9edf3',
+            muted: '#8891a1',
+            accent: '#5ab9fc',
+            accentInk: '#0a0d14'
+        },
+        {
+            id: 'graphite-safety-orange',
+            name: 'Graphite, orange',
+            bg: '#18191b',
+            surface: '#222427',
+            ink: '#eff0f1',
+            muted: '#9c9ea3',
+            accent: '#ff4a1f',
+            accentInk: '#18191b'
+        },
+        {
+            id: 'white-link-blue',
+            name: 'White, blue',
+            bg: '#ffffff',
+            surface: '#f4f4f4',
+            ink: '#111111',
+            muted: '#6b6b6b',
+            accent: '#1a4be0',
+            accentInk: '#ffffff'
+        },
+        {
+            id: 'moss-sand',
+            name: 'Sand, moss',
+            bg: '#ddd6c6',
+            surface: '#d2cab8',
+            ink: '#2a2a26',
+            muted: '#59574e',
+            accent: '#4f6238',
+            accentInk: '#ffffff'
+        },
+        {
+            id: 'cobalt-field',
+            name: 'Cobalt field',
+            bg: '#0034eb',
+            surface: '#002fd6',
+            ink: '#ffffff',
+            muted: '#dfe4f2',
+            accent: '#e9e34a',
+            accentInk: '#111111'
+        },
+    ];
 
-  const q = new URLSearchParams(location.search);
-  if (q.has('time')) {
-    fx.setClock(+q.get('time'));
-  }
-  if (q.has('fallback')) {
-    fx.config.forceFallback = true;
-  }
-  const only = q.get('only') ? q.get('only').split(',') : null;
-  const list = document.getElementById('list');
-  const index = document.getElementById('index');
-  const swatches = document.getElementById('swatches');
-
-  /*
-    The budget: a laptop's integrated GPU shares its memory with everything else, so this page never
-    holds more than 4 live WebGL contexts. A part is started when it comes near the viewport and
-    destroyed when it leaves it; still parts draw once and free their context; fx.js frees any idle
-    off-screen context past 4. liveGL() counts the contexts that are open right now.
-  */
-  fx.config.maxLive = 4;
-  const contexts = new Set();
-  let peakGL = 0;
-  const getContext = HTMLCanvasElement.prototype.getContext;
-  HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
-    const c = getContext.call(this, type, ...rest);
-    if (c && /webgl/i.test(type) && !contexts.has(c)) {
-      contexts.add(c);
-      peakGL = Math.max(peakGL, liveGL());
+    const q = new URLSearchParams(location.search);
+    if (q.has('time')) {
+        fx.setClock(+q.get('time'));
     }
-    return c;
-  };
-
-  function liveGL() {
-    for (const c of contexts) {
-      if (c.isContextLost()) {
-        contexts.delete(c);
-      }
+    if (q.has('fallback')) {
+        fx.config.forceFallback = true;
     }
-    return contexts.size;
-  }
+    const only = q.get('only') ? q.get('only').split(',') : null;
+    const list = document.getElementById('list');
+    const index = document.getElementById('index');
+    const swatches = document.getElementById('swatches');
 
-  // the dither object: one live at a time, switched here (a real page shows one object)
-  const OBJECTS = {
-    headphones: ['Headphones', 'Over-ear, wireless'],
-    chair: ['Office chair', 'Swivel seat on five castors'],
-    camera: ['Camera', 'Mirrorless, with a zoom lens'],
-    drone: ['Drone', 'Four rotors and a camera'],
-  };
-  let object = OBJECTS[q.get('object')] ? q.get('object') : 'headphones';
-  // print (ordered dither, the default) or studio (a smooth shaded render: no picker until it is anti-aliased; ?render=studio)
-  let render = q.get('render') === 'studio' ? 'studio' : 'print';
+    /*
+      The budget: a laptop's integrated GPU shares its memory with everything else, so this page never
+      holds more than 4 live WebGL contexts. A part is started when it comes near the viewport and
+      destroyed when it leaves it; still parts draw once and free their context; fx.js frees any idle
+      off-screen context past 4. liveGL() counts the contexts that are open right now.
+    */
+    fx.config.maxLive = 4;
+    const contexts = new Set();
+    let peakGL = 0;
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+        const c = getContext.call(this, type, ...rest);
+        if (c && /webgl/i.test(type) && !contexts.has(c)) {
+            contexts.add(c);
+            peakGL = Math.max(peakGL, liveGL());
+        }
+        return c;
+    };
 
-  function applyPalette(p) {
-    const c = fx.color;
-    const action = c.contrast(p.accent, p.bg) >= 2.2 ? p.accent : p.ink;
-    const actionInk = action === p.accent ? p.accentInk : p.bg;
-    const s = document.documentElement.style;
-    const set = (k, v) => s.setProperty(k, v);
-    set('--p-bg', p.bg);
-    set('--p-surface', p.surface);
-    set('--p-ink', p.ink);
-    set('--p-muted', p.muted);
-    set('--p-accent', p.accent);
-    set('--p-accent-ink', p.accentInk);
-    set('--p-action', action);
-    set('--p-action-ink', actionInk);
-    document.documentElement.style.colorScheme = c.isDark(p.bg) ? 'dark' : 'light';
-    for (const b of swatches.children) {
-      b.setAttribute('aria-pressed',
-          String(b.dataset.id === p.id));
+    function liveGL() {
+        for (const c of contexts) {
+            if (c.isContextLost()) {
+                contexts.delete(c);
+            }
+        }
+        return contexts.size;
     }
-  }
 
-  async function load(entry) {
-    const base = `./${entry.id}/`;
-    const [meta, html, mod] = await Promise.all([
-      fetch(base + 'meta.json').then(r => (r.ok ? r.json() : null)),
-      fetch(base + 'component.html').then(r => (r.ok ? r.text() : null)),
-      import(base + 'component.js').catch(err => {
-        console.warn(entry.id, err);
-        return null;
-      }),
-    ]).catch(() => [null, null, null]);
-    if (!meta || !html || !mod) {
-      return null;
+    // the dither object: one live at a time, switched here (a real page shows one object)
+    const OBJECTS = {
+        headphones: ['Headphones', 'Over-ear, wireless'],
+        chair: ['Office chair', 'Swivel seat on five castors'],
+        camera: ['Camera', 'Mirrorless, with a zoom lens'],
+        drone: ['Drone', 'Four rotors and a camera'],
+    };
+    let object = OBJECTS[q.get('object')] ? q.get('object') : 'headphones';
+    // print (ordered dither, the default) or studio (a smooth shaded render: no picker until it is anti-aliased; ?render=studio)
+    let render = q.get('render') === 'studio' ? 'studio' : 'print';
+
+    function applyPalette(p) {
+        const c = fx.color;
+        const action = c.contrast(p.accent, p.bg) >= 2.2 ? p.accent : p.ink;
+        const actionInk = action === p.accent ? p.accentInk : p.bg;
+        const s = document.documentElement.style;
+        const set = (k, v) => s.setProperty(k, v);
+        set('--p-bg', p.bg);
+        set('--p-surface', p.surface);
+        set('--p-ink', p.ink);
+        set('--p-muted', p.muted);
+        set('--p-accent', p.accent);
+        set('--p-accent-ink', p.accentInk);
+        set('--p-action', action);
+        set('--p-action-ink', actionInk);
+        document.documentElement.style.colorScheme = c.isDark(p.bg) ? 'dark' : 'light';
+        for (const b of swatches.children) {
+            b.setAttribute('aria-pressed',
+                String(b.dataset.id === p.id));
+        }
     }
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = base + 'component.css';
-    document.head.append(link);
-    await new Promise(r => {
-      link.onload = link.onerror = r;
-    });
-    return {...entry, meta, html, mod};
-  }
 
-  function section(e, n) {
-    const s = document.createElement('section');
-    s.className = 'sc' + (e.half ? ' is-half' : '');
-    s.id = e.id;
-    const fxList = (e.meta.effects || []).map(
-        id => `<li class="${id === e.meta.default ? 'is-on' : ''}">${id}</li>`).join('');
-    const pick = e.id === 'fx-dither-object'
-        ? `<div class="sc__pick" role="group" aria-label="Object">${Object.keys(OBJECTS).map(
-            k => `<button type="button" data-object="${k}" aria-pressed="${k
-            === object}">${OBJECTS[k][0]}</button>`).join('')}</div>`
-        : '';
-    s.innerHTML = `
+    async function load(entry) {
+        const base = `./${entry.id}/`;
+        const [meta, html, mod] = await Promise.all([
+            fetch(base + 'meta.json').then(r => (r.ok ? r.json() : null)),
+            fetch(base + 'component.html').then(r => (r.ok ? r.text() : null)),
+            import(base + 'component.js').catch(err => {
+                console.warn(entry.id, err);
+                return null;
+            }),
+        ]).catch(() => [null, null, null]);
+        if (!meta || !html || !mod) {
+            return null;
+        }
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = base + 'component.css';
+        document.head.append(link);
+        await new Promise(r => {
+            link.onload = link.onerror = r;
+        });
+        return {...entry, meta, html, mod};
+    }
+
+    function section(e, n) {
+        const s = document.createElement('section');
+        s.className = 'sc' + (e.half ? ' is-half' : '');
+        s.id = e.id;
+        const fxList = (e.meta.effects || []).map(
+            id => `<li class="${id === e.meta.default ? 'is-on' : ''}">${id}</li>`).join('');
+        const pick = e.id === 'fx-dither-object'
+            ? `<div class="sc__pick" role="group" aria-label="Object">${Object.keys(OBJECTS).map(
+                k => `<button type="button" data-object="${k}" aria-pressed="${k
+                === object}">${OBJECTS[k][0]}</button>`).join('')}</div>`
+            : '';
+        s.innerHTML = `
       <div class="sc__meta">
         <span class="sc__no">${String(n).padStart(2, '0')}</span>
         <h2 class="sc__name">${e.meta.name}</h2>
@@ -657,156 +658,156 @@
         ${e.note ? `<p class="sc__note">${e.note}</p>` : ''}
       </div>
       <div class="sc__stage ${e.stage || ''}"></div>`;
-    return s;
-  }
-
-  // the markup is placed at once (the page keeps its full height); the scripts run only near the viewport
-  function markup(e) {
-    const stage = e.section.querySelector('.sc__stage');
-    stage.innerHTML = e.html;
-    if (e.id === 'fx-dither-object') {
-      const fig = stage.querySelector('.cx-obj');
-      fig.dataset.cxObject = object;
-      if (render === 'studio') {
-        fig.dataset.cxRender = 'studio';
-      } else {
-        delete fig.dataset.cxRender;
-      }
-      fig.querySelector('.cx-obj__stage').removeAttribute('aria-label');
+        return s;
     }
-    return stage;
-  }
 
-  function start(e) {
-    if (e.ctrl) {
-      return;
-    }
-    const stage = markup(e);
-    try {
-      e.ctrl = e.mod.default(stage.firstElementChild || stage) || {
-        destroy() {
+    // the markup is placed at once (the page keeps its full height); the scripts run only near the viewport
+    function markup(e) {
+        const stage = e.section.querySelector('.sc__stage');
+        stage.innerHTML = e.html;
+        if (e.id === 'fx-dither-object') {
+            const fig = stage.querySelector('.cx-obj');
+            fig.dataset.cxObject = object;
+            if (render === 'studio') {
+                fig.dataset.cxRender = 'studio';
+            } else {
+                delete fig.dataset.cxRender;
+            }
+            fig.querySelector('.cx-obj__stage').removeAttribute('aria-label');
         }
-      };
-    } catch (err) {
-      console.error(e.id, err);
-      e.ctrl = {
-        destroy() {
+        return stage;
+    }
+
+    function start(e) {
+        if (e.ctrl) {
+            return;
         }
-      };
+        const stage = markup(e);
+        try {
+            e.ctrl = e.mod.default(stage.firstElementChild || stage) || {
+                destroy() {
+                }
+            };
+        } catch (err) {
+            console.error(e.id, err);
+            e.ctrl = {
+                destroy() {
+                }
+            };
+        }
     }
-  }
 
-  function stop(e) {
-    if (!e.ctrl) {
-      return;
+    function stop(e) {
+        if (!e.ctrl) {
+            return;
+        }
+        try {
+            e.ctrl.destroy?.();
+        } catch (err) {
+            console.warn(e.id, err);
+        }
+        fx.unmountAll(e.section);
+        e.ctrl = null;
     }
-    try {
-      e.ctrl.destroy?.();
-    } catch (err) {
-      console.warn(e.id, err);
-    }
-    fx.unmountAll(e.section);
-    e.ctrl = null;
-  }
 
-  function setPalette(p, entries) {
-    entries.forEach(stop);
-    applyPalette(p);
+    function setPalette(p, entries) {
+        entries.forEach(stop);
+        applyPalette(p);
+        try {
+            localStorage.setItem('cx-palette', p.id);
+        } catch (_) {
+        }
+        requestAnimationFrame(() => entries.forEach(e => (e.near ? start(e) : markup(e))));
+    }
+
+    let saved = null;
     try {
-      localStorage.setItem('cx-palette', p.id);
+        saved = localStorage.getItem('cx-palette');
     } catch (_) {
     }
-    requestAnimationFrame(() => entries.forEach(e => (e.near ? start(e) : markup(e))));
-  }
+    const first = PALETTES.find(p => p.id === q.get('palette')) || PALETTES.find(p => p.id === saved)
+        || PALETTES[0];
+    for (const p of PALETTES) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.id = p.id;
+        b.title = p.name;
+        b.setAttribute('aria-label', p.name);
+        b.style.setProperty('--sw-bg', p.bg);
+        b.style.setProperty('--sw-accent', p.accent);
+        b.style.setProperty('--sw-ink', p.ink);
+        swatches.append(b);
+    }
+    applyPalette(first);
 
-  let saved = null;
-  try {
-    saved = localStorage.getItem('cx-palette');
-  } catch (_) {
-  }
-  const first = PALETTES.find(p => p.id === q.get('palette')) || PALETTES.find(p => p.id === saved)
-      || PALETTES[0];
-  for (const p of PALETTES) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.id = p.id;
-    b.title = p.name;
-    b.setAttribute('aria-label', p.name);
-    b.style.setProperty('--sw-bg', p.bg);
-    b.style.setProperty('--sw-accent', p.accent);
-    b.style.setProperty('--sw-ink', p.ink);
-    swatches.append(b);
-  }
-  applyPalette(first);
+    const wanted = COMPONENTS.filter(c => !only || only.includes(c.id));
+    const entries = (await Promise.all(wanted.map(load))).filter(Boolean);
+    document.getElementById('count').textContent = `${entries.length} parts`;
+    entries.forEach((e, i) => {
+        e.section = section(e, i + 1);
+        list.append(e.section);
+        markup(e);
+        const a = document.createElement('a');
+        a.href = '#' + e.id;
+        a.innerHTML = `<span>${String(i + 1).padStart(2, '0')}</span>${e.meta.name}`;
+        index.append(a);
+    });
+    await document.fonts.ready;
+    const near = new IntersectionObserver(seen => {
+        for (const en of seen) {
+            const e = entries.find(x => x.section === en.target);
+            if (!e) {
+                continue;
+            }
+            e.near = en.isIntersecting;
+            if (e.near) {
+                start(e);
+            } else {
+                stop(e);
+            }
+        }
+    }, {rootMargin: '10% 0px'});
+    entries.forEach(e => near.observe(e.section));
+    setTimeout(() => {
+        document.documentElement.dataset.ready = '1';
+    }, 1500);
 
-  const wanted = COMPONENTS.filter(c => !only || only.includes(c.id));
-  const entries = (await Promise.all(wanted.map(load))).filter(Boolean);
-  document.getElementById('count').textContent = `${entries.length} parts`;
-  entries.forEach((e, i) => {
-    e.section = section(e, i + 1);
-    list.append(e.section);
-    markup(e);
-    const a = document.createElement('a');
-    a.href = '#' + e.id;
-    a.innerHTML = `<span>${String(i + 1).padStart(2, '0')}</span>${e.meta.name}`;
-    index.append(a);
-  });
-  await document.fonts.ready;
-  const near = new IntersectionObserver(seen => {
-    for (const en of seen) {
-      const e = entries.find(x => x.section === en.target);
-      if (!e) {
-        continue;
-      }
-      e.near = en.isIntersecting;
-      if (e.near) {
-        start(e);
-      } else {
+    swatches.addEventListener('click', ev => {
+        const b = ev.target.closest('button');
+        if (!b) {
+            return;
+        }
+        const p = PALETTES.find(x => x.id === b.dataset.id);
+        if (p) {
+            setPalette(p, entries);
+        }
+    });
+    list.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-object], [data-render]');
+        if (!b || !(OBJECTS[b.dataset.object] || b.dataset.render)) {
+            return;
+        }
+        if (b.dataset.render) {
+            render = b.dataset.render;
+        } else {
+            object = b.dataset.object;
+        }
+        b.parentElement.querySelectorAll('button').forEach(
+            x => x.setAttribute('aria-pressed', String(x === b)));
+        const e = entries.find(x => x.id === 'fx-dither-object');
         stop(e);
-      }
-    }
-  }, {rootMargin: '10% 0px'});
-  entries.forEach(e => near.observe(e.section));
-  setTimeout(() => {
-    document.documentElement.dataset.ready = '1';
-  }, 1500);
-
-  swatches.addEventListener('click', ev => {
-    const b = ev.target.closest('button');
-    if (!b) {
-      return;
-    }
-    const p = PALETTES.find(x => x.id === b.dataset.id);
-    if (p) {
-      setPalette(p, entries);
-    }
-  });
-  list.addEventListener('click', ev => {
-    const b = ev.target.closest('[data-object], [data-render]');
-    if (!b || !(OBJECTS[b.dataset.object] || b.dataset.render)) {
-      return;
-    }
-    if (b.dataset.render) {
-      render = b.dataset.render;
-    } else {
-      object = b.dataset.object;
-    }
-    b.parentElement.querySelectorAll('button').forEach(
-        x => x.setAttribute('aria-pressed', String(x === b)));
-    const e = entries.find(x => x.id === 'fx-dither-object');
-    stop(e);
-    if (e.near) {
-      start(e);
-    } else {
-      markup(e);
-    }
-  });
-  window.__cx = {
-    entries,
-    setPalette: id => setPalette(PALETTES.find(p => p.id === id), entries),
-    setObject: k => list.querySelector(`[data-object="${k}"]`)?.click(),
-    gl: () => ({live: liveGL(), peak: peakGL, started: entries.filter(e => e.ctrl).map(e => e.id)}),
-  };
+        if (e.near) {
+            start(e);
+        } else {
+            markup(e);
+        }
+    });
+    window.__cx = {
+        entries,
+        setPalette: id => setPalette(PALETTES.find(p => p.id === id), entries),
+        setObject: k => list.querySelector(`[data-object="${k}"]`)?.click(),
+        gl: () => ({live: liveGL(), peak: peakGL, started: entries.filter(e => e.ctrl).map(e => e.id)}),
+    };
 </script>
 
 </body>

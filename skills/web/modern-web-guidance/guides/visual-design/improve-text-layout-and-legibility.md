@@ -72,8 +72,8 @@ p, blockquote, li, .pretty-text {
 * **Targeted Application:** DO NOT apply `text-wrap: balance` globally (e.g.,
   `* { text-wrap: balance; }`). The iterative "binary search" algorithm used by browsers is
   computationally expensive. Limit its use to specific, short text elements.
-* **Interaction with Width:** `text-wrap: balance` does not change the container's width
-  (`inline-size`). It only affects how text wraps *within* that width. This can leave empty space at
+* **Interaction with Width:** `text-wrap: balance` does not change the container's width (`inline-size`). It only
+  affects how text wraps *within* that width. This can leave empty space at
   the end of the container, which may affect layouts relying on full-width text blocks.
 
 #### text-wrap: pretty
@@ -90,8 +90,7 @@ p, blockquote, li, .pretty-text {
 ### Fallback strategies
 
 Baseline status for text-wrap: balance: Newly available. It's been Baseline since 2024-05-13.
-Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 121 (Dec 2023), and Safari 17.5
-(May 2024).
+Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 121 (Dec 2023), and Safari 17.5 (May 2024).
 
 Browser support for text-wrap: pretty: Limited availability.
 Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), and Safari 26 (Sep 2025).

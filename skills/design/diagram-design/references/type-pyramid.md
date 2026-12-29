@@ -20,8 +20,7 @@ Don't mix orientations on one diagram.
 - Each layer has:
     - **Name label** centered inside the trapezoid — Geist 12–14px 600.
     - **Sublabel** below or beside the name — Geist Mono 9–10px.
-    - **Side annotation** (right or left) — optional. For funnels: drop-off percentage here
-      (`−40%`).
+    - **Side annotation** (right or left) — optional. For funnels: drop-off percentage here (`−40%`).
 - Fill: subtle graded tints OR all paper-2 with hairline dividers (cleaner). Pick one.
 - Stroke: 1px hairline between layers; outer silhouette 1px muted or ink.
 - **Coral on ONE layer only**: apex of pyramid, conversion layer of funnel, or critical bottleneck.

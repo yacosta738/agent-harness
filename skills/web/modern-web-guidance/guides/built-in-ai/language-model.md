@@ -99,8 +99,8 @@ complete response rather than each chunk (WCAG 4.1.3 Status Messages). Don't mov
 streams in.
 
 **MANDATORY:** If the output language differs from the page language, set `lang` on the output
-element to the language declared in `expectedOutputs`, so screen readers pronounce it correctly
-(WCAG 3.1.2 Language of Parts).
+element to the language declared in `expectedOutputs`, so screen readers pronounce it correctly (WCAG 3.1.2 Language of
+Parts).
 
 ### Multimodal Input
 
@@ -484,8 +484,8 @@ that ship this API. Default automation setups can block on-device AI, so `availa
   `--chrome-arg`. Puppeteer-based tools pass `--disable-features=OptimizationHints` by default, and
   Chrome for Testing and non-Stable channels turn off on-device AI in new profiles.
 - **Microsoft Edge (version 158 or later):** Use a dedicated automation profile. In that profile,
-  open `edge://flags`, enable the flag for each API you test (for example **Prompt API** or
-  **Summarizer API**), and restart. In Canary, Dev, and Beta, enabling one of these flags also turns
+  open `edge://flags`, enable the flag for each API you test (for example **Prompt API** or **Summarizer API**), and
+  restart. In Canary, Dev, and Beta, enabling one of these flags also turns
   on the **On-device AI** setting. `Translator` and `LanguageDetector` need no flag. Launch Edge
   with that profile; with `chrome-devtools-mcp`, set `--executablePath` to the Edge binary and
   `--userDataDir` to the profile directory. `edge://on-device-internals` must report a device

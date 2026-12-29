@@ -118,8 +118,8 @@ When assessing risk for skill or prompt modifications:
 
 - **Consider behavioral impact** — A skill change alters how the agent prepares PRs, publishes
   changes, or makes decisions. A defect here affects every future PR or publish action.
-- **Risk may be Medium** — If the change modifies agent decision-making in a high-frequency path
-  (e.g., PR preparation, publish flow), classify risk as Medium even if the diff is small.
+- **Risk may be Medium** — If the change modifies agent decision-making in a high-frequency path (e.g., PR preparation,
+  publish flow), classify risk as Medium even if the diff is small.
 - **Explain the behavioral change** — The risk justification should state that the modification
   alters agent behavior, not just that it changes documentation.
 

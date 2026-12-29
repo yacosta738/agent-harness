@@ -33,8 +33,7 @@ Each `InteractionContentfulPaint` entry provides:
   hard navigation time origin.
 - `paintTime` and `presentationTime`: When the rendering phase ended and when the painted pixels
   were drawn on screen.
-- `duration`: The elapsed time from interaction start to paint presentation
-  (`presentationTime - startTime`).
+- `duration`: The elapsed time from interaction start to paint presentation (`presentationTime - startTime`).
 - `largestContentfulPaint`: A snapshot `LargestContentfulPaint` object containing details about the
   largest painted element for that interaction so far (`element`, `size`, `url`, `id`, `renderTime`,
   `loadTime`).
@@ -79,8 +78,8 @@ URL change and a contentful paint. To calculate LCP for each soft navigation:
 1. Observe both `'soft-navigation'` and `'interaction-contentful-paint'` entries with
    `buffered: true`.
 2. **MANDATORY:** When a `'soft-navigation'` entry is received, seed its initial LCP candidate by
-   calling `softNavEntry.getLargestInteractionContentfulPaint()`. If the application painted content
-   *before* updating the URL (for example, rendering a view and then calling `history.pushState()`),
+   calling `softNavEntry.getLargestInteractionContentfulPaint()`. If the application painted content *before* updating
+   the URL (for example, rendering a view and then calling `history.pushState()`),
    those early `interaction-contentful-paint` entries were emitted before the `soft-navigation`
    entry and still carry the *previous* `navigationId`.
 3. **MANDATORY:** Correlate subsequent `'interaction-contentful-paint'` entries to the active soft
@@ -233,8 +232,7 @@ Supported by: Chrome 151 (Jul 2026) and Edge 151 (Jul 2026).
 Unsupported in: Firefox and Safari.
 
 If your Baseline target includes browsers that do not support `InteractionContentfulPaint` or
-`PerformanceSoftNavigation`, treat these APIs as a progressive enhancement for Real User Monitoring
-(RUM):
+`PerformanceSoftNavigation`, treat these APIs as a progressive enhancement for Real User Monitoring (RUM):
 
 1. **Feature detection and graceful degradation:** Guard observer registration with
    `PerformanceObserver.supportedEntryTypes?.includes('interaction-contentful-paint')` and

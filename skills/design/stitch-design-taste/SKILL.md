@@ -13,8 +13,8 @@ language — descriptive, natural-language rules paired with precise values that
 interpret to produce premium, non-generic interfaces.
 
 The generated `DESIGN.md` serves as the **single source of truth** for prompting Stitch to generate
-new screens that align with a curated, high-agency design language. Stitch interprets design through
-**"Visual Descriptions"** supported by specific color values, typography specs, and component
+new screens that align with a curated, high-agency design language. Stitch interprets design through **"Visual
+Descriptions"** supported by specific color values, typography specs, and component
 behaviors.
 
 ## Prerequisites
@@ -129,8 +129,8 @@ Every design must work across all viewports:
 
 - **Spring Physics default:** `stiffness: 100, damping: 20` — premium, weighty feel. No linear
   easing
-- **Perpetual Micro-Interactions:** Every active component should have an infinite loop state
-  (Pulse, Typewriter, Float, Shimmer)
+- **Perpetual Micro-Interactions:** Every active component should have an infinite loop state (Pulse, Typewriter, Float,
+  Shimmer)
 - **Staggered Orchestration:** Never mount lists instantly — use cascade delays for waterfall
   reveals
 - **Performance:** Animate exclusively via `transform` and `opacity`. Never animate `top`, `left`,

@@ -86,8 +86,8 @@ try {
 
 ### "@callable method returns undefined"
 
-**Cause:** Method doesn't return JSON-serializable value, or has non-serializable types
-**Solution:** Ensure return values are plain objects/arrays/primitives:
+**Cause:** Method doesn't return JSON-serializable value, or has non-serializable types **Solution:** Ensure return
+values are plain objects/arrays/primitives:
 
 ```ts
 // ❌ Returns class instance
@@ -109,8 +109,8 @@ getData()
 
 ### "Resumable stream not resuming"
 
-**Cause:** Stream ID must be deterministic for resumption to work **Solution:** Use AIChatAgent
-(automatic) or ensure consistent stream IDs:
+**Cause:** Stream ID must be deterministic for resumption to work **Solution:** Use AIChatAgent (automatic) or ensure
+consistent stream IDs:
 
 ```ts
 // AIChatAgent handles this automatically

@@ -169,8 +169,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 
@@ -235,8 +235,7 @@ trigger's `getBoundingClientRect()` in a `beforetoggle` event listener.
 ### Linear easing
 
 Baseline status for linear() easing: Widely available. It's been Baseline since 2023-12-11.
-Supported by: Chrome 113 (May 2023), Edge 113 (May 2023), Firefox 112 (Apr 2023), and Safari 17.2
-(Dec 2023).
+Supported by: Chrome 113 (May 2023), Edge 113 (May 2023), Firefox 112 (Apr 2023), and Safari 17.2 (Dec 2023).
 
 Browsers without `linear()` drop the declaration that uses it, so precede it with one that uses a
 keyword such as `ease-out`, as the fade-in above does. Write `linear()` inline, not through a custom

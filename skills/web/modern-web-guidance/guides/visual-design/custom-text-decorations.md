@@ -95,8 +95,8 @@ Set `text-decoration-skip-ink` to choose the behavior:
 }
 ```
 
-Do not declare `text-decoration-skip-spaces` unless the decoration should visibly cover padding
-(`none`) or break between every word (`all`). Ordinary inline text, such as the text of a link, has
+Do not declare `text-decoration-skip-spaces` unless the decoration should visibly cover padding (`none`) or break
+between every word (`all`). Ordinary inline text, such as the text of a link, has
 no leading or trailing spaces, so the declaration does nothing.
 
 ## Trim or extend the line with an inset
@@ -255,8 +255,7 @@ Baseline target: if it includes browsers without a property, apply the matching 
 
 Baseline status for text-decoration-skip-ink: all: Newly available. It's been Baseline since
 2026-05-07.
-Supported by: Chrome 148 (May 2026), Edge 148 (May 2026), Firefox 75 (Apr 2020), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 148 (May 2026), Edge 148 (May 2026), Firefox 75 (Apr 2020), and Safari 15.4 (Mar 2022).
 
 If your Baseline target does not support `text-decoration-skip-ink: all`, the declaration is ignored
 and the browser keeps `auto`. Latin descenders are still skipped; only scripts that `auto` does not

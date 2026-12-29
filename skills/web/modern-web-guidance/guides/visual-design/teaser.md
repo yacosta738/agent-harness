@@ -105,24 +105,22 @@ hard edge.
     - Give each a larger `backdrop-filter: blur()` radius than the one before (e.g. `1px`, `2px`,
       `4px`, `8px`).
     - Give each a `mask-image` band that overlaps its neighbours, so the steps blend.
-    - This costs one element and one compositing pass per step. DO NOT use an SVG filter
-      (`backdrop-filter: url(…)`) to avoid the extra elements.
+    - This costs one element and one compositing pass per step. DO NOT use an SVG filter (`backdrop-filter: url(…)`) to
+      avoid the extra elements.
 
 ## Fallback strategies
 
 ### Fallbacks & browser support for masks
 
 Baseline status for Masks: Widely available. It's been Baseline since 2023-12-07.
-Supported by: Chrome 120 (Dec 2023), Edge 120 (Dec 2023), Firefox 53 (Apr 2017), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 120 (Dec 2023), Edge 120 (Dec 2023), Firefox 53 (Apr 2017), and Safari 15.4 (Mar 2022).
 
 No fallback is needed. DO NOT add `-webkit-mask-image` declarations.
 
 ### Fallbacks & browser support for the `lh` unit
 
 Baseline status for lh unit: Widely available. It's been Baseline since 2023-11-21.
-Supported by: Chrome 109 (Jan 2023), Edge 109 (Jan 2023), Firefox 120 (Nov 2023), and Safari 16.4
-(Mar 2023).
+Supported by: Chrome 109 (Jan 2023), Edge 109 (Jan 2023), Firefox 120 (Nov 2023), and Safari 16.4 (Mar 2023).
 
 No fallback is needed.
 

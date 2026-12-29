@@ -14,8 +14,8 @@ To animate an element when toggling its visibility via an attribute (e.g., `hidd
 
 1. **Define the visible state**: Set the final property values (e.g., `opacity: 1`) on the base
    class.
-2. **Define the entry starting state**: Use `@starting-style` to specify the values to transition
-   *from* when the element becomes visible.
+2. **Define the entry starting state**: Use `@starting-style` to specify the values to transition *from* when the
+   element becomes visible.
 3. **Enable discrete transitions**: Include `display` in the `transition` property and use
    `transition-behavior: allow-discrete`.
 4. **Define the exit state**: Set the target values in the `hidden` attribute.
@@ -118,14 +118,12 @@ element.remove();
 ## Fallback strategies
 
 Baseline status for @starting-style: Newly available. It's been Baseline since 2024-08-06.
-Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.5
-(May 2024).
+Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.5 (May 2024).
 
 ### Fallbacks & browser support for transition-behavior
 
 Baseline status for transition-behavior: Newly available. It's been Baseline since 2024-08-06.
-Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4 (Mar 2024).
 
 Browser support for the css.properties.transition-behavior.transitionable_display capability:
 Limited availability.

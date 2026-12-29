@@ -70,9 +70,9 @@ clobbering them, while the accessibility tree still sees the correct role and st
   resolve **outward**: an element inside a shadow tree can point at a target in the Light DOM or any
   ancestor tree (including slotted content), so you can label a shadow-internal control from Light
   DOM content — something `id` references can't express.
-- They do **not** resolve **inward**: an element can't reference *into* a descendant shadow tree
-  (e.g. a host can't be labeled by its own shadow content). For that direction the emerging
-  **Reference Target** mechanism is the standards direction, but it is not yet broadly available.
+- They do **not** resolve **inward**: an element can't reference *into* a descendant shadow tree (e.g. a host can't be
+  labeled by its own shadow content). For that direction the emerging **Reference Target** mechanism is the standards
+  direction, but it is not yet broadly available.
 - When a relationship can't be expressed either way, keep it within one tree (render the label in
   the same tree) or use `aria-label` text instead of an `id` reference.
 
@@ -80,8 +80,7 @@ clobbering them, while the accessibility tree still sees the correct role and st
 
 Baseline status for ARIA attribute reflection: Widely available. It's been Baseline since
 2023-10-24.
-Supported by: Chrome 103 (Jun 2022), Edge 103 (Jun 2022), Firefox 119 (Oct 2023), and Safari 16.4
-(Mar 2023).
+Supported by: Chrome 103 (Jun 2022), Edge 103 (Jun 2022), Firefox 119 (Oct 2023), and Safari 16.4 (Mar 2023).
 
 Where the `ElementInternals` ARIA mixin is unavailable, set the role and ARIA state as attributes on
 the host instead (`this.setAttribute('role', 'switch')`). It works everywhere, at the cost of
@@ -89,8 +88,7 @@ putting attributes in the DOM that a consumer could override.
 
 Baseline status for the api.Element.ariaLabelledByElements capability: Newly available. It's been
 Baseline since 2025-04-04.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 136 (Mar 2025), and Safari 16.4
-(Mar 2023).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 136 (Mar 2025), and Safari 16.4 (Mar 2023).
 
 Where the reflected ARIA *element* properties are unavailable, use an `id`-based `aria-*` attribute
 for same-tree relationships; a cross-boundary label has no `id`-based equivalent, so fall back to

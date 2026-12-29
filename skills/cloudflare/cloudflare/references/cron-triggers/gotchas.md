@@ -15,13 +15,13 @@ no local timezone support **Solution:** Convert local time to UTC manually
 - 2am EST (UTC-5) → `(2 - (-5) + 24) % 24 = 7` → `0 7 * * *`
 - 6pm JST (UTC+9) → `(18 - 9 + 24) % 24 = 33 % 24 = 9` → `0 9 * * *`
 
-**Daylight Saving Time:** Adjust manually when DST changes, or schedule at times unaffected by DST
-(e.g., 2am-4am local time usually safe)
+**Daylight Saving Time:** Adjust manually when DST changes, or schedule at times unaffected by DST (e.g., 2am-4am local
+time usually safe)
 
 ### "Cron Not Executing"
 
-**Cause:** Missing `scheduled()` export, invalid syntax, propagation delay (<15min), or plan limits
-**Solution:** Verify export exists, validate at crontab.guru, wait 15+ min after deploy, check plan
+**Cause:** Missing `scheduled()` export, invalid syntax, propagation delay (<15min), or plan limits **Solution:** Verify
+export exists, validate at crontab.guru, wait 15+ min after deploy, check plan
 limits
 
 ### "Duplicate Executions"
@@ -120,8 +120,8 @@ export default {
 
 ### "Security Concerns"
 
-**Problem:** `__scheduled` endpoint exposed in production allows unauthorized cron triggering
-**Cause:** Testing endpoint available in deployed Workers **Solution:** Block `__scheduled` in
+**Problem:** `__scheduled` endpoint exposed in production allows unauthorized cron triggering **Cause:** Testing
+endpoint available in deployed Workers **Solution:** Block `__scheduled` in
 production:
 
 ```typescript

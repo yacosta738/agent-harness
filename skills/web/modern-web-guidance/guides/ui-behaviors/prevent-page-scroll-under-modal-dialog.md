@@ -59,8 +59,8 @@ dialog::backdrop {
 - **DO NOT** use `overflow: clip` or `overflow: visible` on `dialog::backdrop` or `dialog`. Neither
   value establishes a scroll container, so `overscroll-behavior` will not apply.
 - **DO NOT** apply `overflow: hidden` or `position: fixed` to `<html>` or `<body>` to lock
-  background scrolling when a dialog opens. Mutating root overflow removes the page scrollbar
-  (causing horizontal layout shift), can reset or jump the page scroll position, and can break
+  background scrolling when a dialog opens. Mutating root overflow removes the page scrollbar (causing horizontal layout
+  shift), can reset or jump the page scroll position, and can break
   `position: sticky` elements on the underlying page.
 
 ## Fallback Strategies

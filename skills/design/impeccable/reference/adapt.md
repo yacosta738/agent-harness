@@ -235,8 +235,8 @@ its deep responsive reference in one place.
 
 #### Mobile-First: Write It Right
 
-Start with base styles for mobile, use `min-width` queries to layer complexity. Desktop-first
-(`max-width`) means mobile loads unnecessary styles first.
+Start with base styles for mobile, use `min-width` queries to layer complexity. Desktop-first (`max-width`) means mobile
+loads unnecessary styles first.
 
 #### Breakpoints: Content-Driven
 

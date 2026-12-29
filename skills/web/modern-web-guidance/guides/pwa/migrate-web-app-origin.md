@@ -21,8 +21,8 @@ server-side synchronization.
 
 ### 1. Verification of "Same-Site" status
 
-MANDATORY: Both the new and old origins MUST be **"Same-Site"**. They must share the same
-**Registrable Domain (eTLD+1)**.
+MANDATORY: Both the new and old origins MUST be **"Same-Site"**. They must share the same **Registrable Domain (
+eTLD+1)**.
 
 * **Allowed**: Migrating from `app.example.com` to `new.example.com` (both share `example.com`).
 * **Allowed**: Migrating from `example.com/app1` to `example.com/app2`.

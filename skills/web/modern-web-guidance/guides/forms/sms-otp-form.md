@@ -105,8 +105,8 @@ Enforce the following formatting rules on the outgoing SMS message:
   containing the code so users typing it manually on another device can read it easily.
 - **Place `@<domain> #<otp>` on the very last line**: The `@` character must be the first character
   of the final line, with no trailing lines or signature text after it.
-- **Use only the host domain**: Do not include a URL scheme (`https://` or `http://`), port
-  (`:8080`), or path (`/verify`) in the `@domain` token.
+- **Use only the host domain**: Do not include a URL scheme (`https://` or `http://`), port (`:8080`), or path
+  (`/verify`) in the `@domain` token.
 - **Separate tokens with a single space**: Place exactly one space between `@<domain>` and `#<otp>`,
   and never include whitespace inside the domain or between `#` and the code.
 
@@ -130,8 +130,8 @@ directly into the lifecycle and submission handler of your verification UI:
 - **Trigger the application's submission handler (`form.requestSubmit()`)**: When
   `navigator.credentials.get()` resolves with `otp`, set `otpInput.value = otp.code` and call
   `form.requestSubmit()` (or invoke your verification function directly). Do **NOT** call
-  `form.submit()`, because `form.submit()` bypasses `submit` event listeners
-  (`event.preventDefault()` / `fetch()` handlers) and skips native constraint validation.
+  `form.submit()`, because `form.submit()` bypasses `submit` event listeners (`event.preventDefault()` / `fetch()`
+  handlers) and skips native constraint validation.
 
 ```javascript
 const otpForm = document.getElementById('otp-form');
@@ -200,9 +200,8 @@ for embedded payment confirmation flows (such as 3D Secure verification where `s
 an issuer challenge from `bank.example`). Supporting WebOTP inside a cross-origin `<iframe>`
 requires three coordinated configurations:
 
-1. **Bind both origins on the last line of the SMS**: List the top-level embedding domain first
-   (`@shop.example`), followed by `#<otp>`, followed by a space and the embedded iframe domain
-   (`@bank.example`):
+1. **Bind both origins on the last line of the SMS**: List the top-level embedding domain first (`@shop.example`),
+   followed by `#<otp>`, followed by a space and the embedded iframe domain (`@bank.example`):
 
 ```text
 Your verification code is 123456.

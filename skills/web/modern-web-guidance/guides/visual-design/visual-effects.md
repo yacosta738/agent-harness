@@ -126,8 +126,8 @@ for multi-part breakdowns.
 
 Text and icons placed over a gradient or pattern background, and text filled with a gradient, need
 enough contrast against every color in the gradient. Check them against each color stop: at least
-4.5:1 for text, 3:1 for large text (at least 24px, or at least 18.66px bold), and 3:1 for icons
-(WCAG 1.4.3 Contrast (Minimum), WCAG 1.4.11 Non-text Contrast). For more on contrast, see `color`
+4.5:1 for text, 3:1 for large text (at least 24px, or at least 18.66px bold), and 3:1 for icons (WCAG 1.4.3 Contrast
+(Minimum), WCAG 1.4.11 Non-text Contrast). For more on contrast, see `color`
 (via `npx -y modern-web-guidance@latest retrieve "color"`).
 
 ```css

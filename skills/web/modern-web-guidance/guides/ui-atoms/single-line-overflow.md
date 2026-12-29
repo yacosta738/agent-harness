@@ -242,8 +242,8 @@ still reveals.
 ```
 
 The duration is fixed, so longer text scrolls faster. CSS cannot measure the text, so if a constant
-speed matters, set a `--scroll-width` custom property from script to the hidden width
-(`scrollWidth - clientWidth`, as a number) in the `ResizeObserver` from the detection section below,
+speed matters, set a `--scroll-width` custom property from script to the hidden width (`scrollWidth - clientWidth`, as a
+number) in the `ResizeObserver` from the detection section below,
 and derive the duration from it, for both the scroll and the fade:
 
 ```css
@@ -453,8 +453,7 @@ Container queries and their units are widely available. No fallback is needed.
 ### Fallbacks & browser support for masks
 
 Baseline status for Masks: Widely available. It's been Baseline since 2023-12-07.
-Supported by: Chrome 120 (Dec 2023), Edge 120 (Dec 2023), Firefox 53 (Apr 2017), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 120 (Dec 2023), Edge 120 (Dec 2023), Firefox 53 (Apr 2017), and Safari 15.4 (Mar 2022).
 
 Masks, including `mask-composite` and `mask-clip: no-clip`, are widely available. No fallback is
 needed.

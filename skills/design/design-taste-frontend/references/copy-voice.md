@@ -29,8 +29,7 @@ copy, used the same way on every page:
 Professional copy uses the same devices. What separates it is five things: its details are **true**
 (and often a little inconvenient); each device is used **once**, where it lands hardest; every brand
 has
-its **own voice**; it takes **risks** (it names an enemy, admits a limit); and its pages are
-**uneven**,
+its **own voice**; it takes **risks** (it names an enemy, admits a limit); and its pages are **uneven**,
 leaving out what has nothing true to say. The cause underneath is missing input: with no facts, a
 model
 fills a template with plausible inventions. **The fix is facts and decisions, never synonyms.** A

@@ -63,8 +63,8 @@ place too), Codex (`.codex/hooks.json` in the project; `$CODEX_HOME/hooks.json`,
 `~/.cursor/hooks.json` for a user-scope install), Grok Build (`.grok/hooks/impeccable.json` in the
 project, which requires `/hooks-trust` or `--trust`; the personal `~/.grok/hooks/impeccable.json`
 for a user-scope install), GitHub Copilot (`.github/hooks/impeccable.json` in the project, a
-team-shared committed file that both the Copilot CLI and the cloud agent read), and Hermes Agent
-(the `impeccable-design-hook` plugin in `~/.hermes/plugins/`; the user enables it once with
+team-shared committed file that both the Copilot CLI and the cloud agent read), and Hermes Agent (the
+`impeccable-design-hook` plugin in `~/.hermes/plugins/`; the user enables it once with
 `hermes plugins enable impeccable-design-hook`; a project install's launcher runs only in a project
 Hermes trusts, via `hermes skills trust`). For the Copilot CLI, repo-level hooks fire once
 `.github/hooks/impeccable.json` is committed to the repository's default branch.

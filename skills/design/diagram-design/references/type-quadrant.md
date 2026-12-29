@@ -6,8 +6,8 @@ decision frames.
 ## Layout conventions
 
 - 2×2 grid. Axis lines: 1px ink cross through the center.
-- **Axis labels: Jobs-minimal.** One single word at each arrow tip — no glyphs baked into the label
-  (no `↑` / `→` / `←` / `↓`), no parentheticals, no "HIGH / LOW" modifiers. Geist Mono 9px regular
+- **Axis labels: Jobs-minimal.** One single word at each arrow tip — no glyphs baked into the label (no `↑` / `→` /
+  `←` / `↓`), no parentheticals, no "HIGH / LOW" modifiers. Geist Mono 9px regular
   weight, tracked 0.18em, uppercase. Flank the arrow tips — never sit labels on top of the axis
   line. Shorten the arrow enough (~60–80px inside the viewBox edge) to leave breathing room for the
   labels beyond the tips.
@@ -76,8 +76,8 @@ house default. Don't invent new colors or fonts for this variant.
 - **Corner tag**: Geist Mono, 8px, uppercase, tracked `0.18em`, `muted` (or `accent` on focal).
   Format: `NN · DIMENSION-A / DIMENSION-B` — the two axis-dimension words must match the axis labels
   exactly.
-- **Axis labels**: Geist Mono 9px **regular weight** (not bold), tracked `0.18em`, uppercase, `ink`.
-  **One word per tip.** No arrow glyphs in the label, no `HIGH / LOW` parentheticals, no multi-line
+- **Axis labels**: Geist Mono 9px **regular weight** (not bold), tracked `0.18em`, uppercase, `ink`. **One word per
+  tip.** No arrow glyphs in the label, no `HIGH / LOW` parentheticals, no multi-line
   sublabels. The word itself *is* the label. Position labels *beyond* the arrow tips (not on the
   axis line):
     - Top tip: `text-anchor="middle"`, ~12px above the arrow tip

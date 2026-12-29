@@ -105,8 +105,8 @@ it full screen with switches for the picture and the paper.
 - A **poster** shows at once: the object drawn ahead of time (`fallback-render.png`, or
   `fallback.png` for a print), in the page's palette, where the live picture will be. The live
   picture fades in over it.
-- Every shader source is checked for words a laptop's GPU rejects before it is compiled
-  (`glslProblems` in `print3d.js`: GLSL ES reserved words, a qualifier such as `flat` used as a
+- Every shader source is checked for words a laptop's GPU rejects before it is compiled (`glslProblems` in `print3d.js`:
+  GLSL ES reserved words, a qualifier such as `flat` used as a
   name, names of built-in functions, double underscores). CPU-rendered Chrome compiles some of
   these, so a screenshot never proves a shader builds on a real GPU. Run
   `node assets/objects/_print-core/lint-glsl.mjs` after changing a model (exit 1 on a problem).
@@ -131,8 +131,8 @@ it full screen with switches for the picture and the paper.
 - A render at rest (an object that does not turn, the frame kept when its context is freed, a
   reduced-motion frame) is drawn once more at up to one texel per canvas pixel (`config.fineTexels`,
   1.2 megatexels), so the picture that stays on the page is sharp. One frame, never a loop.
-- Under `prefers-reduced-motion`: one still frame, kept as a picture, and the context freed at once
-  (none held at rest); no hover, no pause button; a click shows the step at once.
+- Under `prefers-reduced-motion`: one still frame, kept as a picture, and the context freed at once (none held at rest);
+  no hover, no pause button; a click shows the step at once.
 
 ## Posters
 

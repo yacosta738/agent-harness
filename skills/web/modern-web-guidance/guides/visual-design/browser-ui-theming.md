@@ -26,8 +26,8 @@ Example customizations that are possible:
   target size of the thumb will be too small for some users to operate.
 - Use `:user-invalid` / `:user-valid` for validity styling, **not** `:invalid` / `:valid` — they
   only match after the user has interacted with the field, avoiding the hostile default of flagging
-  required-empty fields as errors on page load. Exclude range sliders when targeting `input` broadly
-  (e.g., `input:not(input[type="range"]):user-valid`) so adjusting a slider does not apply field
+  required-empty fields as errors on page load. Exclude range sliders when targeting `input` broadly (e.g.,
+  `input:not(input[type="range"]):user-valid`) so adjusting a slider does not apply field
   validity borders or backgrounds to it.
 - Buttons and text fields (including `<textarea>`) can generally be styled as normal elements.
 - Use `font-size` to scale and other textual properties to control typography

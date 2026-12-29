@@ -62,8 +62,8 @@ element earns its place through function. Density is balanced (Level 4), varianc
 ## 3. Typography Rules
 
 - **Display:** `Geist`, `Satoshi`, `Cabinet Grotesk`, or `Outfit` — Track-tight (`-0.025em`),
-  controlled fluid scale, weight-driven hierarchy (700–900). Not screaming. Leading compressed
-  (`1.1`). Alternatives forced — `Inter` is BANNED for premium contexts
+  controlled fluid scale, weight-driven hierarchy (700–900). Not screaming. Leading compressed (`1.1`). Alternatives
+  forced — `Inter` is BANNED for premium contexts
 - **Body:** Same family at weight 400 — Relaxed leading (`1.65`), 65ch max-width, Steel Secondary
   color (#71717A)
 - **Mono:** `Geist Mono` or `JetBrains Mono` — For code blocks, metadata, timestamps. When density
@@ -84,8 +84,8 @@ element earns its place through function. Density is balanced (Level 4), varianc
 * **Buttons:** Flat surface, no outer glow. Primary: accent fill with white text. Secondary:
   ghost/outline. Active state: `-1px translateY` or `scale(0.98)` for tactile push. Hover: subtle
   background shift, never glow
-* **Cards/Containers:** Generously rounded corners (`2.5rem`). Pure white fill. Whisper border
-  (`1px`, semi-transparent). Diffused shadow (`0 20px 40px -15px rgba(0,0,0,0.05)`). Internal
+* **Cards/Containers:** Generously rounded corners (`2.5rem`). Pure white fill. Whisper border (`1px`,
+  semi-transparent). Diffused shadow (`0 20px 40px -15px rgba(0,0,0,0.05)`). Internal
   padding `2rem–2.5rem`. Used ONLY when elevation communicates hierarchy — high-density layouts
   replace cards with `border-top` dividers or negative space
 * **Inputs/Forms:** Label positioned above input. Helper text optional. Error text below in Deep
@@ -120,15 +120,14 @@ The Hero is the first impression — it must be striking, creative, and never ge
 
 ## 6. Layout Principles
 
-- **Grid-First:** CSS Grid for all structural layouts. Never flexbox percentage math
-  (`calc(33% - 1rem)` is BANNED)
+- **Grid-First:** CSS Grid for all structural layouts. Never flexbox percentage math (`calc(33% - 1rem)` is BANNED)
 - **No Overlapping:** Elements must never overlap each other. No absolute-positioned layers stacking
   content on content. Every element occupies its own grid cell or flow position. Clean, separated
   spatial zones
 - **Feature Sections:** The "3 equal cards in a row" pattern is BANNED. Use 2-column Zig-Zag,
   asymmetric Bento grids (2fr 1fr 1fr), or horizontal scroll galleries
-- **Containment:** All content within `max-width: 1400px`, centered. Generous horizontal padding
-  (`1rem` mobile, `2rem` tablet, `4rem` desktop)
+- **Containment:** All content within `max-width: 1400px`, centered. Generous horizontal padding (`1rem` mobile, `2rem`
+  tablet, `4rem` desktop)
 - **Full-Height:** Use `min-height: 100dvh` — never `height: 100vh` (iOS Safari address bar jump)
 - **Bento Architecture:** For feature grids, use Row 1: 3 columns | Row 2: 2 columns (70/30 split).
   Each tile contains a perpetual micro-animation
@@ -152,8 +151,8 @@ requirement. Every single element must be tested at 375px, 768px, and 1440px.**
   overlay). No tiny hamburger icons without labels
 - **Cards & Grids:** Bento grids and asymmetric layouts revert to stacked single-column cards with
   full-width. Maintain internal padding (`1rem`)
-- **Spacing Consistency:** Vertical section gaps reduce proportionally on mobile
-  (`clamp(3rem, 8vw, 6rem)`). Never cramped, never excessively airy
+- **Spacing Consistency:** Vertical section gaps reduce proportionally on mobile (`clamp(3rem, 8vw, 6rem)`). Never
+  cramped, never excessively airy
 - **Testing Viewports:** Designs must be verified at: `375px` (iPhone SE), `390px` (iPhone 14),
   `768px` (iPad), `1024px` (small laptop), `1440px` (desktop)
 

@@ -58,8 +58,8 @@ body {
 
 Inside the SVG, swap the default light/dark tokens 1:1 for their `terminal-*` equivalents: `paper` →
 `terminal-paper`, `ink` → `terminal-ink`, `muted`/`soft` → `terminal-muted`/`terminal-soft`,
-`accent`/`accent-tint` → `terminal-accent`/`terminal-accent-tint`. The hub/focal-node pattern
-(inverted fill for the one highlighted element) still applies.
+`accent`/`accent-tint` → `terminal-accent`/`terminal-accent-tint`. The hub/focal-node pattern (inverted fill for the one
+highlighted element) still applies.
 
 ## Typography
 

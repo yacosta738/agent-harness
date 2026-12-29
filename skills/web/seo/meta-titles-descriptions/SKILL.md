@@ -47,8 +47,8 @@ specifics.
 
 Use unique titles aligned with the H1 and the page's language and script. Include the keyword
 naturally once, preferably early. Keep branding short, usually at the end after a dash or vertical
-bar, or first on the homepage. Avoid volatile prices and unsupported years. Aim for 50–60 characters
-(roughly 580 pixels), with the essentials in the first 50.
+bar, or first on the homepage. Avoid volatile prices and unsupported years. Aim for 50–60 characters (roughly 580
+pixels), with the essentials in the first 50.
 
 Summarize the whole page in sentences. Include verified specifics, natural variants and a gentle
 call to action where useful. Aim for 140–160 characters (roughly 920 desktop pixels), with the

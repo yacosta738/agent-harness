@@ -281,8 +281,7 @@ web apps.
 ### Web app manifest fallback
 
 Browser support for Web app manifest: Limited availability.
-Supported by: Chrome 53 (Aug 2016), Edge 79 (Jan 2020), Safari 17 (Sep 2023), and Safari iOS 15.4
-(Mar 2022).
+Supported by: Chrome 53 (Aug 2016), Edge 79 (Jan 2020), Safari 17 (Sep 2023), and Safari iOS 15.4 (Mar 2022).
 Unsupported in: Firefox.
 
 Browsers that do not use web app manifests can still present the application as

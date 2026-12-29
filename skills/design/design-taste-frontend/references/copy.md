@@ -83,16 +83,16 @@ figure of speech.
   do X for Y", or a verb with the thing it acts on ("Send invoices from the van"); never a bare
   command ("Get started", "Come climb"), a question (FAQ entries may be questions), a colon heading
   or a line that only makes sense after the page ("Continuity slips", "It reads everything you
-  decide"). Two fragments ("Twelve rooms. Three ways to stay.") once a page at most
-  (`copy-tells.md`). **Card titles:** a verb and an object ("Warns about double shifts"), one line,
+  decide"). Two fragments ("Twelve rooms. Three ways to stay.") once a page at most (`copy-tells.md`). **Card titles:**
+  a verb and an object ("Warns about double shifts"), one line,
   real words, never a
   coy label ("The market run"). A heading with a grey second half is two sentences: the first ends
   with a full stop before the `.muted` span ("Rooms and prices. <span class="muted">Breakfast
   included.</span>"), never two phrases that run into one [run-on].
 - **Under a heading** one line to two sentences (10 to 40 words); a card body 1 or 2 sentences, 25
   words at most, in the buyer's words with one concrete detail; no paragraph over five lines at
-    1440. A price does the selling, not a mood heading ("Rooms from 140 € a night, breakfast
-          included").
+  1440. A price does the selling, not a mood heading ("Rooms from 140 € a night, breakfast
+  included").
 - **Words per screen** stay low: product 47, place 44, service 34; a page about 900 words at most,
   the footer aside. Long copy goes to sub-pages.
 - **The tech word budget** (software, gaming, hardware): 60 to 80 words a screen at 1440, counted
@@ -177,8 +177,8 @@ phone number still gets the address, email and imprint rules.
   number, managing director or court. The legal row holds the brand, the current year, Privacy,
   Terms and the credits line; an Imprint link only when the brief gives the company's own details.
 - **Email and web:** a form (`system.md`, Forms: it posts to the client's form address when the
-  brief gives one, else its `mailto:` on `.example` stands in and the report lists it), or a button
-  ("Email us") whose `mailto:` is on `.example` (`hello@brand.example`). Never print an email
+  brief gives one, else its `mailto:` on `.example` stands in and the report lists it), or a button ("Email us") whose
+  `mailto:` is on `.example` (`hello@brand.example`). Never print an email
   address, a domain or a social handle, not even a `.example` one. `.socials` stays empty unless the
   brief gives the accounts.
 - **Names are coined,** not dictionary words and not a business that exists, unless the brief gives
@@ -187,8 +187,8 @@ phone number still gets the address, email and imprint rules.
   anywhere else, a logo wall or a mock); person names come only from the brief. Search a coined name
   with its trade ("name
   coffee") and as a domain; if a business of that trade or a famous person has that exact name in
-  the first 10 results, coin another. Write each query and result in `names.json` beside the page
-  (`"searched": false` with no search tool).
+  the first 10 results, coin another. Write each query and result in `names.json` beside the page (`"searched": false`
+  with no search tool).
 - **Links** go where their label says: a part of the page (`#rooms`) or a page that exists; never
   "here", never two different labels to one target, never a link to a closed answer.
 - **Newsletter:** asked once, in or just above the footer, "Subscribe" or "Sign up", an email field

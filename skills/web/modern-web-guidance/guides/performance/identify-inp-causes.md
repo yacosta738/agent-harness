@@ -10,8 +10,8 @@ makes it even more difficult to diagnose compared to a more repeatable and predi
 page load. Lab data only replicates a small subset of real user scenarios so measuring the causes of
 slow INP in the field is essential.
 
-The Event Timing API allows for splitting the INP duration into three subparts: Input Delay
-(processing that is already happening when the interaction happens), Processing Duration (delays due
+The Event Timing API allows for splitting the INP duration into three subparts: Input Delay (processing that is already
+happening when the interaction happens), Processing Duration (delays due
 as a direct result of the interaction), and Presentation Delay (delays that are due to rendering the
 next frame after the interaction). This helps identify if the issue is in other code, the
 interaction JavaScript code, or browser processing rendering updates respectively rather than
@@ -32,8 +32,8 @@ between style recalculation and layout costs during INP interactions:
   explain high **Presentation Delay**.
 
 Distinguishing style recalculation from layout is critical because they have different root causes
-and fixes: high style duration points to expensive CSS selector matching or broad style invalidation
-(remediated by simplifying selectors or reducing rule scope), whereas high layout duration points to
+and fixes: high style duration points to expensive CSS selector matching or broad style invalidation (remediated by
+simplifying selectors or reducing rule scope), whereas high layout duration points to
 expensive geometry calculations or synchronous layout thrashing (remediated by batching DOM reads
 before writes, simplifying DOM structure, or using CSS containment).
 
@@ -109,13 +109,13 @@ onINP((metric) => {
 
 ## Best Practices
 
-- **DO** use INP subparts initially to identify whether the delay is already running JavaScript
-  (input delay), the event handlers JavaScript for the interaction (processing duration), or the
+- **DO** use INP subparts initially to identify whether the delay is already running JavaScript (input delay), the event
+  handlers JavaScript for the interaction (processing duration), or the
   subsequent rendering (presentation delay).
 - **DO** attempt to identify the biggest blocking JavaScript as additional detail, particularly for
   input delay, and processing duration.
-- **DO** distinguish between style recalculation (`styleDuration`, `forcedStyleDuration`) and layout
-  (`layoutDuration`, `forcedLayoutDuration`) when diagnosing high processing duration or
+- **DO** distinguish between style recalculation (`styleDuration`, `forcedStyleDuration`) and layout (`layoutDuration`,
+  `forcedLayoutDuration`) when diagnosing high processing duration or
   presentation delay: high style times indicate expensive CSS selectors or broad invalidations,
   while high layout times indicate DOM geometry bottlenecks or synchronous layout thrashing.
 - **DO** prefer the Long Animation Frames API for providing this further detail over alternatives

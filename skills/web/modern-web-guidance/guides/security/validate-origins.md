@@ -15,8 +15,7 @@ cross-subdomain redirects, or sandboxed messages:
   ignores scheme mismatches (`http:` vs. `https:`).
 - **Opaque `"null"` origin collisions:** Sandboxed iframes (`<iframe sandbox="allow-scripts">`) and
   `data:` URLs serialize `event.origin` to the literal string `"null"`. Comparing two serialized
-  runtime origins with `originA === originB` falsely equates two unrelated opaque contexts
-  (`"null" === "null"`).
+  runtime origins with `originA === originB` falsely equates two unrelated opaque contexts (`"null" === "null"`).
 
 The **`Origin` API** (`Origin.from()`, `isSameOrigin()`, `isSameSite()`, and `opaque`) provides
 structured, spec-compliant origin and schemeful same-site comparisons backed by the browser's URL
@@ -26,8 +25,8 @@ parser and Public Suffix List.
 
 - **Use `isSameOrigin()` for strict privilege boundaries:** Require an exact `(scheme, host, port)`
   match when handling cross-window `postMessage` commands (such as an embedded checkout or auth
-  popup) or deciding whether to attach credentials. Even a different subdomain
-  (`https://blog.example.com` vs. `https://app.example.com`) is a different origin and must be
+  popup) or deciding whether to attach credentials. Even a different subdomain (`https://blog.example.com` vs.
+  `https://app.example.com`) is a different origin and must be
   rejected so a vulnerability on one subdomain cannot control another.
 - **Use `isSameSite()` for cross-subdomain navigation and link classification:** Allow any subdomain
   or port sharing the same scheme and registrable domain when validating post-login redirect URLs
@@ -52,8 +51,7 @@ Use `Origin.from()` to extract an `Origin` object and compare it against a trust
       `event.origin` for opaque origins—causes `Origin.from()` to throw a `TypeError`.
     - Platform objects that define origin-extraction steps in the HTML specification: `Origin`,
       `URL`, `HTMLAnchorElement` (`<a>`), `HTMLAreaElement` (`<area>`), same-origin `Window` or
-      `WorkerGlobalScope` (`Origin.from(self)`), and browser-dispatched `MessageEvent` instances
-      (`Origin.from(event)`).
+      `WorkerGlobalScope` (`Origin.from(self)`), and browser-dispatched `MessageEvent` instances (`Origin.from(event)`).
     - Objects such as `Location`, `WorkerLocation`, `Document`, `Request`, and `Response` do **not**
       define origin-extraction steps and throw a `TypeError` if passed directly to `Origin.from()`
       —pass `self` (for the current context) or `request.url` / `response.url` instead.
@@ -130,8 +128,8 @@ isAllowedSameSiteUrl('http://billing.example.co.uk/checkout');
 
 ## 3. Distinguish and Pin Opaque Origins (`origin.opaque` and `Origin.from(event)`)
 
-Sandboxed iframes (`<iframe sandbox="allow-scripts">`), `data:` URLs, and `new Origin()` produce
-**opaque origins** (`origin.opaque === true`). While their string serialization is always `"null"`,
+Sandboxed iframes (`<iframe sandbox="allow-scripts">`), `data:` URLs, and `new Origin()` produce **opaque origins**
+(`origin.opaque === true`). While their string serialization is always `"null"`,
 `Origin.from(event)` extracts the sender's actual underlying opaque origin from a browser-dispatched
 `MessageEvent`:
 

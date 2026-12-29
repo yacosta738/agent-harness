@@ -21,14 +21,14 @@ Use deterministic values like `event.instanceId` for step names
 
 ### "State Lost in Variables"
 
-**Cause:** Using module-level or local variables to store state which is lost on hibernation
-**Solution:** Return values from `step.do()` which are automatically persisted:
+**Cause:** Using module-level or local variables to store state which is lost on hibernation **Solution:** Return values
+from `step.do()` which are automatically persisted:
 `const total = await step.do('step 1', async () => 10)`
 
 ### "Non-Deterministic Conditionals"
 
-**Cause:** Using non-deterministic logic (like `Date.now()`) outside steps in conditionals
-**Solution:** Move non-deterministic operations inside steps:
+**Cause:** Using non-deterministic logic (like `Date.now()`) outside steps in conditionals **Solution:** Move
+non-deterministic operations inside steps:
 `const isLate = await step.do('check', async () => Date.now() > deadline)`
 
 ### "Large Step Returns Exceeding Limit"
@@ -44,8 +44,8 @@ of active processing
 
 ### "Idempotency Violation"
 
-**Cause:** Step operations not idempotent, causing duplicate charges or actions on retry
-**Solution:** Check if operation already completed before executing (e.g., check if customer already
+**Cause:** Step operations not idempotent, causing duplicate charges or actions on retry **Solution:** Check if
+operation already completed before executing (e.g., check if customer already
 charged)
 
 ### "Instance ID Collision"

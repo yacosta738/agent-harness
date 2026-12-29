@@ -5,8 +5,8 @@
 - Use unitless numbers for `line-height` (e.g., `1.5`) to ensure relative scaling during font-size
   inheritance.
 - Use `overflow-wrap: break-word` (or `anywhere`) to contain long URLs.
-- **DON'T** use `px` for font-size. Prefer `rem` to honor the user's browser font-size preferences
-  (root font size), or `em`/percentages for contextual sizing.
+- **DON'T** use `px` for font-size. Prefer `rem` to honor the user's browser font-size preferences (root font size), or
+  `em`/percentages for contextual sizing.
 - **DON'T** set a fixed `height` or `block-size` on elements that contain text, such as buttons,
   badges, tabs and cards. Let the content set the height, with `min-block-size` if a minimum is
   needed, so text doesn't overflow or get clipped when users increase text spacing to a line height
@@ -26,8 +26,8 @@
 - **Limit emphasis overall**: Emphasis loses meaning when it's everywhere — apply it only where it
   changes how the content should be read.
 - **Support user zoom preferences**: Allow users to resize text up to 200% without loss of content
-  or functionality, and let text reflow at a 320 CSS px viewport width without horizontal scrolling
-  (WCAG 1.4.10 Reflow); avoid `white-space: nowrap` and fixed widths on running text.
+  or functionality, and let text reflow at a 320 CSS px viewport width without horizontal scrolling (WCAG 1.4.10
+  Reflow); avoid `white-space: nowrap` and fixed widths on running text.
 
 ```css
 body {

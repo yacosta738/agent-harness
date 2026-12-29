@@ -12,680 +12,680 @@
 
 /* the only colours outside the ground tokens: a white plate for logos, and the connected dot */
 :root {
-  --ic-ok: var(--ok, #2f9e5b);
-  --ic-white: #fff;
+    --ic-ok: var(--ok, #2f9e5b);
+    --ic-white: #fff;
 }
 
 /* ------------------------------------------------------------ the icon itself */
 .ic {
-  display: inline-block;
-  flex: none;
-  height: var(--ic-s);
-  max-width: none;
-  object-fit: contain;
-  --ic-s: 24px;
-  vertical-align: middle;
-  width: auto;
+    display: inline-block;
+    flex: none;
+    height: var(--ic-s);
+    max-width: none;
+    object-fit: contain;
+    --ic-s: 24px;
+    vertical-align: middle;
+    width: auto;
 }
 
 .ic-16 {
-  --ic-s: 16px;
+    --ic-s: 16px;
 }
 
 .ic-20 {
-  --ic-s: 20px;
+    --ic-s: 20px;
 }
 
 .ic-24 {
-  --ic-s: 24px;
+    --ic-s: 24px;
 }
 
 .ic-28 {
-  --ic-s: 28px;
+    --ic-s: 28px;
 }
 
 .ic-32 {
-  --ic-s: 32px;
+    --ic-s: 32px;
 }
 
 .ic-36 {
-  --ic-s: 36px;
+    --ic-s: 36px;
 }
 
 .ic-40 {
-  --ic-s: 40px;
+    --ic-s: 40px;
 }
 
 .ic-48 {
-  --ic-s: 48px;
+    --ic-s: 48px;
 }
 
 .ic-56 {
-  --ic-s: 56px;
+    --ic-s: 56px;
 }
 
 .ic-svg {
-  width: var(--ic-s);
+    width: var(--ic-s);
 }
 
 .ic-mask {
-  background-color: currentColor;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  width: var(--ic-s);
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    width: var(--ic-s);
 }
 
 .ic-muted {
-  color: var(--muted);
+    color: var(--muted);
 }
 
 .ic-accent {
-  color: var(--accent);
+    color: var(--accent);
 }
 
 /* a wordmark (aspect over 1.8, flagged ic-wide by the tool) is drawn smaller than a square mark of the same
    size, so a row of both has an even weight; inside a tile it is fitted by the tile rule below */
 .ic-wide {
-  height: calc(var(--ic-s) * 0.7);
-  max-width: min(100%, calc(var(--ic-s) * 4.5));
+    height: calc(var(--ic-s) * 0.7);
+    max-width: min(100%, calc(var(--ic-s) * 4.5));
 }
 
 .ic-svg.ic-wide {
-  width: auto;
+    width: auto;
 }
 
 /* One-tone marks. ic-ink is a black mark (GitHub, Apple, X): white on a dark ground. ic-paper is a white mark
    (Notion): it would vanish on a light ground, so it is shown black there, bare or in a light tile. A tile with
    a dark or brand fill keeps a white mark as drawn and turns a black one white (.ic-tile--ink, --brand). */
 .ic-paper {
-  filter: invert(1);
+    filter: invert(1);
 }
 
 :is(.ground-inverse, .ic-dark) .ic-ink {
-  filter: invert(1);
+    filter: invert(1);
 }
 
 :is(.ground-inverse, .ic-dark) .ic-paper {
-  filter: none;
+    filter: none;
 }
 
 .ic-keep {
-  filter: none !important;
+    filter: none !important;
 }
 
 /* ------------------------------------------------------------ the tile behind a logo */
 .ic-tile {
-  --tile: 40px;
-  background: var(--tile-bg);
-  --tile-bg: color-mix(in oklab, var(--ic-white) 72%, var(--bg));
-  border-radius: calc(var(--tile) * 0.28);
-  box-shadow: inset 0 0 0 1px var(--tile-line), 0 1px 2px color-mix(in oklab, var(--ink) 7%, transparent);
-  color: var(--ink);
-  display: inline-grid;
-  flex: none;
-  height: var(--tile);
-  --tile-line: var(--line);
-  place-items: center;
-  width: var(--tile);
+    --tile: 40px;
+    background: var(--tile-bg);
+    --tile-bg: color-mix(in oklab, var(--ic-white) 72%, var(--bg));
+    border-radius: calc(var(--tile) * 0.28);
+    box-shadow: inset 0 0 0 1px var(--tile-line), 0 1px 2px color-mix(in oklab, var(--ink) 7%, transparent);
+    color: var(--ink);
+    display: inline-grid;
+    flex: none;
+    height: var(--tile);
+    --tile-line: var(--line);
+    place-items: center;
+    width: var(--tile);
 }
 
 .ic-tile > .ic {
-  --ic-s: calc(var(--tile) * 0.6);
+    --ic-s: calc(var(--tile) * 0.6);
 }
 
 /* a wordmark or an odd-shaped logo is fitted into the square box, never allowed to spill out of its tile */
 .ic-tile > img.ic, .ic-file > img.ic, .ic-point > img.ic {
-  object-fit: contain;
-  width: var(--ic-s);
+    object-fit: contain;
+    width: var(--ic-s);
 }
 
 /* a landscape mark (Salesforce, AWS, YouTube: ic-land) and a portrait one (Google Docs, Figma: ic-tall) are drawn on their long
    side a little larger than a square mark, so a row of marks has an even weight and none reads small in its tile */
 .ic-tile > img.ic.ic-land, .ic-tile > .ic-svg.ic-land {
-  height: auto;
-  max-height: 80%;
-  width: calc(var(--tile) * 0.7);
+    height: auto;
+    max-height: 80%;
+    width: calc(var(--tile) * 0.7);
 }
 
 .ic-tile > img.ic.ic-tall, .ic-tile > .ic-svg.ic-tall {
-  height: calc(var(--tile) * 0.68);
-  max-width: 80%;
-  width: auto;
+    height: calc(var(--tile) * 0.68);
+    max-width: 80%;
+    width: auto;
 }
 
 .ic-tile--24 {
-  --tile: 24px;
+    --tile: 24px;
 }
 
 .ic-tile--32 {
-  --tile: 32px;
+    --tile: 32px;
 }
 
 .ic-tile--40 {
-  --tile: 40px;
+    --tile: 40px;
 }
 
 .ic-tile--48 {
-  --tile: 48px;
+    --tile: 48px;
 }
 
 .ic-tile--56 {
-  --tile: 56px;
+    --tile: 56px;
 }
 
 .ic-tile--72 {
-  --tile: 72px;
+    --tile: 72px;
 }
 
 .ic-tile--round {
-  border-radius: 50%;
+    border-radius: 50%;
 }
 
 /* a wordmark-only logo (Stripe, Visa): a wide tile, the mark enlarged to fill it (about 1.7 tiles wide, never
    taller than 58% of the tile), at its own proportions */
 .ic-tile--wide {
-  width: calc(var(--tile) * 2.4);
+    width: calc(var(--tile) * 2.4);
 }
 
 .ic-tile.ic-tile--wide > .ic {
-  height: auto;
-  max-height: 58%;
-  max-width: 80%;
-  object-fit: contain;
-  width: calc(var(--tile) * 1.7);
+    height: auto;
+    max-height: 58%;
+    max-width: 80%;
+    object-fit: contain;
+    width: calc(var(--tile) * 1.7);
 }
 
 .ic-tile--flat {
-  box-shadow: inset 0 0 0 1px var(--tile-line);
+    box-shadow: inset 0 0 0 1px var(--tile-line);
 }
 
 /* a glyph in a tile: the surface colour, ink strokes, or the accent */
 .ic-tile--glyph {
-  --tile-bg: color-mix(in oklab, var(--ink) 5%, var(--bg));
-  box-shadow: none;
+    --tile-bg: color-mix(in oklab, var(--ink) 5%, var(--bg));
+    box-shadow: none;
 }
 
 .ic-tile--accent {
-  --tile-bg: color-mix(in oklab, var(--accent) 12%, var(--bg));
-  box-shadow: none;
-  color: var(--accent);
+    --tile-bg: color-mix(in oklab, var(--accent) 12%, var(--bg));
+    box-shadow: none;
+    color: var(--accent);
 }
 
 .ic-tile--ink {
-  --tile-bg: var(--ink);
-  box-shadow: none;
-  color: var(--bg);
+    --tile-bg: var(--ink);
+    box-shadow: none;
+    color: var(--bg);
 }
 
 /* on a dark ground --ink is light, so an ink tile is a dark plate (the ground lifted a little) instead (its black marks are
    inverted to white either way) */
 :is(.ground-inverse, .ic-dark) .ic-tile--ink {
-  --tile-bg: color-mix(in oklab, var(--ink) 10%, var(--bg));
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink);
+    --tile-bg: color-mix(in oklab, var(--ink) 10%, var(--bg));
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink);
 }
 
 /* a tile in a brand colour (set --tile-bg inline): white marks stay white, black marks turn white */
 .ic-tile--brand {
-  --tile-bg: var(--accent);
-  box-shadow: none;
-  color: var(--ic-white);
+    --tile-bg: var(--accent);
+    box-shadow: none;
+    color: var(--ic-white);
 }
 
 :is(.ic-tile--ink, .ic-tile--brand) .ic-paper {
-  filter: none;
+    filter: none;
 }
 
 :is(.ic-tile--ink, .ic-tile--brand) .ic-ink {
-  filter: invert(1);
+    filter: invert(1);
 }
 
 /* dark grounds: a light tile, so every brand colour reads and black marks need no inversion */
 :is(.ground-inverse, .ic-dark) .ic-tile:not(.ic-tile--glyph, .ic-tile--accent, .ic-tile--ink) {
-  --tile-bg: color-mix(in oklab, var(--ink) 94%, var(--bg));
-  box-shadow: 0 1px 2px color-mix(in oklab, var(--bg) 70%, transparent);
-  color: var(--bg);
-  --tile-line: transparent;
+    --tile-bg: color-mix(in oklab, var(--ink) 94%, var(--bg));
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--bg) 70%, transparent);
+    color: var(--bg);
+    --tile-line: transparent;
 }
 
 :is(.ground-inverse, .ic-dark) .ic-tile:not(.ic-tile--ink, .ic-tile--brand) .ic-ink {
-  filter: none;
+    filter: none;
 }
 
 :is(.ground-inverse, .ic-dark) .ic-tile:not(.ic-tile--ink, .ic-tile--brand) .ic-paper {
-  filter: invert(1);
+    filter: invert(1);
 }
 
 :is(.ground-inverse, .ic-dark) .ic-tile--glyph {
-  --tile-bg: color-mix(in oklab, var(--ink) 9%, var(--bg));
+    --tile-bg: color-mix(in oklab, var(--ink) 9%, var(--bg));
 }
 
 :is(.ground-inverse, .ic-dark) .ic-tile--accent {
-  --tile-bg: color-mix(in oklab, var(--accent) 22%, var(--bg));
+    --tile-bg: color-mix(in oklab, var(--accent) 22%, var(--bg));
 }
 
 /* a tile of a dark-ground brand, glass: for one-colour marks only */
 .ic-tile--ghost {
-  --tile-bg: color-mix(in oklab, var(--ink) 6%, transparent);
-  box-shadow: inset 0 0 0 1px var(--line);
+    --tile-bg: color-mix(in oklab, var(--ink) 6%, transparent);
+    box-shadow: inset 0 0 0 1px var(--line);
 }
 
 /* ------------------------------------------------------------ chip: icon and a name */
 .ic-chip {
-  align-items: center;
-  background: var(--card, var(--surface));
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink);
-  display: inline-flex;
-  font-size: var(--t-small, 14px);
-  gap: 8px;
-  height: 32px;
-  line-height: 1;
-  padding: 0 12px 0 8px;
-  white-space: nowrap;
+    align-items: center;
+    background: var(--card, var(--surface));
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink);
+    display: inline-flex;
+    font-size: var(--t-small, 14px);
+    gap: 8px;
+    height: 32px;
+    line-height: 1;
+    padding: 0 12px 0 8px;
+    white-space: nowrap;
 }
 
 .ic-chip > .ic {
-  --ic-s: 18px;
+    --ic-s: 18px;
 }
 
 .ic-chip--lg {
-  font-size: var(--t-body, 16px);
-  gap: 10px;
-  height: 40px;
-  padding: 0 16px 0 10px;
+    font-size: var(--t-body, 16px);
+    gap: 10px;
+    height: 40px;
+    padding: 0 16px 0 10px;
 }
 
 .ic-chip--lg > .ic {
-  --ic-s: 22px;
+    --ic-s: 22px;
 }
 
 .ic-chip > .ic-wide {
-  height: auto;
-  max-height: calc(var(--ic-s) * 0.9);
-  width: calc(var(--ic-s) * 2.2);
+    height: auto;
+    max-height: calc(var(--ic-s) * 0.9);
+    width: calc(var(--ic-s) * 2.2);
 }
 
 /* on a dark ground a brand colour (Salesforce blue, Dropbox, Jira) or a dark file icon (InDesign) sits close to the
    ground: a bare mark in a chip or on a file card gets a small light plate, as a tile does */
 :is(.ground-inverse, .ic-dark) :is(.ic-chip, .ic-file) > img.ic {
-  background: color-mix(in oklab, var(--ink) 94%, var(--bg));
-  border-radius: 7px;
-  box-sizing: content-box;
-  padding: 3px;
+    background: color-mix(in oklab, var(--ink) 94%, var(--bg));
+    border-radius: 7px;
+    box-sizing: content-box;
+    padding: 3px;
 }
 
 :is(.ground-inverse, .ic-dark) .ic-file > img.ic {
-  border-radius: 10px;
-  padding: 4px;
+    border-radius: 10px;
+    padding: 4px;
 }
 
 :is(.ground-inverse, .ic-dark) :is(.ic-chip, .ic-file) > img.ic-ink {
-  filter: none;
+    filter: none;
 }
 
 :is(.ground-inverse, .ic-dark) :is(.ic-chip, .ic-file) > img.ic-paper {
-  filter: invert(1);
+    filter: invert(1);
 }
 
 .ic-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 a.ic-chip:hover {
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 /* ------------------------------------------------------------ list row: tile, text, a value at the end */
 .ic-list {
-  display: grid;
+    display: grid;
 }
 
 .ic-row {
-  align-items: center;
-  border-top: 1px solid var(--line);
-  display: flex;
-  gap: 14px;
-  min-width: 0;
-  padding: 12px 0;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 14px;
+    min-width: 0;
+    padding: 12px 0;
 }
 
 .ic-row:first-child {
-  border-top: 0;
+    border-top: 0;
 }
 
 .ic-row__main {
-  display: grid;
-  flex: 1;
-  gap: 2px;
-  min-width: 0;
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
 }
 
 .ic-row__title {
-  font-size: var(--t-body, 16px);
-  font-weight: 500;
-  line-height: 1.3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    font-size: var(--t-body, 16px);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .ic-row__meta {
-  color: var(--muted);
-  font-size: var(--t-small, 14px);
-  line-height: 1.3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    color: var(--muted);
+    font-size: var(--t-small, 14px);
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .ic-row__end {
-  align-items: center;
-  color: var(--muted);
-  display: inline-flex;
-  flex: none;
-  font-size: var(--t-small, 14px);
-  gap: 8px;
+    align-items: center;
+    color: var(--muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--t-small, 14px);
+    gap: 8px;
 }
 
 .ic-row__end .ic {
-  --ic-s: 16px;
+    --ic-s: 16px;
 }
 
 /* a connected / off state as a dot with its word */
 .ic-state {
-  align-items: center;
-  display: inline-flex;
-  gap: 6px;
+    align-items: center;
+    display: inline-flex;
+    gap: 6px;
 }
 
 .ic-state::before {
-  background: var(--muted);
-  border-radius: 50%;
-  content: "";
-  height: 6px;
-  width: 6px;
+    background: var(--muted);
+    border-radius: 50%;
+    content: "";
+    height: 6px;
+    width: 6px;
 }
 
 .ic-state--on {
-  color: var(--ink);
+    color: var(--ink);
 }
 
 .ic-state--on::before {
-  background: var(--ic-ok);
+    background: var(--ic-ok);
 }
 
 /* ------------------------------------------------------------ avatar stack: overlapping tiles */
 .ic-stack {
-  align-items: center;
-  display: inline-flex;
+    align-items: center;
+    display: inline-flex;
 }
 
 .ic-stack > * {
-  box-shadow: 0 0 0 2px var(--bg);
-  margin-left: -10px;
+    box-shadow: 0 0 0 2px var(--bg);
+    margin-left: -10px;
 }
 
 .ic-stack > :first-child {
-  margin-left: 0;
+    margin-left: 0;
 }
 
 .ic-stack > .ic-tile {
-  box-shadow: inset 0 0 0 1px var(--tile-line), 0 0 0 2px var(--bg);
+    box-shadow: inset 0 0 0 1px var(--tile-line), 0 0 0 2px var(--bg);
 }
 
 .ic-stack__more {
-  background: color-mix(in oklab, var(--ink) 8%, var(--bg));
-  border-radius: 999px;
-  color: var(--muted);
-  display: inline-grid;
-  font-size: var(--t-label, 13px);
-  font-weight: 500;
-  height: 40px;
-  min-width: 40px;
-  padding: 0 10px;
-  place-items: center;
+    background: color-mix(in oklab, var(--ink) 8%, var(--bg));
+    border-radius: 999px;
+    color: var(--muted);
+    display: inline-grid;
+    font-size: var(--t-label, 13px);
+    font-weight: 500;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 10px;
+    place-items: center;
 }
 
 .ic-stack--sm > .ic-tile {
-  --tile: 32px;
+    --tile: 32px;
 }
 
 .ic-stack--sm .ic-stack__more {
-  height: 32px;
-  min-width: 32px;
+    height: 32px;
+    min-width: 32px;
 }
 
 /* ------------------------------------------------------------ integration grid */
 .ic-grid {
-  display: grid;
-  gap: var(--card-gap, 16px);
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    display: grid;
+    gap: var(--card-gap, 16px);
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
 }
 
 .ic-cell {
-  align-content: start;
-  background: var(--card, var(--surface));
-  border-radius: var(--r-md, 12px);
-  box-shadow: inset 0 0 0 1px var(--line);
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-  padding: 20px;
+    align-content: start;
+    background: var(--card, var(--surface));
+    border-radius: var(--r-md, 12px);
+    box-shadow: inset 0 0 0 1px var(--line);
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    padding: 20px;
 }
 
 .ic-cell__name {
-  font-size: var(--t-body, 16px);
-  font-weight: 500;
-  line-height: 1.25;
+    font-size: var(--t-body, 16px);
+    font-weight: 500;
+    line-height: 1.25;
 }
 
 .ic-cell__meta {
-  color: var(--muted);
-  font-size: var(--t-small, 14px);
-  line-height: 1.4;
-  margin-top: 2px;
+    color: var(--muted);
+    font-size: var(--t-small, 14px);
+    line-height: 1.4;
+    margin-top: 2px;
 }
 
 a.ic-cell:hover {
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 /* the mosaic: one outline, cells divided by hairlines */
 .ic-grid--mosaic {
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg, 20px);
-  gap: 1px;
-  overflow: hidden;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg, 20px);
+    gap: 1px;
+    overflow: hidden;
 }
 
 .ic-grid--mosaic > .ic-cell {
-  background: var(--bg);
-  border-radius: 0;
-  box-shadow: none;
+    background: var(--bg);
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .ic-grid--mosaic > .ic-cell:hover {
-  background: color-mix(in oklab, var(--ink) 3%, var(--bg));
+    background: color-mix(in oklab, var(--ink) 3%, var(--bg));
 }
 
 /* a logo wall: tiles only, no names */
 .ic-wall {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
 }
 
 .ic-wall > .ic-tile {
-  --tile: 64px;
-  justify-self: start;
+    --tile: 64px;
+    justify-self: start;
 }
 
 .ic-wall > .ic-tile--wide {
-  grid-column: span 2;
+    grid-column: span 2;
 }
 
 .ic-grid--cols-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 @media (min-width: 640px) {
-  .ic-grid--cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+    .ic-grid--cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
-  .ic-grid--cols-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+    .ic-grid--cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 639px) {
-  .ic-grid--cols-3, .ic-grid--cols-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+    .ic-grid--cols-3, .ic-grid--cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* ------------------------------------------------------------ file card */
 .ic-file {
-  align-items: center;
-  background: var(--card, var(--surface));
-  border-radius: var(--r-md, 12px);
-  box-shadow: inset 0 0 0 1px var(--line);
-  display: flex;
-  gap: 14px;
-  min-width: 0;
-  padding: 14px 16px;
+    align-items: center;
+    background: var(--card, var(--surface));
+    border-radius: var(--r-md, 12px);
+    box-shadow: inset 0 0 0 1px var(--line);
+    display: flex;
+    gap: 14px;
+    min-width: 0;
+    padding: 14px 16px;
 }
 
 .ic-file > .ic {
-  --ic-s: 36px;
+    --ic-s: 36px;
 }
 
 /* a wordmark on a file card (a YAML, a Visa) keeps its own proportions at a readable width, never a strip in a 36px square */
 .ic-file > img.ic.ic-wide, .ic-file > .ic-svg.ic-wide {
-  height: auto;
-  max-height: var(--ic-s);
-  width: calc(var(--ic-s) * 1.9);
+    height: auto;
+    max-height: var(--ic-s);
+    width: calc(var(--ic-s) * 1.9);
 }
 
 .ic-file > img.ic.ic-land, .ic-file > .ic-svg.ic-land {
-  height: auto;
-  width: calc(var(--ic-s) * 1.15);
+    height: auto;
+    width: calc(var(--ic-s) * 1.15);
 }
 
 .ic-file > img.ic.ic-tall, .ic-file > .ic-svg.ic-tall {
-  height: var(--ic-s);
-  width: auto;
+    height: var(--ic-s);
+    width: auto;
 }
 
 .ic-file__main {
-  display: grid;
-  flex: 1;
-  gap: 2px;
-  min-width: 0;
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
 }
 
 .ic-file__name {
-  font-size: var(--t-body, 16px);
-  font-weight: 500;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+    font-size: var(--t-body, 16px);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 .ic-file__meta {
-  color: var(--muted);
-  font-size: var(--t-small, 14px);
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+    color: var(--muted);
+    font-size: var(--t-small, 14px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 .ic-file__end {
-  color: var(--muted);
-  flex: none;
-  font-size: var(--t-small, 14px);
+    color: var(--muted);
+    flex: none;
+    font-size: var(--t-small, 14px);
 }
 
 .ic-file-list {
-  display: grid;
-  gap: 10px;
+    display: grid;
+    gap: 10px;
 }
 
 /* a file as a compact tile: icon on top, name under it */
 .ic-file--tile {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-  padding: 18px;
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding: 18px;
 }
 
 .ic-file--tile > .ic {
-  --ic-s: 40px;
+    --ic-s: 40px;
 }
 
 .ic-file--tile > img.ic.ic-wide, .ic-file--tile > .ic-svg.ic-wide {
-  width: calc(var(--ic-s) * 2.1);
+    width: calc(var(--ic-s) * 2.1);
 }
 
 .ic-file--tile .ic-file__main {
-  width: 100%;
+    width: 100%;
 }
 
 /* ------------------------------------------------------------ feature list with glyphs */
 .ic-points {
-  display: grid;
-  gap: 16px;
+    display: grid;
+    gap: 16px;
 }
 
 .ic-point {
-  align-items: start;
-  display: grid;
-  gap: 14px;
-  grid-template-columns: auto 1fr;
+    align-items: start;
+    display: grid;
+    gap: 14px;
+    grid-template-columns: auto 1fr;
 }
 
 .ic-point > .ic-tile {
-  --tile: 36px;
+    --tile: 36px;
 }
 
 .ic-point > .ic-tile > .ic {
-  --ic-s: 18px;
+    --ic-s: 18px;
 }
 
 .ic-point__title {
-  font-weight: 500;
-  line-height: 1.3;
+    font-weight: 500;
+    line-height: 1.3;
 }
 
 .ic-point__text {
-  color: var(--muted);
-  font-size: var(--t-small, 14px);
-  line-height: 1.5;
-  margin-top: 2px;
+    color: var(--muted);
+    font-size: var(--t-small, 14px);
+    line-height: 1.5;
+    margin-top: 2px;
 }
 
 /* ------------------------------------------------------------ a phone: names wrap, file tiles stack */
 @media (max-width: 479px) {
-  .ic-row__title, .ic-row__meta {
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
-  }
+    .ic-row__title, .ic-row__meta {
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+    }
 
-  .ic-grid--cols-2:has(> .ic-file--tile) {
-    grid-template-columns: 1fr;
-  }
+    .ic-grid--cols-2:has(> .ic-file--tile) {
+        grid-template-columns: 1fr;
+    }
 
-  .ic-file--tile {
-    align-items: center;
-    grid-template-columns: auto 1fr;
-    justify-items: start;
-  }
+    .ic-file--tile {
+        align-items: center;
+        grid-template-columns: auto 1fr;
+        justify-items: start;
+    }
 }

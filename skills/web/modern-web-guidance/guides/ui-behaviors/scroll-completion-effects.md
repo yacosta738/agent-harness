@@ -29,8 +29,8 @@ no scrolling is needed, the returned `Promise` resolves immediately without hang
 ## Interrupted Scrolls & Focus Management
 
 - **Handling rapid / interrupted scrolls**: If a new scroll starts on the same scroll container
-  before an ongoing smooth scroll finishes, the browser aborts the ongoing smooth scroll and
-  **resolves** (does not reject) all pending scroll promises on that container. If you need to
+  before an ongoing smooth scroll finishes, the browser aborts the ongoing smooth scroll and **resolves** (does not
+  reject) all pending scroll promises on that container. If you need to
   suppress the post-scroll effect for superseded scrolls when a user clicks rapidly, track an
   incrementing operation ID and return early after `await` if a newer scroll was started:
 
@@ -71,8 +71,8 @@ targetHeading.focus({ preventScroll: true });
 - **DO**: Pass `{ preventScroll: true }` when calling `.focus()` after awaiting a scroll method so
   the browser does not jump or scroll a second time.
 - **DO**: Guard post-scroll effects with a request token if rapid user interactions can trigger
-  overlapping smooth scrolls on the same container, since interrupting a smooth scroll resolves
-  (rather than rejects) the previous promise.
+  overlapping smooth scrolls on the same container, since interrupting a smooth scroll resolves (rather than rejects)
+  the previous promise.
 - **Known Chrome bug with the root scroller**: Chrome has a bug where the `Promise` returned by
   `scrollIntoView()` resolves too early when it is the document's root scroller that is scrolling.
   Awaiting a `scrollIntoView()` on a nested scroll container works as expected. Do not wrap your

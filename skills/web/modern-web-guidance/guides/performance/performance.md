@@ -71,8 +71,8 @@ viewport. Optimize LCP by prioritizing visible elements and prepolishing.
 ### DOs
 
 * **DO declare the LCP image in standard HTML**: Ensure LCP images are present in the raw HTML
-  response so the preload scanner discovers it immediately. This can be via an `<img>` element
-  (preferred) or a `<link rel="preload" as="image">` (where the image resource is loaded due to
+  response so the preload scanner discovers it immediately. This can be via an `<img>` element (preferred) or a
+  `<link rel="preload" as="image">` (where the image resource is loaded due to
   JavaScript or CSS). Avoid relying on JavaScript or CSS to be the only source of the image
   resource.
 * **DO use `fetchpriority="high"` on the LCP images**: Images are not downloaded initially while the
@@ -89,8 +89,8 @@ viewport. Optimize LCP by prioritizing visible elements and prepolishing.
 * **DO use `loading="lazy"` to avoid loading competing elements that are far out of the initial
   viewport**: Images, iframes, and video and audio media which are well outside of the viewport
   should be lazy-loaded to avoid fetching these at all. Images with `loading="lazy"` will not be
-  downloaded at all when well outside the viewport but will download when in, or near, the viewport
-  (depending on browser heuristics and connection settings),.
+  downloaded at all when well outside the viewport but will download when in, or near, the viewport (depending on
+  browser heuristics and connection settings),.
 
 ### DON'Ts
 

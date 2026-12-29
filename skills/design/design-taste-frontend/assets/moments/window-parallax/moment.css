@@ -1,32 +1,32 @@
 /* window-parallax: the picture is cut taller than its frame by --mo-travel each way and moved by
    transform with the scroll. */
 .mo-wp {
-  isolation: isolate;
-  overflow: hidden;
-  position: relative;
-  --mo-travel: 12%;
+    isolation: isolate;
+    overflow: hidden;
+    position: relative;
+    --mo-travel: 12%;
 }
 
 .mo-wp > img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
 }
 
 .mo-wp.is-live > img {
-  height: calc(100% + 2 * var(--mo-travel));
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: calc(-1 * var(--mo-travel));
-  will-change: transform;
+    height: calc(100% + 2 * var(--mo-travel));
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: calc(-1 * var(--mo-travel));
+    will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mo-wp.is-live > img {
-    height: 100%;
-    position: static;
-    transform: none !important;
-  }
+    .mo-wp.is-live > img {
+        height: 100%;
+        position: static;
+        transform: none !important;
+    }
 }

@@ -49,15 +49,15 @@ The simplest card is an `<article>` containing a heading and a paragraph. Choose
 pattern that matches the card's behavior; see [Interaction models](#interaction-models).
 
 For card images or video that should fill a fixed-ratio area, set `aspect-ratio` and
-`object-fit: cover` on the `<img>` or `<video>` itself, so it fills the area without distortion
-(cropping may occur). Use a `.media` container's `aspect-ratio` only for other hero content.
+`object-fit: cover` on the `<img>` or `<video>` itself, so it fills the area without distortion (cropping may occur).
+Use a `.media` container's `aspect-ratio` only for other hero content.
 Otherwise, preserve the media's intrinsic ratio. Give informative images an appropriate text
 alternative; use `alt=""` for decorative images.
 
 ### Adapt to available space
 
-Base the layout on the card's available space, not the viewport. To adapt the card's descendants
-(media, text, actions), make the card the size container (`container-type: inline-size`) and write
+Base the layout on the card's available space, not the viewport. To adapt the card's descendants (media, text, actions),
+make the card the size container (`container-type: inline-size`) and write
 `@container` rules against its children. Avoid sizing from the grid or list parent: the card's
 actual width can depend on column count, gaps and so on, making parent-based breakpoints are noisy.
 
@@ -107,8 +107,8 @@ If clicking the card triggers an action rather than navigating, use a `<button>`
 When a content card links to a primary destination, also contains other interactive elements, and
 needs to be clickable as a whole:
 
-- Use a single opt-in, on the primary link itself: put `.card-link` on exactly one link per card
-  (the heading link). Footer and other links never get it, or each would stretch its own overlay and
+- Use a single opt-in, on the primary link itself: put `.card-link` on exactly one link per card (the heading link).
+  Footer and other links never get it, or each would stretch its own overlay and
   the last one would capture the whole card.
 - Link its title and stretch the pointer hit area across the card with `::after`
 

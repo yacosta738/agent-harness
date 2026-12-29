@@ -1,24 +1,24 @@
 /* liquid-hover: the photograph fills its frame; while the frame is near the screen one canvas draws
    it with the ripple on top. Without the canvas the photograph is what shows. */
 .mo-lq {
-  cursor: default;
-  isolation: isolate;
-  overflow: hidden;
-  position: relative;
+    cursor: default;
+    isolation: isolate;
+    overflow: hidden;
+    position: relative;
 }
 
 .mo-lq > img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
 }
 
 .mo-lq > .mo-lq__gl {
-  display: block;
-  height: 100%;
-  inset: 0;
-  position: absolute;
-  width: 100%;
-  z-index: 1;
+    display: block;
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 1;
 }

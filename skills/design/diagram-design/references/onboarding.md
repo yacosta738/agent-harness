@@ -46,8 +46,8 @@ future diagrams use your tokens
 
 ### Step 1 — fetch the page
 
-Use `agent-browser` (preferred) or a plain `fetch`. If the site has multiple pages worth sampling
-(landing + blog + product), fetch 2–3 and merge the palette signals.
+Use `agent-browser` (preferred) or a plain `fetch`. If the site has multiple pages worth sampling (landing + blog +
+product), fetch 2–3 and merge the palette signals.
 
 ```bash
 agent-browser navigate https://example.com --screenshot out.png --html out.html

@@ -61,8 +61,8 @@ Surface habits:
 - Sparklines, progress rings, and soft-shadowed rounded rectangles standing in for content.
 - Monospace as a costume for "technical" rather than for code, data, or measurement.
 - A system display face (Impact, Arial Black, the platform sans) as the display voice of an
-  own-world page. Source and self-host a face whose character matches the approved lettering
-  (Google: `.claude/skills/impeccable/scripts/impeccable font-fetch <Family>`); the closest
+  own-world page. Source and self-host a face whose character matches the approved lettering (Google:
+  `.claude/skills/impeccable/scripts/impeccable font-fetch <Family>`); the closest
   installed font is a failure, not a fallback.
 - Unicode glyphs or emoji standing in for an icon system. Icons are drawn, from a real library or
   authored SVG, in one consistent stroke and weight.

@@ -83,8 +83,8 @@ for whom, one or two projects with dates, one sentence of belief, availability a
 - **A moment, not a use case:** "Your drummer cancels at six; the stand-in gets the set list at
   6:01."
 - **Real values in the examples:** times, sizes, amounts, never "customisable".
-- **The product doing the work:** UI fragments with the client's own data, names and numbers
-  (`cards.md`). On tech the UI carries most of the words (`copy.md`, the tech word budget).
+- **The product doing the work:** UI fragments with the client's own data, names and numbers (`cards.md`). On tech the
+  UI carries most of the words (`copy.md`, the tech word budget).
 - **Names are copy too:** rooms, plans, blends and models the brief names, used the same way every
   time.
 - **Card length varies with the material:** a title (a verb and an object) and one or two sentences;

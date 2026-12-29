@@ -47,8 +47,8 @@ Verify the assertion returned by the client:
 
 **Verify Account Ownership**: The verification endpoint MUST explicitly verify that the resulting
 authenticated credential ID returned by the client resolves to a stored credential record whose
-associated user ID strictly matches the active signed-in user
-(`storedCredential.passkeyUserId === req.user.id`). If a valid passkey of a _different_ user is
+associated user ID strictly matches the active signed-in user (`storedCredential.passkeyUserId === req.user.id`). If a
+valid passkey of a _different_ user is
 returned, authentication MUST be rejected immediately.
 
 ## Client-Side Flow Deltas
@@ -121,8 +121,7 @@ document
 
 Baseline status for the api.PublicKeyCredential.getClientCapabilities_static capability: Newly
 available. It's been Baseline since 2025-02-06.
-Supported by: Chrome 133 (Feb 2025), Edge 133 (Feb 2025), Firefox 135 (Feb 2025), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 133 (Feb 2025), Edge 133 (Feb 2025), Firefox 135 (Feb 2025), and Safari 17.4 (Mar 2024).
 
 Load `webauthn-polyfills` so `PublicKeyCredential.getClientCapabilities()` is available whenever
 `PublicKeyCredential` is supported:
@@ -154,8 +153,7 @@ managers in sync with the server credential state.
 
 Baseline status for the api.PublicKeyCredential.parseRequestOptionsFromJSON_static capability: Newly
 available. It's been Baseline since 2025-03-31.
-Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 119 (Oct 2023), and Safari 18.4
-(Mar 2025).
+Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 119 (Oct 2023), and Safari 18.4 (Mar 2025).
 
 Load `webauthn-polyfills` so `PublicKeyCredential.parseRequestOptionsFromJSON()` and
 `PublicKeyCredential.prototype.toJSON()` are available whenever `PublicKeyCredential` is supported:

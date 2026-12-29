@@ -60,8 +60,8 @@ These nine win over everything else in this skill.
 
 Write the kind on the plan's first line and declare it on the page: the page type on
 `<html data-type>` and `<meta name="page-type">` (the same value), and `<meta name="site-kind">`;
-a place adds `<meta name="page-kind" content="place">`. The dealers take the last column
-(`start.mjs --page`, `moments.mjs --page`), the hero dealer the page type; `consistency.mjs` reads
+a place adds `<meta name="page-kind" content="place">`. The dealers take the last column (`start.mjs --page`,
+`moments.mjs --page`), the hero dealer the page type; `consistency.mjs` reads
 the metas.
 
 | Brief                                                                                                                  | page type | site-kind | kind     |
@@ -73,8 +73,8 @@ the metas.
 | People are hired: clinic, law firm, agency, creative studio, trade                                                     | service   | other     | service  |
 | People come to it: cafe, bar, bakery, restaurant, guesthouse, small hotel, shop, florist, bike shop, gym, local studio | place     | other     | place    |
 
-A maker that also opens its door or teaches (a ceramics studio, a bakery with a web shop) is a
-**place**; its web shop becomes the goods section. It is a product only when nothing happens at the
+A maker that also opens its door or teaches (a ceramics studio, a bakery with a web shop) is a **place**; its web shop
+becomes the goods section. It is a product only when nothing happens at the
 door.
 
 "Tech" below means site-kind software, gaming or tech; "other" is everything else. Effects,
@@ -131,8 +131,8 @@ The full plans, deal lists and section order: `references/sections.md`.
 - **The client's own assets get slots.** A trailer, key art, screenshots, CAD renders or a motion
   video the brief names each get a frame that reads finished now (a real `<video>` with a stand-in
   poster, a play control only when there is a page or file to play, three to five stand-in
-  photographs of the world, a CAD frame), named in a comment for the client's file, never empty
-  (`sections-library.md`, client-slots).
+  photographs of the world, a CAD frame), named in a comment for the client's file, never empty (`sections-library.md`,
+  client-slots).
 
 ## 3. What serves which page
 
@@ -166,8 +166,8 @@ first page.
 
 0. **The stack.** An empty folder builds a static page: copy `<skill>/assets` into `assets` and
    start from `assets/starter.html`. An existing project builds in its own stack, its components
-   taking the starter's markup and classes, with the kit copied into its public folder
-   (`public/assets`) and loaded from there as plain files. A brief that asks for Next.js builds a
+   taking the starter's markup and classes, with the kit copied into its public folder (`public/assets`) and loaded from
+   there as plain files. A brief that asks for Next.js builds a
    static export (`output: 'export'`), checked on its built page (`--root out`).
 
 1. **Read the brief.** Write down the kind (section 1), what is sold, who buys it, the one main
@@ -190,16 +190,15 @@ first page.
    one hard fact on the first screen, a noun in every heading, buttons as a verb and an object.
    Nothing is invented but a coined brand name (searched first, the result kept in `names.json`
    beside the page) and, on a place, plausible hours and prices, each marked `data-assumed`
-   (`copy.md`, What may be assumed). A draft kept in a `.md` file lints the same way as the page
-   (the voice card and part labels are skipped).
+   (`copy.md`, What may be assumed). A draft kept in a `.md` file lints the same way as the page (the voice card and
+   part labels are skipped).
 
 3. **Plan the page as screens.** Line 1: the kind. Line 2: the deal (step 4), with one sentence on
    why the palette fits the trade. Then one line per
    section: its id, its one idea, its picture and its kind (object, use, parts, world, slot,
    diagram, type; three object lines at most), its
    screens (1 or 2, from its content height, `layout-v4.md` section 2), which section holds a
-   moment and why it moves (on tech also the effect or the scene). Pick the photographs now
-   (`photos.md`); their count,
+   moment and why it moves (on tech also the effect or the scene). Pick the photographs now (`photos.md`); their count,
    stand-ins included, sets a place's length (section 2). Then read `cards.md` and the recipe of
    every id you use in `sections-library.md`.
 
@@ -240,8 +239,8 @@ first page.
    `start.mjs brand` instead (`sections.md` section 4, Look); never violet: deal again. Keep the
    `:root` block as printed. Radius: `sharp` for fintech and developer tools, `soft` by default,
    `round` for consumer apps, square on a place. On tech only: the lit ground (`<html data-ground>`:
-   `sand|sky|sage` through the one-liner), the CSS grounds (`backgrounds.md`) and the one effect
-   (`effects-usage.md`). Write every result on plan line 2 and in
+   `sand|sky|sage` through the one-liner), the CSS grounds (`backgrounds.md`) and the one effect (`effects-usage.md`).
+   Write every result on plan line 2 and in
    the comment at the top of `<body>`, and build exactly that (a short page drops what it has no
    section for: `sections.md` section 4).
 
@@ -309,8 +308,7 @@ first page.
    browser can open (step 1) and run it again. `GATE: ERROR` (the checks could not run) or
    `GATE: OFF`: put the line in the report and finish; do not rerun. Never edit
    the kit's files or hide anything from the checker. A FAIL you judge false is waived in
-   `.taste-skill/waivers.json` with its reason, never fixed by gaming the check
-   (`references/gate.md`);
+   `.taste-skill/waivers.json` with its reason, never fixed by gaming the check (`references/gate.md`);
    a word from the client's own copy that copy-lint FAILs is waived hit by hit, the brief as the
    reason (a word inside the client's name, as the logo or the title writes it, is not counted: one
    WARN).

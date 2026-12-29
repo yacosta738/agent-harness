@@ -7,13 +7,13 @@ import {bag, fill, paramsOf} from '../shared.js';
 const STILL = {speed: 0, drift: 0, grainMotion: 0};
 
 export default function init(root) {
-  const b = bag();
-  root.querySelectorAll('[data-cx-fill]').forEach(el => {
-    b.add(fill(el, el.dataset.cxFill, {
-      still: true,
-      seed: el.dataset.cxSeed,
-      params: {...(paramsOf(el) || {}), ...STILL}
-    }));
-  });
-  return b;
+    const b = bag();
+    root.querySelectorAll('[data-cx-fill]').forEach(el => {
+        b.add(fill(el, el.dataset.cxFill, {
+            still: true,
+            seed: el.dataset.cxSeed,
+            params: {...(paramsOf(el) || {}), ...STILL}
+        }));
+    });
+    return b;
 }

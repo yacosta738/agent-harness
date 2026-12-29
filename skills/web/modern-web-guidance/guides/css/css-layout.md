@@ -30,15 +30,14 @@ within each-other and each decision is based on the use-case for that container.
    2D, relationship-first, inherits parent tracks so grandchildren can align across siblings.
 3. **Is it a complex page or component structure with rows AND columns?** Use **grid** — 2D,
    layout-first, you define the skeleton and content fills it.
-4. **Is the content a long flow of prose that should split into balanced columns?** Use
-   **multi-column** — 1D flow, newspaper-style.
+4. **Is the content a long flow of prose that should split into balanced columns?** Use **multi-column** — 1D flow,
+   newspaper-style.
 5. **Are items of varied heights that need to be packed tightly?** Use **grid** with
    `grid-auto-flow: dense` today; reach for native masonry (aka "grid lanes") only when it ships in
    your Baseline target (see [§8](#8-grid-lanes-aka-masonry)).
 6. **Does an element need to float above the page and stay spatially tethered to a trigger, even
    across DOM boundaries or stacking contexts?** Use **anchor positioning** — `anchor-name` on the
-   trigger, `position-anchor` on the overlay
-   (see [§5](#5-native-overlays-anchor-positioning-and-stacking-contexts)).
+   trigger, `position-anchor` on the overlay (see [§5](#5-native-overlays-anchor-positioning-and-stacking-contexts)).
 
 ### 1.2 Working principles
 
@@ -49,8 +48,8 @@ within each-other and each decision is based on the use-case for that container.
   you define the skeleton first.
 - Use the `place-*` shorthands (`place-content`, `place-items`, `place-self`) to align across both
   axes in one declaration.
-- Reach for intrinsic sizing (`min-content`, `max-content`, `fit-content()`) and flexible tracks
-  (`fr`, `minmax()`) before fixed `width`/`height` — fewer media queries, more resilient layouts.
+- Reach for intrinsic sizing (`min-content`, `max-content`, `fit-content()`) and flexible tracks (`fr`, `minmax()`)
+  before fixed `width`/`height` — fewer media queries, more resilient layouts.
 - Do NOT use `overflow: hidden` to mask layout issues — fix them at the source.
   For example certain replaced elements like `<canvas>`, `<img>`, `<svg>`, `<video>`, `<iframe>` use
   `display: inline` by default, which can add a gap in certain layouts. Instead of clipping the gap
@@ -98,8 +97,8 @@ axis. Reach for it for navbars, toolbars, item rows, and any single-row-or-colum
 - Use `align-items` to center all items on the cross axis; use `margin: auto` on a single item to
   center it on both axes independently; use `align-content` only when the container wraps and has
   extra space across rows.
-- Set `min-inline-size: 0` (or `min-width: 0`) on flex items that contain long unbreakable content
-  (URLs, code, long strings) — flex items won't shrink below their content size by default, causing
+- Set `min-inline-size: 0` (or `min-width: 0`) on flex items that contain long unbreakable content (URLs, code, long
+  strings) — flex items won't shrink below their content size by default, causing
   overflow.
 
 **Do not:**
@@ -237,8 +236,8 @@ Supported by: Chrome 105 (Sep 2022), Edge 105 (Sep 2022), Firefox 110 (Feb 2023)
 2022).
 
 Query the size (or computed style) of an ancestor container rather than the viewport. Mental model:
-container queries = component context; media queries = global page layout and user preferences
-(`prefers-color-scheme`, `prefers-reduced-motion`).
+container queries = component context; media queries = global page layout and user preferences (`prefers-color-scheme`,
+`prefers-reduced-motion`).
 
 **Do:**
 
@@ -396,8 +395,7 @@ Manage layout shifts, scrollbars, and clipping predictably.
 
 Baseline status for Small, large, and dynamic viewport units: Widely available. It's been Baseline
 since 2022-12-05.
-Supported by: Chrome 108 (Nov 2022), Edge 108 (Dec 2022), Firefox 101 (May 2022), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 108 (Nov 2022), Edge 108 (Dec 2022), Firefox 101 (May 2022), and Safari 15.4 (Mar 2022).
 
 - Use `dvh`/`dvw` for mobile layout containers that must account for browser UI shifting (URL bar
   collapse/expand).

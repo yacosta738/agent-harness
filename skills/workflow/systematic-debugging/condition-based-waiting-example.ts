@@ -23,24 +23,24 @@ export function waitForEvent(
     eventType: LaceEventType,
     timeoutMs = 5000
 ): Promise<LaceEvent> {
-  return new Promise((resolve, reject) => {
-    const startTime = Date.now();
+    return new Promise((resolve, reject) => {
+        const startTime = Date.now();
 
-    const check = () => {
-      const events = threadManager.getEvents(threadId);
-      const event = events.find((e) => e.type === eventType);
+        const check = () => {
+            const events = threadManager.getEvents(threadId);
+            const event = events.find((e) => e.type === eventType);
 
-      if (event) {
-        resolve(event);
-      } else if (Date.now() - startTime > timeoutMs) {
-        reject(new Error(`Timeout waiting for ${eventType} event after ${timeoutMs}ms`));
-      } else {
-        setTimeout(check, 10); // Poll every 10ms for efficiency
-      }
-    };
+            if (event) {
+                resolve(event);
+            } else if (Date.now() - startTime > timeoutMs) {
+                reject(new Error(`Timeout waiting for ${eventType} event after ${timeoutMs}ms`));
+            } else {
+                setTimeout(check, 10); // Poll every 10ms for efficiency
+            }
+        };
 
-    check();
-  });
+        check();
+    });
 }
 
 /**
@@ -64,28 +64,28 @@ export function waitForEventCount(
     count: number,
     timeoutMs = 5000
 ): Promise<LaceEvent[]> {
-  return new Promise((resolve, reject) => {
-    const startTime = Date.now();
+    return new Promise((resolve, reject) => {
+        const startTime = Date.now();
 
-    const check = () => {
-      const events = threadManager.getEvents(threadId);
-      const matchingEvents = events.filter((e) => e.type === eventType);
+        const check = () => {
+            const events = threadManager.getEvents(threadId);
+            const matchingEvents = events.filter((e) => e.type === eventType);
 
-      if (matchingEvents.length >= count) {
-        resolve(matchingEvents);
-      } else if (Date.now() - startTime > timeoutMs) {
-        reject(
-            new Error(
-                `Timeout waiting for ${count} ${eventType} events after ${timeoutMs}ms (got ${matchingEvents.length})`
-            )
-        );
-      } else {
-        setTimeout(check, 10);
-      }
-    };
+            if (matchingEvents.length >= count) {
+                resolve(matchingEvents);
+            } else if (Date.now() - startTime > timeoutMs) {
+                reject(
+                    new Error(
+                        `Timeout waiting for ${count} ${eventType} events after ${timeoutMs}ms (got ${matchingEvents.length})`
+                    )
+                );
+            } else {
+                setTimeout(check, 10);
+            }
+        };
 
-    check();
-  });
+        check();
+    });
 }
 
 /**
@@ -115,24 +115,24 @@ export function waitForEventMatch(
     description: string,
     timeoutMs = 5000
 ): Promise<LaceEvent> {
-  return new Promise((resolve, reject) => {
-    const startTime = Date.now();
+    return new Promise((resolve, reject) => {
+        const startTime = Date.now();
 
-    const check = () => {
-      const events = threadManager.getEvents(threadId);
-      const event = events.find(predicate);
+        const check = () => {
+            const events = threadManager.getEvents(threadId);
+            const event = events.find(predicate);
 
-      if (event) {
-        resolve(event);
-      } else if (Date.now() - startTime > timeoutMs) {
-        reject(new Error(`Timeout waiting for ${description} after ${timeoutMs}ms`));
-      } else {
-        setTimeout(check, 10);
-      }
-    };
+            if (event) {
+                resolve(event);
+            } else if (Date.now() - startTime > timeoutMs) {
+                reject(new Error(`Timeout waiting for ${description} after ${timeoutMs}ms`));
+            } else {
+                setTimeout(check, 10);
+            }
+        };
 
-    check();
-  });
+        check();
+    });
 }
 
 // Usage example from actual debugging session:

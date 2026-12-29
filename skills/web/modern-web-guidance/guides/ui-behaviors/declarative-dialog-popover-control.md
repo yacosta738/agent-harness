@@ -4,8 +4,8 @@ Use the Invoker Commands API to toggle the visibility of `<dialog>` and `[popove
 directly from HTML buttons, eliminating the need for custom JavaScript event listeners.
 
 By applying the `commandfor` (target ID) and `command` (action) attributes to a `<button>`, the
-browser automatically handles open/close state changes, focus management, and accessibility bindings
-(such as `aria-expanded`). This declarative approach is recommended because it removes brittle
+browser automatically handles open/close state changes, focus management, and accessibility bindings (such as
+`aria-expanded`). This declarative approach is recommended because it removes brittle
 boilerplate code, ensures interactions are functional immediately upon HTML parsing, and guarantees
 a robust, natively accessible user experience.
 
@@ -86,8 +86,7 @@ don't support commands don't submit the form by accident.
 ## Fallback strategies
 
 Baseline status for Invoker commands: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025), and Safari 26.2 (Dec 2025).
 
 Because Invoker Commands and Popovers are not yet universally supported, you MUST use polyfills as
 fallbacks for older browsers.
@@ -160,8 +159,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 

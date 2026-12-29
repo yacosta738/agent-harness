@@ -3,157 +3,157 @@
    round its stem (the pivot glyph hidden under a solid column that scales sharp); the ground a
    full-width layer clipped to the column, the next statement inside it. */
 [data-big-scene="letter-bar-floods-the-ground"] {
-  background: var(--bg);
-  color: var(--ink);
+    background: var(--bg);
+    color: var(--ink);
 }
 
 [data-big-scene="letter-bar-floods-the-ground"] .lbf__line {
-  font-family: var(--font-display);
-  font-size: var(--t-h1);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--display-tracking);
-  line-height: 1;
-  margin: 0;
-  white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: var(--t-h1);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1;
+    margin: 0;
+    white-space: nowrap;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"] .lbf__ground {
-  background: var(--p-inv-bg);
-  color: var(--p-inv-ink);
+    background: var(--p-inv-bg);
+    color: var(--p-inv-ink);
 }
 
 [data-big-scene="letter-bar-floods-the-ground"] .lbf__next h2 {
-  font-size: var(--t-h2);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--display-tracking);
-  line-height: 1.1;
-  margin: 0;
-  max-width: 18ch;
+    font-size: var(--t-h2);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.1;
+    margin: 0;
+    max-width: 18ch;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"] .lbf__next p {
-  color: var(--p-inv-ink);
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  margin-top: var(--s-4);
-  max-width: 48ch;
+    color: var(--p-inv-ink);
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    margin-top: var(--s-4);
+    max-width: 48ch;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"] .lbf__stem {
-  display: none;
+    display: none;
 }
 
 /* ---------- finished composition */
 [data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) > .sc__stage {
-  display: grid;
+    display: grid;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) .lbf__line {
-  margin-inline: auto;
-  max-width: calc(var(--container) + 2 * var(--pad));
-  padding: var(--section) var(--pad);
-  text-align: center;
-  white-space: normal;
-  width: 100%;
+    margin-inline: auto;
+    max-width: calc(var(--container) + 2 * var(--pad));
+    padding: var(--section) var(--pad);
+    text-align: center;
+    white-space: normal;
+    width: 100%;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) .lbf__ground {
-  padding: var(--section-band) var(--pad);
+    padding: var(--section-band) var(--pad);
 }
 
 [data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) .lbf__next {
-  display: grid;
-  justify-items: center;
-  margin-inline: auto;
-  max-width: var(--container);
-  text-align: center;
-  width: 100%;
+    display: grid;
+    justify-items: center;
+    margin-inline: auto;
+    max-width: var(--container);
+    text-align: center;
+    width: 100%;
 }
 
 /* ---------- the held stage */
 [data-big-scene="letter-bar-floods-the-ground"].is-live > .sc__stage {
-  display: grid;
-  place-items: center;
+    display: grid;
+    place-items: center;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"].is-live .lbf__line {
-  grid-area: 1 / 1;
-  position: relative;
-  will-change: transform;
+    grid-area: 1 / 1;
+    position: relative;
+    will-change: transform;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"].is-live .lbf__pivot {
-  visibility: hidden;
+    visibility: hidden;
 }
 
 /* the solid column stands in its place */
 [data-big-scene="letter-bar-floods-the-ground"].is-live .lbf__stem {
-  background: var(--ink);
-  display: block;
-  height: 100%;
-  left: 0;
-  pointer-events: none;
-  position: absolute;
-  top: 0;
-  transform-origin: 0 0;
-  width: 100%;
-  will-change: transform;
-  z-index: 1;
+    background: var(--ink);
+    display: block;
+    height: 100%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform-origin: 0 0;
+    width: 100%;
+    will-change: transform;
+    z-index: 1;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"].is-live .lbf__ground {
-  inset: 0;
-  position: absolute;
-  visibility: hidden;
-  will-change: clip-path;
-  z-index: 2;
+    inset: 0;
+    position: absolute;
+    visibility: hidden;
+    will-change: clip-path;
+    z-index: 2;
 }
 
 [data-big-scene="letter-bar-floods-the-ground"].is-live .lbf__next {
-  display: grid;
-  justify-items: center;
-  left: 50%;
-  margin-top: -3em;
-  max-width: 100vw;
-  opacity: 0;
-  padding-inline: var(--pad);
-  position: absolute;
-  text-align: center;
-  top: 50%;
-  transform: translate(-50%, 0);
-  width: 100vw;
-  will-change: transform, opacity;
+    display: grid;
+    justify-items: center;
+    left: 50%;
+    margin-top: -3em;
+    max-width: 100vw;
+    opacity: 0;
+    padding-inline: var(--pad);
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    transform: translate(-50%, 0);
+    width: 100vw;
+    will-change: transform, opacity;
 }
 
 /* ---------- finished composition in the page rhythm: the statement large, the inverse band under it down to the section's foot (the next section sits on the same ground) */
 main > .sc[data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) {
-  padding-bottom: 0;
+    padding-bottom: 0;
 }
 
 main > .sc[data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) > .sc__stage {
-  grid-template-rows: auto 1fr;
-  min-height: calc(var(--h, 1) * 100svh - var(--padt, 120px));
+    grid-template-rows: auto 1fr;
+    min-height: calc(var(--h, 1) * 100svh - var(--padt, 120px));
 }
 
 [data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) .lbf__line {
-  font-size: clamp(64px, 14vw, 216px);
-  padding-block: 0 var(--s-8);
+    font-size: clamp(64px, 14vw, 216px);
+    padding-block: 0 var(--s-8);
 }
 
 [data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) .lbf__ground {
-  align-content: center;
-  box-shadow: 0 0 0 100vmax var(--p-inv-bg);
-  clip-path: inset(0 -100vmax);
-  display: grid;
+    align-content: center;
+    box-shadow: 0 0 0 100vmax var(--p-inv-bg);
+    clip-path: inset(0 -100vmax);
+    display: grid;
 }
 
 @media (max-width: 639px) {
-  main > .sc[data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) > .sc__stage {
-    min-height: calc(var(--hm, var(--h, 1)) * 100svh - var(--padt, 96px));
-  }
+    main > .sc[data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) > .sc__stage {
+        min-height: calc(var(--hm, var(--h, 1)) * 100svh - var(--padt, 96px));
+    }
 
-  [data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) .lbf__line {
-    font-size: clamp(52px, 19vw, 96px);
-    padding-bottom: var(--s-7);
-  }
+    [data-big-scene="letter-bar-floods-the-ground"]:not(.is-live) .lbf__line {
+        font-size: clamp(52px, 19vw, 96px);
+        padding-bottom: var(--s-7);
+    }
 }

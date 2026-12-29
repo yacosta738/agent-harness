@@ -237,5 +237,4 @@ Skip rules bypass subsequent rule evaluation. Two skip types:
 }
 ```
 
-**Note**: Skip rules in custom phase can skip managed/ratelimit phases, but not vice versa
-(execution order).
+**Note**: Skip rules in custom phase can skip managed/ratelimit phases, but not vice versa (execution order).

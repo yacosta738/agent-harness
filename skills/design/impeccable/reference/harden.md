@@ -257,9 +257,9 @@ t('items', { count }) // Handles complex plural rules
 
 - A second finger or pointer lands mid-drag: the first drag keeps its pointer or ends cleanly, never
   jumps to the new one
-- The browser cancels the gesture to scroll (`pointercancel`), capture is lost
-  (`lostpointercapture`), the pointer is released outside the control, or the window loses focus
-  (`blur`) mid-drag: clear the dragging state and release capture
+- The browser cancels the gesture to scroll (`pointercancel`), capture is lost (`lostpointercapture`), the pointer is
+  released outside the control, or the window loses focus (`blur`) mid-drag: clear the dragging state and release
+  capture
 - After each of these, the next tap or drag works without a reload
 
 **Permission states**:

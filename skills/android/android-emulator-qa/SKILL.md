@@ -79,7 +79,7 @@ Use this helper to create a compact, readable overview before inspecting full XM
 - `adb -s <serial> exec-out uiautomator dump /dev/tty > /tmp/ui-full.xml`
 
 2) Generate summary:
-   -
+    -
    `python3 skills/android-emulator-qa/scripts/ui_tree_summarize.py /tmp/ui-full.xml /tmp/ui-summary.txt`
 3) Review `/tmp/ui-summary.txt` to choose likely targets, then compute exact bounds from full XML.
 

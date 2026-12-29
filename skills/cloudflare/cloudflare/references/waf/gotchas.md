@@ -2,8 +2,7 @@
 
 ## Execution Order
 
-**Problem:** Rules execute in unexpected order **Cause:** Misunderstanding phase execution
-**Solution:**
+**Problem:** Rules execute in unexpected order **Cause:** Misunderstanding phase execution **Solution:**
 
 Phases execute sequentially (can't be changed):
 
@@ -81,8 +80,7 @@ Skip types:
 
 ## Update Replaces All Rules
 
-**Problem:** Updating ruleset deletes other rules **Cause:** `update()` replaces entire rule list
-**Solution:**
+**Problem:** Updating ruleset deletes other rules **Cause:** `update()` replaces entire rule list **Solution:**
 
 ```typescript
 // WRONG: This deletes all existing rules!
@@ -197,8 +195,7 @@ Add more characteristics: User-Agent, session cookie, or authorization header
 
 ## API Errors
 
-**Problem:** API calls fail with cryptic errors **Cause:** Invalid parameters or permissions
-**Solution:**
+**Problem:** API calls fail with cryptic errors **Cause:** Invalid parameters or permissions **Solution:**
 
 ```typescript
 // Error: "Invalid phase" → Use exact phase name

@@ -87,8 +87,7 @@ moves the folder.
   starts a beat after the one before it (0.24 to 0.5 s, the stagger), and the whole program is then
   fitted to ONE cycle of 3.2 s (`"motion": {"cycle": 2.5..4}`), the lines fading in the rest. `d.T`
   is always 2.5 to 4 s. It repeats.
-  Below the hero two loops never share a screen: beside a looping fragment one of the two holds
-  (`motion.md`).
+  Below the hero two loops never share a screen: beside a looping fragment one of the two holds (`motion.md`).
 - It restarts from its first beat when the pointer enters the card (mouse and pen) or focus moves
   into it by keyboard.
 - It runs only on screen. On a phone (under 640px) and under reduced motion it holds one still, the

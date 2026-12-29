@@ -27,8 +27,8 @@ metadata:
 - **Minimal Attack Surface:** Prefer `alpine`, `slim`, or `distroless` base images.
 - **Supply Chain Integrity:** Pin base image versions down to the digest (e.g.,
   `alpine:3.21@sha256:xyz...`).
-- **Layer Caching:** Order instructions by frequency of change. Copy and install dependencies
-  *before* copying the rest of the source code.
+- **Layer Caching:** Order instructions by frequency of change. Copy and install dependencies *before* copying the rest
+  of the source code.
 - **One Layer Operations:** Chain `apt-get update` with `apt-get install` using `&&` and clear the
   cache (`rm -rf /var/lib/apt/lists/*`) in the exact same `RUN` command.
 

@@ -5,8 +5,8 @@
 ### 1. "Entire Batch Retried After Single Error"
 
 **Problem:** Throwing uncaught error in queue handler retries the entire batch, not just the failed
-message **Cause:** Uncaught exceptions propagate to the runtime, triggering batch-level retry
-**Solution:** Always wrap individual message processing in try/catch and call `msg.retry()`
+message **Cause:** Uncaught exceptions propagate to the runtime, triggering batch-level retry **Solution:** Always wrap
+individual message processing in try/catch and call `msg.retry()`
 explicitly
 
 ```typescript

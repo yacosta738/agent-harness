@@ -246,8 +246,8 @@ resulting `::view-transition-group-children()` pseudo.
   `element.startViewTransition()` on the same scope element.
 - **DO**: Wrap an inner scope element in a separate named wrapper element if an outer transition
   needs to animate the component's position while an inner transition is running.
-- **DO NOT**: Set `view-transition-name: none` on a scope element that clips its overflow
-  (`overflow: hidden`, `scroll`, or `clip`) or changes its own geometry, as opting out of
+- **DO NOT**: Set `view-transition-name: none` on a scope element that clips its overflow (`overflow: hidden`, `scroll`,
+  or `clip`) or changes its own geometry, as opting out of
   self-participation disables automatic overflow clipping.
 
 ## Fallback strategies

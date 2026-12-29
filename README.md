@@ -1,7 +1,7 @@
 # Agent Harness
 
-Portable agent configuration for **OpenCode**, **Claude Code**, **JetBrains Junie**, and
-**Antigravity CLI** — Kerrigan, a fullstack architect,
+Portable agent configuration for **OpenCode**, **Claude Code**, **JetBrains Junie**, and **Antigravity CLI** — Kerrigan,
+a fullstack architect,
 a Spec-Driven Development (SDD) pipeline, independent review, and
 auto-discovered skills and commands.
 
@@ -221,8 +221,8 @@ archived on 2026-10-21; see `~/Downloads/Other/skills-archive/README.md` for the
 ## MCP servers
 
 Configured in `adapters/opencode/opencode.json` under `mcp.servers`; that file is the source of
-truth, and each server uses `disabled: true` or `disabled: false`. Currently enabled: Engram
-(persistent memory), Context7, Chrome DevTools, and Linear. Other wired servers are
+truth, and each server uses `disabled: true` or `disabled: false`. Currently enabled: Engram (persistent memory),
+Context7, Chrome DevTools, and Linear. Other wired servers are
 disabled by default, including GitHub, Cloudflare API, Notion, SonarQube, Vercel, Ahrefs, Stitch,
 Playwright, Semgrep, Socket, Codegraph, and others. To enable a server, set its `disabled` value to
 `false` and provide any required environment variables.

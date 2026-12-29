@@ -1,105 +1,105 @@
 /* toggles: a settings list with switches; one flips at a time */
 .ui-toggles {
-  overflow: hidden;
-  width: 380px;
+    overflow: hidden;
+    width: 380px;
 }
 
 .ui-toggles__ico {
-  color: var(--u-muted);
+    color: var(--u-muted);
 }
 
 .ui-toggles__list {
-  padding: 4px 0;
+    padding: 4px 0;
 }
 
 .ui-tg {
-  align-items: center;
-  display: flex;
-  gap: 16px;
-  min-height: 58px;
-  padding: 8px 16px;
-  transition: background-color 300ms var(--u-ease);
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    min-height: 58px;
+    padding: 8px 16px;
+    transition: background-color 300ms var(--u-ease);
 }
 
 .ui-tg + .ui-tg {
-  box-shadow: inset 0 1px 0 var(--u-line);
+    box-shadow: inset 0 1px 0 var(--u-line);
 }
 
 .ui-tg__text {
-  display: grid;
-  flex: 1;
-  min-width: 0;
+    display: grid;
+    flex: 1;
+    min-width: 0;
 }
 
 .ui-tg__label {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
 }
 
 .ui-tg__sub {
-  color: var(--u-muted);
-  font-size: 13px;
-  line-height: 16px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    color: var(--u-muted);
+    font-size: 13px;
+    line-height: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .ui-switch {
-  background: var(--u-fill-3);
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--u-line);
-  flex: none;
-  height: 20px;
-  position: relative;
-  transition: background-color 240ms var(--u-ease), box-shadow 240ms var(--u-ease);
-  width: 32px;
+    background: var(--u-fill-3);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--u-line);
+    flex: none;
+    height: 20px;
+    position: relative;
+    transition: background-color 240ms var(--u-ease), box-shadow 240ms var(--u-ease);
+    width: 32px;
 }
 
 .ui-switch i {
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
-  height: 16px;
-  left: 2px;
-  position: absolute;
-  top: 2px;
-  transition: transform 300ms var(--u-spring);
-  width: 16px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
+    height: 16px;
+    left: 2px;
+    position: absolute;
+    top: 2px;
+    transition: transform 300ms var(--u-spring);
+    width: 16px;
 }
 
 .ui-switch.is-on {
-  background: var(--u-ink);
-  box-shadow: none;
+    background: var(--u-ink);
+    box-shadow: none;
 }
 
 .ui-switch.is-on i {
-  background: var(--u-bg);
-  transform: translateX(12px);
+    background: var(--u-bg);
+    transform: translateX(12px);
 }
 
 /* the row that just changed carries the one accent touch */
 .ui-tg.is-active {
-  background: color-mix(in oklab, var(--u-accent) 6%, var(--u-bg));
+    background: color-mix(in oklab, var(--u-accent) 6%, var(--u-bg));
 }
 
 .ui-tg.is-active .ui-switch.is-on {
-  background: var(--u-accent);
+    background: var(--u-accent);
 }
 
 .ui-tg.is-active .ui-switch.is-on i {
-  background: #fff;
+    background: #fff;
 }
 
 /* phone: the list takes the panel's width (cards.css); a long line wraps instead of being cut */
 @media (max-width: 639px) {
-  .ui-tg {
-    gap: 12px;
-    padding: 8px 14px;
-  }
+    .ui-tg {
+        gap: 12px;
+        padding: 8px 14px;
+    }
 
-  .ui-tg__sub {
-    white-space: normal;
-  }
+    .ui-tg__sub {
+        white-space: normal;
+    }
 }

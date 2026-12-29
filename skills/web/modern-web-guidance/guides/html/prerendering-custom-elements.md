@@ -31,8 +31,8 @@ attaches its content as a shadow root and removes the template; no script needed
 
 ## Hydration timing
 
-When the matching class is registered, the browser upgrades the host. Because the shadow root
-**already exists**, the constructor must not blindly create a second one:
+When the matching class is registered, the browser upgrades the host. Because the shadow root **already exists**, the
+constructor must not blindly create a second one:
 
 ```javascript
 class MyCard extends HTMLElement {
@@ -74,8 +74,7 @@ preserve that:
 ## Fallback strategies
 
 Baseline status for Declarative shadow DOM: Widely available. It's been Baseline since 2024-02-20.
-Supported by: Chrome 111 (Mar 2023), Edge 111 (Mar 2023), Firefox 123 (Feb 2024), and Safari 16.4
-(Mar 2023).
+Supported by: Chrome 111 (Mar 2023), Edge 111 (Mar 2023), Firefox 123 (Feb 2024), and Safari 16.4 (Mar 2023).
 
 In engines that don't parse `shadowrootmode`, the template is inert and its content is not attached
 as a shadow root. Detect this (`Object.hasOwn(HTMLTemplateElement.prototype, 'shadowRootMode')`)

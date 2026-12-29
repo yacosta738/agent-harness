@@ -2,52 +2,52 @@
    section clips sideways only while live, so a scattered letter never makes the page scroll. At rest
    (a phone, reduced motion, no script, a failed module) the statement is plain text. */
 .mo-la__type {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: clamp(56px, 12.5vw, 208px);
-  font-weight: var(--display-weight);
-  letter-spacing: -0.04em;
-  line-height: 0.98;
-  margin: 0;
-  max-width: 13ch;
-  text-wrap: balance;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(56px, 12.5vw, 208px);
+    font-weight: var(--display-weight);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    margin: 0;
+    max-width: 13ch;
+    text-wrap: balance;
 }
 
 .mo-la__sub {
-  color: var(--muted);
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  margin-top: var(--s-6);
-  max-width: 52ch;
+    color: var(--muted);
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    margin-top: var(--s-6);
+    max-width: 52ch;
 }
 
 .mo-la.is-live {
-  overflow-x: clip;
+    overflow-x: clip;
 }
 
 .mo-la.is-live .mo-w {
-  display: inline-block;
-  white-space: nowrap;
+    display: inline-block;
+    white-space: nowrap;
 }
 
 .mo-la.is-live .mo-c {
-  display: inline-block;
+    display: inline-block;
 }
 
 .mo-la.is-live .mo-i {
-  display: inline-block;
-  will-change: transform, opacity;
+    display: inline-block;
+    will-change: transform, opacity;
 }
 
 @media (max-width: 639px) {
-  .mo-la__type {
-    font-size: clamp(48px, 16vw, 96px);
-  }
+    .mo-la__type {
+        font-size: clamp(48px, 16vw, 96px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mo-la .mo-i {
-    opacity: 1 !important;
-    transform: none !important;
-  }
+    .mo-la .mo-i {
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }

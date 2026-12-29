@@ -9,8 +9,8 @@ By combining `:has()` with state pseudo-classes (like `:checked`, `:focus`, `:va
 JavaScript to toggle "modifier" classes (like `.is-active` or `.has-error`) on parent elements.
 
 This is particularly useful for components that need to respond to internal interactions, such as a
-localized theme toggle reacting to a checkbox (`:checked`), a form group highlighting an error
-(`:invalid`), or a card elevating when a child link is focused (`:focus-within`).
+localized theme toggle reacting to a checkbox (`:checked`), a form group highlighting an error (`:invalid`), or a card
+elevating when a child link is focused (`:focus-within`).
 
 ## Implementing state-based container styling
 
@@ -70,15 +70,14 @@ To build a component that changes its styling based on a child's state:
 </div>
 ```
 
-**Performance tip**: When using `:has()`, scope the selector to the most specific container possible
-(like `.theme-card`). Avoid anchoring it to very high-level elements like `body:has(...)` if the
+**Performance tip**: When using `:has()`, scope the selector to the most specific container possible (like
+`.theme-card`). Avoid anchoring it to very high-level elements like `body:has(...)` if the
 styling changes are localized, as broad `:has()` queries can trigger more layout recalculations.
 
 ## Fallback strategies
 
 Baseline status for :has(): Widely available. It's been Baseline since 2023-12-19.
-Supported by: Chrome 105 (Sep 2022), Edge 105 (Sep 2022), Firefox 121 (Dec 2023), and Safari 15.4
-(Mar 2022).
+Supported by: Chrome 105 (Sep 2022), Edge 105 (Sep 2022), Firefox 121 (Dec 2023), and Safari 15.4 (Mar 2022).
 
 If the state-based styling is critical to the user experience or page layout, you must provide a
 fallback for browsers that do not support the `:has()` selector. For purely decorative effects,

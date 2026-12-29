@@ -1,8 +1,8 @@
 # Supporting Global Calendar Systems with Temporal
 
 The traditional JavaScript `Date` object is based on a proleptic Gregorian calendar, making it
-challenging to build applications for users who rely on other calendar systems, such as the Islamic
-(lunar), Hebrew (lunisolar), or Chinese (lunisolar) calendars. Developers previously had to rely on
+challenging to build applications for users who rely on other calendar systems, such as the Islamic (lunar), Hebrew
+(lunisolar), or Chinese (lunisolar) calendars. Developers previously had to rely on
 complex third-party libraries or manual calculations to support these systems.
 
 The `Temporal` API provides first-class support for multiple calendar systems. By associating a

@@ -52,8 +52,8 @@ console.log(`Tokyo time: ${tokyoTime.toLocaleString('en-US', { hour: 'numeric', 
 
 ## Strategic Implementation & Best Practices
 
-- **DO** use `Temporal.ZonedDateTime` for events that are bound to a specific geographical location
-  (like a meeting in a specific city).
+- **DO** use `Temporal.ZonedDateTime` for events that are bound to a specific geographical location (like a meeting in a
+  specific city).
 - **DO** use `disambiguation: 'reject'` if you need to detect and warn users about scheduling
   conflicts during DST transitions.
 - **DO** use `disambiguation: 'compatible'` (the default) when you want the system to automatically

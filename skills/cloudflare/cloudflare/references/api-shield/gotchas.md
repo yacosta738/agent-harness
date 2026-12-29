@@ -25,8 +25,7 @@
 
 ### "JWT validation failing"
 
-**Cause:** JWKS mismatch with IdP, expired token, wrong header/cookie name, or clock skew
-**Solution:**
+**Cause:** JWKS mismatch with IdP, expired token, wrong header/cookie name, or clock skew **Solution:**
 
 1. Verify JWKS matches IdP configuration
 2. Check token `exp` claim is valid
@@ -37,8 +36,7 @@
 
 ### "BOLA detection false positives"
 
-**Cause:** Legitimate sequential access patterns, bulk operations, or sensitivity too high
-**Solution:**
+**Cause:** Legitimate sequential access patterns, bulk operations, or sensitivity too high **Solution:**
 
 1. Review BOLA events in Security > Events
 2. Lower sensitivity threshold (High → Medium → Low)
@@ -59,8 +57,7 @@
 ### "Endpoint discovery not finding APIs"
 
 **Cause:** Insufficient traffic (<500 reqs/10d), non-2xx responses, Worker direct requests, or
-incorrect session ID config **Solution:** Ensure 500+ requests in 10 days, 2xx responses from edge
-(not Workers direct),
+incorrect session ID config **Solution:** Ensure 500+ requests in 10 days, 2xx responses from edge (not Workers direct),
 configure session IDs correctly. ML updates daily.
 
 ### "Sequence detection false positives"

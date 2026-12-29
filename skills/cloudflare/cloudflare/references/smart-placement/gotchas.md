@@ -39,8 +39,8 @@ incomplete **Solution:**
 
 ### "cf-placement header missing"
 
-**Cause:** Smart Placement not enabled, beta feature removed, or Worker not analyzed yet
-**Solution:** Verify Smart Placement enabled, wait for analysis (15min), check if beta feature still
+**Cause:** Smart Placement not enabled, beta feature removed, or Worker not analyzed yet **Solution:** Verify Smart
+Placement enabled, wait for analysis (15min), check if beta feature still
 available
 
 ## Pages/Assets + Smart Placement Performance Degradation

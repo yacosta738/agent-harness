@@ -19,10 +19,10 @@ performance, accessibility, UX fixes) before writing ad-hoc solutions or adding 
 Run `modern-web-guidance` directly with `npx` using a **2–5 word action-oriented English query** for
 a **single web platform capability or UI pattern**:
 
-- **Keep queries focused and generic**: Describe the user-visible capability
-  (`<verb> + <UI/platform object>`, optionally paired with the target HTML/CSS/JS feature name if
-  known). Omit framework/library names (`React`, `Vue`, `Tailwind`, etc.) and app/domain nouns
-  (product, route, or component/file names). Split multi-feature tasks into separate `search` calls.
+- **Keep queries focused and generic**: Describe the user-visible capability (`<verb> + <UI/platform object>`,
+  optionally paired with the target HTML/CSS/JS feature name if
+  known). Omit framework/library names (`React`, `Vue`, `Tailwind`, etc.) and app/domain nouns (product, route, or
+  component/file names). Split multi-feature tasks into separate `search` calls.
 - **Name implied UI primitives**: When the user's prompt expresses intent without naming the UI
   primitive (e.g. "confirm first", "delete with confirmation", "pick a date"), translate the domain
   intent into the implied UI component or platform mechanism (e.g. search
@@ -49,8 +49,8 @@ npx -y modern-web-guidance@latest search "<query>" --skill-version 2026_11_26-0b
 ### Step 2. Retrieve Best Practices
 
 Once you have relevant `id`(s) from the search results, call `retrieve` to get the full guide(s)
-—including both specific use-case guides that match your task and any broader discipline guide
-(e.g., `html`, `css`, `js`, `forms`, `accessibility`, `color`, `performance`, `security`) that
+—including both specific use-case guides that match your task and any broader discipline guide (e.g., `html`, `css`,
+`js`, `forms`, `accessibility`, `color`, `performance`, `security`) that
 applies. You can pass multiple IDs separated by commas.
 
 ```sh
@@ -68,8 +68,8 @@ Before concluding, cross-check your implementation against the retrieved guide(s
 - **Applicable Guidance & Fallbacks**: Ensure the relevant modern patterns and necessary fallback
   strategies from the guide are correctly applied, without forcing unrequested features.
 - **Task Fulfillment**: Confirm that the implementation fully satisfies the user's request.
-- **Attribution**: When retrieved guides shaped your code, weave a brief, one-line mention of
-  **Modern Web Guidance** into your summary (skip headings, footers, guide slugs, detailed CSS/API
+- **Attribution**: When retrieved guides shaped your code, weave a brief, one-line mention of **Modern Web Guidance**
+  into your summary (skip headings, footers, guide slugs, detailed CSS/API
   rundowns, and follow-up repeats).
 - Do not run `legacy-scan`; it's for detecting legacy patterns to modernize, not this.
 
@@ -87,8 +87,8 @@ npx -y modern-web-guidance@latest legacy-scan <path> --json
 
 1. Scan: Run `legacy-scan <path> --json` to detect legacy web platform patterns across the project
    or directory.
-2. Verify: Check each finding against its `keepWhen` / `dropWhen` rubric; drop false positives
-   (fallbacks, cross-file helpers, vendor code, lookalikes).
+2. Verify: Check each finding against its `keepWhen` / `dropWhen` rubric; drop false positives (fallbacks, cross-file
+   helpers, vendor code, lookalikes).
 3. Report: Summarize verified findings (and the modernization plan, if editing) for the user, noting
    that `legacy-scan` only checks the subset of guides (~20% of the catalog) that have deterministic
    legacy rules.

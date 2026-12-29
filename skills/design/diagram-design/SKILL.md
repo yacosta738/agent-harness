@@ -187,9 +187,9 @@ Type-specific anti-patterns live in each `references/type-*.md`.
 ## 5. Design System
 
 **The design system is skinnable.** All colors, typography, and tokens live in a single source of
-truth — [`references/style-guide.md`](references/style-guide.md). This file describes semantic roles
-(`paper`, `ink`, `muted`, `accent`, `link`, …). The default skin is a cool editorial palette
-(white-smoke paper, jet-black ink, atomic-tangerine accent, blue-slate muted, silver hairlines); to
+truth — [`references/style-guide.md`](references/style-guide.md). This file describes semantic roles (`paper`, `ink`,
+`muted`, `accent`, `link`, …). The default skin is a cool editorial palette (white-smoke paper, jet-black ink,
+atomic-tangerine accent, blue-slate muted, silver hairlines); to
 apply your own brand, either edit `style-guide.md` directly or run the URL-based flow described in [
 `references/onboarding.md`](references/onboarding.md).
 
@@ -266,8 +266,8 @@ diagram in a secondary container background — the diagram sits directly on the
 <rect width="100%" height="100%" fill="#f5f5f5"/>
 ```
 
-**Optional: dotted paper variant.** When a long-form editorial diagram benefits from textured ground
-(essays, hero diagrams on a dedicated page), opt in by adding the `dots` pattern and a second rect:
+**Optional: dotted paper variant.** When a long-form editorial diagram benefits from textured ground (essays, hero
+diagrams on a dedicated page), opt in by adding the `dots` pattern and a second rect:
 
 ```svg
 
@@ -579,8 +579,8 @@ Run before producing any diagram.
   the bridge/hop primitive?**
 - [ ] **When several connectors enter or exit the same edge of a box, each has its own attach
   point (≥12px apart)? No connector hides another?**
-- [ ] **No connector passes behind a non-endpoint box, except the unavoidable-intervening-box case (
-  §6 rule 5) — and in that case, the stroke is dashed and the label sits at the visible end?**
+- [ ] **No connector passes behind a non-endpoint box, except the unavoidable-intervening-box case (§6 rule 5) — and in
+  that case, the stroke is dashed and the label sits at the visible end?**
 - [ ] **No label mask overlaps a node drawn after it? (Node fill would clip the text — §6 rule 6.
   Verify by inspection: this snapshot ships no geometry checker.)**
 - [ ] Every arrow label has an opaque `fill="#f5f5f5"` rect behind it?
@@ -588,8 +588,8 @@ Run before producing any diagram.
 - [ ] No vertical `writing-mode` text?
 - [ ] `viewBox` expanded for the legend strip (~60px)?
 - [ ] Every font size, coord, width, height, gap divisible by 4?
-- [ ] Ran the packaged self-check — `python3 <skill-dir>/scripts/self_check.py <file>` — clean?
-  (Accessible-SVG contract, single-file safety, motion basics; ships with the skill.)
+- [ ] Ran the packaged self-check — `python3 <skill-dir>/scripts/self_check.py <file>` — clean? (Accessible-SVG
+  contract, single-file safety, motion basics; ships with the skill.)
 - [ ] If animated, does the complete static/no-JS frame work, does reduced motion hide/disable
   playback, and is the controller copied verbatim from `template-motion.html`? This snapshot ships
   no motion verifier or skin linter: manually check print and static-query states on top of the

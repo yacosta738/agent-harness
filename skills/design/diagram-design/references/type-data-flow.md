@@ -345,8 +345,7 @@ Before emitting SVG, verify **every** item:
 
 ## 8. Data-type chips reference (input + output)
 
-Small `16×8 rx=3` badges at the bottom of each node, one for input and one for output. Position is
-**non-negotiable**:
+Small `16×8 rx=3` badges at the bottom of each node, one for input and one for output. Position is **non-negotiable**:
 
 - **Input chip** at `(node_x+4, node_y+54)` — bottom- **left** of the node. Represents the payload
   format *entering* the node from upstream.

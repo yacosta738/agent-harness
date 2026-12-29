@@ -1,824 +1,824 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>window.__tpGlMax = 16;   /* a gallery shows many live effects at once; a page of a site keeps the default 4 (fx.js) */</script>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title>Effects library</title>
-  <meta
-      content="Effects drawn in code for hero frames, feature cards and bands, in the page palette."
-      name="description">
-  <link href="data:," rel="icon">
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-  <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
-      rel="stylesheet">
-  <style>
-    /* the page palette; the script sets these from the palette switcher */
-    :root {
-      --accent: #4f6238;
-      --bg: #ddd6c6;
-      --card: #d2cab8;
-      --ink: #2a2a26;
-      --muted: #59574e;
-      --panel: #cbc3b1;
-      --surface: #d2cab8;
-      --win: #eeebe3;
-      color-scheme: light;
-      --accent-ink: #ffffff;
-      --win-surface: #e4e0d6;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --accent: #5ab9fc;
-        --bg: #0a0d14;
-        --card: #131824;
-        --ink: #e9edf3;
-        --muted: #8891a1;
-        --panel: #0a0d14;
-        --surface: #131824;
-        --win: #1d2230;
-        color-scheme: dark;
-        --accent-ink: #0a0d14;
-        --win-surface: #262c3b;
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --accent: #5ab9fc;
-      --bg: #0a0d14;
-      --card: #131824;
-      --ink: #e9edf3;
-      --muted: #8891a1;
-      --panel: #0a0d14;
-      --surface: #131824;
-      --win: #1d2230;
-      color-scheme: dark;
-      --accent-ink: #0a0d14;
-      --win-surface: #262c3b;
-    }
-
-    :root {
-      --chip: color-mix(in oklab, var(--ink) 6%, var(--bg));
-      --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --gut: 24px;
-      --line: color-mix(in oklab, var(--ink) 12%, transparent);
-      --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-      --wrap: 1320px;
-      --line-2: color-mix(in oklab, var(--ink) 22%, transparent);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font: 15px/1.5 var(--font);
-      font-feature-settings: "ss01" 0;
-      -webkit-font-smoothing: antialiased;
-      margin: 0;
-      overflow-x: hidden;
-    }
-
-    button, select {
-      color: inherit;
-      font: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .wrap {
-      margin: 0 auto;
-      max-width: calc(var(--wrap) + 2 * var(--gut));
-      padding: 0 var(--gut);
-    }
-
-    /* top bar */
-    .top {
-      -webkit-backdrop-filter: blur(16px) saturate(1.2);
-      backdrop-filter: blur(16px) saturate(1.2);
-      background: color-mix(in oklab, var(--bg) 86%, transparent);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .top-in {
-      align-items: center;
-      display: flex;
-      gap: 12px 8px;
-      padding-bottom: 12px;
-      padding-top: 12px;
-    }
-
-    .top-in .controls {
-      margin-left: auto;
-    }
-
-    .brand {
-      align-items: baseline;
-      display: flex;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand b {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    .brand span {
-      color: var(--muted);
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .controls {
-      align-items: center;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .seg {
-      background: var(--chip);
-      border-radius: 10px;
-      box-shadow: inset 0 0 0 1px var(--line);
-      display: inline-flex;
-      padding: 3px;
-    }
-
-    .seg button {
-      background: transparent;
-      border: 0;
-      border-radius: 7px;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 14px;
-      height: 30px;
-      padding: 0 12px;
-    }
-
-    .seg button[aria-pressed="true"] {
-      background: var(--bg);
-      box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.08);
-      color: var(--ink);
-    }
-
-    .btn, .select {
-      align-items: center;
-      background: var(--bg);
-      border: 0;
-      border-radius: 10px;
-      box-shadow: inset 0 0 0 1px var(--line-2);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      font-size: 14px;
-      font-weight: 500;
-      gap: 8px;
-      height: 36px;
-      padding: 0 14px;
-      white-space: nowrap;
-    }
-
-    .btn:hover, .select:hover {
-      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 38%, transparent);
-    }
-
-    .btn--primary {
-      background: var(--accent);
-      box-shadow: none;
-      color: var(--accent-ink);
-    }
-
-    .btn--primary:hover {
-      background: color-mix(in oklab, var(--accent) 88%, var(--ink));
-      box-shadow: none;
-    }
-
-    .btn svg {
-      flex: none;
-      height: 16px;
-      width: 16px;
-    }
-
-    .select {
-      max-width: 220px;
-      padding-right: 10px;
-    }
-
-    /* hero: a dealt hero effect with text in its calm area */
-    .hero {
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      height: clamp(480px, 68vh, 660px);
-      justify-content: flex-end;
-      margin-top: 24px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero::after, .stage::after, .panel::after {
-      border-radius: inherit;
-      box-shadow: inset 0 0 0 1px var(--line);
-      content: "";
-      inset: 0;
-      pointer-events: none;
-      position: absolute;
-      z-index: 2;
-    }
-
-    .hero-copy {
-      max-width: 760px;
-      padding: 56px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 3.4vw + 10px, 62px);
-      font-weight: 520;
-      letter-spacing: -0.035em;
-      line-height: 1.02;
-      margin: 0 0 18px;
-      max-width: 9.5em;
-      text-wrap: balance;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 28px;
-      margin: 0;
-      max-width: 44ch;
-      text-wrap: pretty;
-    }
-
-    .hero-tag {
-      bottom: 20px;
-      position: absolute;
-      right: 20px;
-      z-index: 3;
-    }
-
-    .tag {
-      align-items: center;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      background: color-mix(in oklab, var(--bg) 82%, transparent);
-      border-radius: 999px;
-      box-shadow: inset 0 0 0 1px var(--line);
-      color: var(--ink);
-      display: inline-flex;
-      font-size: 13px;
-      gap: 8px;
-      height: 30px;
-      padding: 0 12px;
-      white-space: nowrap;
-    }
-
-    .tag span {
-      color: var(--muted);
-    }
-
-    /* sections */
-    section {
-      padding-top: 96px;
-    }
-
-    .sec-head {
-      align-items: flex-end;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px 48px;
-      justify-content: space-between;
-      margin-bottom: 32px;
-    }
-
-    .sec-head h2 {
-      font-size: clamp(28px, 1.2vw + 18px, 36px);
-      font-weight: 520;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      margin: 0 0 10px;
-    }
-
-    .sec-head p {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 24px;
-      margin: 0;
-      max-width: 56ch;
-      text-wrap: pretty;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filters button {
-      background: transparent;
-      border: 0;
-      border-radius: 999px;
-      box-shadow: inset 0 0 0 1px var(--line);
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 14px;
-      height: 32px;
-      padding: 0 12px;
-    }
-
-    .filters button b {
-      font-weight: 500;
-    }
-
-    .filters button span {
-      font-variant-numeric: tabular-nums;
-      margin-left: 6px;
-      opacity: 0.75;
-    }
-
-    .filters button[aria-pressed="true"] {
-      background: var(--ink);
-      box-shadow: none;
-      color: var(--bg);
-    }
-
-    /* the grid of every effect: one size of tile, labels under the picture */
-    .grid {
-      display: grid;
-      gap: 48px 24px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .tile {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .tile[hidden] {
-      display: none;
-    }
-
-    .stage {
-      aspect-ratio: 3 / 2;
-      background: var(--bg);
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .badge {
-      left: 12px;
-      position: absolute;
-      top: 12px;
-      z-index: 3;
-    }
-
-    .info {
-      display: grid;
-      gap: 6px;
-      padding: 16px 2px 0;
-    }
-
-    .info-top {
-      align-items: baseline;
-      display: flex;
-      gap: 16px;
-      justify-content: space-between;
-    }
-
-    .info h3 {
-      font-size: 17px;
-      font-weight: 560;
-      letter-spacing: -0.01em;
-      line-height: 24px;
-      margin: 0;
-    }
-
-    .fam {
-      color: var(--muted);
-      flex: none;
-      font-size: 14px;
-    }
-
-    .look {
-      -webkit-box-orient: vertical;
-      color: var(--muted);
-      display: -webkit-box;
-      font-size: 14px;
-      -webkit-line-clamp: 2;
-      line-height: 21px;
-      margin: 0;
-      max-width: 62ch;
-      min-height: 42px;
-      overflow: hidden;
-    }
-
-    .info-foot {
-      align-items: center;
-      display: flex;
-      gap: 16px;
-      justify-content: space-between;
-      margin-top: 2px;
-    }
-
-    .for {
-      font-size: 14px;
-      line-height: 20px;
-      margin: 0;
-    }
-
-    .links {
-      display: flex;
-      flex: none;
-      gap: 16px;
-    }
-
-    .links button {
-      background: none;
-      border: 0;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 14px;
-      padding: 4px 0;
-      text-decoration: underline;
-      text-decoration-color: var(--line-2);
-      text-underline-offset: 4px;
-    }
-
-    .links button:hover {
-      color: var(--ink);
-      text-decoration-color: currentColor;
-    }
-
-    /* feature cards: an effect ground in the inset panel and a UI fragment on top */
-    .cards {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      box-shadow: inset 0 0 0 1px var(--line);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 28px 28px 24px;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      font-weight: 560;
-      letter-spacing: -0.01em;
-      line-height: 24px;
-      margin: 0 0 8px;
-    }
-
-    .card > p:not(.ground) {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 24px;
-      margin: 0;
-      max-width: 44ch;
-      min-height: 48px;
-      text-wrap: pretty;
-    }
-
-    .panel {
-      border-radius: 12px;
-      display: grid;
-      height: 380px;
-      margin-top: 24px;
-      overflow: hidden;
-      padding: 32px;
-      place-items: center;
-      position: relative;
-    }
-
-    .panel--bleed {
-      padding-bottom: 0;
-      place-items: end center;
-    }
-
-    .panel--bleed > .slot {
-      margin-bottom: -48px;
-    }
-
-    .slot {
-      --fx-accent: var(--accent);
-      --fx-accent-ink: var(--accent-ink);
-      --fx-bg: var(--win);
-      --ui-font: var(--font);
-      --fx-ink: var(--ink);
-      max-width: 100%;
-      --ui-mono: var(--mono);
-      --fx-muted: var(--muted);
-      position: relative;
-      --ui-radius: 12px;
-      --fx-surface: var(--win-surface);
-      z-index: 1;
-    }
-
-    .ground {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 20px;
-      margin: 14px 2px 0;
-    }
-
-    .ground b {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .foot {
-      padding-bottom: 48px;
-      padding-top: 96px;
-    }
-
-    .foot-in > div {
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      font-size: 14px;
-      gap: 16px 48px;
-      justify-content: space-between;
-      padding-top: 24px;
-    }
-
-    .foot-in p {
-      margin: 0;
-      max-width: 72ch;
-    }
-
-    .foot a {
-      color: var(--ink);
-      text-decoration-color: var(--line-2);
-      text-underline-offset: 4px;
-    }
-
-    .empty {
-      color: var(--muted);
-      padding: 64px 0;
-    }
-
-    .toast {
-      background: var(--ink);
-      border-radius: 12px;
-      bottom: 24px;
-      color: var(--bg);
-      font-size: 14px;
-      left: 50%;
-      max-width: calc(100vw - 32px);
-      opacity: 0;
-      padding: 10px 16px;
-      pointer-events: none;
-      position: fixed;
-      transform: translate(-50%, 16px);
-      transition: opacity .2s ease, transform .2s ease;
-      z-index: 60;
-    }
-
-    .toast.on {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    @media (max-width: 1080px) {
-      .hero-copy {
-        padding: 40px;
-      }
-    }
-
-    @media (max-width: 860px) {
-      .grid, .cards {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .grid {
-        gap: 40px;
-      }
-    }
-
-    @media (max-width: 720px) {
-      :root {
-        --gut: 16px;
-      }
-
-      .top {
-        position: static;
-      }
-
-      .brand span, .select {
-        display: none;
-      }
-
-      .top-in {
-        display: grid;
-        grid-template-areas: "brand deal" "controls controls";
-        grid-template-columns: 1fr auto;
-      }
-
-      .brand {
-        grid-area: brand;
-      }
-
-      #deal {
-        grid-area: deal;
-      }
-
-      .top-in .controls {
-        flex-wrap: nowrap;
-        grid-area: controls;
-        margin-left: 0;
-      }
-
-      .seg {
-        flex: 1;
-      }
-
-      .seg button {
-        flex: 1;
-      }
-
-      .hero {
-        border-radius: 16px;
-        height: 560px;
-        margin-top: 16px;
-      }
-
-      .hero-copy {
-        padding: 28px 24px 72px;
-      }
-
-      .hero p {
-        font-size: 16px;
-        line-height: 24px;
-      }
-
-      .hero-tag {
-        bottom: 20px;
-        left: 24px;
-        right: auto;
-      }
-
-      section {
-        padding-top: 72px;
-      }
-
-      .card {
-        padding: 20px;
-      }
-
-      .panel {
-        height: 340px;
-        padding: 20px 16px;
-      }
-
-      .info-foot {
-        flex-wrap: wrap;
-      }
-    }
-  </style>
+    <script>window.__tpGlMax = 16;   /* a gallery shows many live effects at once; a page of a site keeps the default 4 (fx.js) */</script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Effects library</title>
+    <meta
+            content="Effects drawn in code for hero frames, feature cards and bands, in the page palette."
+            name="description">
+    <link href="data:," rel="icon">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
+            rel="stylesheet">
+    <style>
+        /* the page palette; the script sets these from the palette switcher */
+        :root {
+            --accent: #4f6238;
+            --bg: #ddd6c6;
+            --card: #d2cab8;
+            --ink: #2a2a26;
+            --muted: #59574e;
+            --panel: #cbc3b1;
+            --surface: #d2cab8;
+            --win: #eeebe3;
+            color-scheme: light;
+            --accent-ink: #ffffff;
+            --win-surface: #e4e0d6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --accent: #5ab9fc;
+                --bg: #0a0d14;
+                --card: #131824;
+                --ink: #e9edf3;
+                --muted: #8891a1;
+                --panel: #0a0d14;
+                --surface: #131824;
+                --win: #1d2230;
+                color-scheme: dark;
+                --accent-ink: #0a0d14;
+                --win-surface: #262c3b;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --accent: #5ab9fc;
+            --bg: #0a0d14;
+            --card: #131824;
+            --ink: #e9edf3;
+            --muted: #8891a1;
+            --panel: #0a0d14;
+            --surface: #131824;
+            --win: #1d2230;
+            color-scheme: dark;
+            --accent-ink: #0a0d14;
+            --win-surface: #262c3b;
+        }
+
+        :root {
+            --chip: color-mix(in oklab, var(--ink) 6%, var(--bg));
+            --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --gut: 24px;
+            --line: color-mix(in oklab, var(--ink) 12%, transparent);
+            --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+            --wrap: 1320px;
+            --line-2: color-mix(in oklab, var(--ink) 22%, transparent);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.5 var(--font);
+            font-feature-settings: "ss01" 0;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        button, select {
+            color: inherit;
+            font: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .wrap {
+            margin: 0 auto;
+            max-width: calc(var(--wrap) + 2 * var(--gut));
+            padding: 0 var(--gut);
+        }
+
+        /* top bar */
+        .top {
+            -webkit-backdrop-filter: blur(16px) saturate(1.2);
+            backdrop-filter: blur(16px) saturate(1.2);
+            background: color-mix(in oklab, var(--bg) 86%, transparent);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .top-in {
+            align-items: center;
+            display: flex;
+            gap: 12px 8px;
+            padding-bottom: 12px;
+            padding-top: 12px;
+        }
+
+        .top-in .controls {
+            margin-left: auto;
+        }
+
+        .brand {
+            align-items: baseline;
+            display: flex;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand b {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: var(--muted);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .controls {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .seg {
+            background: var(--chip);
+            border-radius: 10px;
+            box-shadow: inset 0 0 0 1px var(--line);
+            display: inline-flex;
+            padding: 3px;
+        }
+
+        .seg button {
+            background: transparent;
+            border: 0;
+            border-radius: 7px;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 14px;
+            height: 30px;
+            padding: 0 12px;
+        }
+
+        .seg button[aria-pressed="true"] {
+            background: var(--bg);
+            box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.08);
+            color: var(--ink);
+        }
+
+        .btn, .select {
+            align-items: center;
+            background: var(--bg);
+            border: 0;
+            border-radius: 10px;
+            box-shadow: inset 0 0 0 1px var(--line-2);
+            color: var(--ink);
+            cursor: pointer;
+            display: inline-flex;
+            font-size: 14px;
+            font-weight: 500;
+            gap: 8px;
+            height: 36px;
+            padding: 0 14px;
+            white-space: nowrap;
+        }
+
+        .btn:hover, .select:hover {
+            box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 38%, transparent);
+        }
+
+        .btn--primary {
+            background: var(--accent);
+            box-shadow: none;
+            color: var(--accent-ink);
+        }
+
+        .btn--primary:hover {
+            background: color-mix(in oklab, var(--accent) 88%, var(--ink));
+            box-shadow: none;
+        }
+
+        .btn svg {
+            flex: none;
+            height: 16px;
+            width: 16px;
+        }
+
+        .select {
+            max-width: 220px;
+            padding-right: 10px;
+        }
+
+        /* hero: a dealt hero effect with text in its calm area */
+        .hero {
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            height: clamp(480px, 68vh, 660px);
+            justify-content: flex-end;
+            margin-top: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::after, .stage::after, .panel::after {
+            border-radius: inherit;
+            box-shadow: inset 0 0 0 1px var(--line);
+            content: "";
+            inset: 0;
+            pointer-events: none;
+            position: absolute;
+            z-index: 2;
+        }
+
+        .hero-copy {
+            max-width: 760px;
+            padding: 56px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 3.4vw + 10px, 62px);
+            font-weight: 520;
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+            margin: 0 0 18px;
+            max-width: 9.5em;
+            text-wrap: balance;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 28px;
+            margin: 0;
+            max-width: 44ch;
+            text-wrap: pretty;
+        }
+
+        .hero-tag {
+            bottom: 20px;
+            position: absolute;
+            right: 20px;
+            z-index: 3;
+        }
+
+        .tag {
+            align-items: center;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            background: color-mix(in oklab, var(--bg) 82%, transparent);
+            border-radius: 999px;
+            box-shadow: inset 0 0 0 1px var(--line);
+            color: var(--ink);
+            display: inline-flex;
+            font-size: 13px;
+            gap: 8px;
+            height: 30px;
+            padding: 0 12px;
+            white-space: nowrap;
+        }
+
+        .tag span {
+            color: var(--muted);
+        }
+
+        /* sections */
+        section {
+            padding-top: 96px;
+        }
+
+        .sec-head {
+            align-items: flex-end;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px 48px;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .sec-head h2 {
+            font-size: clamp(28px, 1.2vw + 18px, 36px);
+            font-weight: 520;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin: 0 0 10px;
+        }
+
+        .sec-head p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 24px;
+            margin: 0;
+            max-width: 56ch;
+            text-wrap: pretty;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filters button {
+            background: transparent;
+            border: 0;
+            border-radius: 999px;
+            box-shadow: inset 0 0 0 1px var(--line);
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 14px;
+            height: 32px;
+            padding: 0 12px;
+        }
+
+        .filters button b {
+            font-weight: 500;
+        }
+
+        .filters button span {
+            font-variant-numeric: tabular-nums;
+            margin-left: 6px;
+            opacity: 0.75;
+        }
+
+        .filters button[aria-pressed="true"] {
+            background: var(--ink);
+            box-shadow: none;
+            color: var(--bg);
+        }
+
+        /* the grid of every effect: one size of tile, labels under the picture */
+        .grid {
+            display: grid;
+            gap: 48px 24px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .tile {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .tile[hidden] {
+            display: none;
+        }
+
+        .stage {
+            aspect-ratio: 3 / 2;
+            background: var(--bg);
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .badge {
+            left: 12px;
+            position: absolute;
+            top: 12px;
+            z-index: 3;
+        }
+
+        .info {
+            display: grid;
+            gap: 6px;
+            padding: 16px 2px 0;
+        }
+
+        .info-top {
+            align-items: baseline;
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+        }
+
+        .info h3 {
+            font-size: 17px;
+            font-weight: 560;
+            letter-spacing: -0.01em;
+            line-height: 24px;
+            margin: 0;
+        }
+
+        .fam {
+            color: var(--muted);
+            flex: none;
+            font-size: 14px;
+        }
+
+        .look {
+            -webkit-box-orient: vertical;
+            color: var(--muted);
+            display: -webkit-box;
+            font-size: 14px;
+            -webkit-line-clamp: 2;
+            line-height: 21px;
+            margin: 0;
+            max-width: 62ch;
+            min-height: 42px;
+            overflow: hidden;
+        }
+
+        .info-foot {
+            align-items: center;
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            margin-top: 2px;
+        }
+
+        .for {
+            font-size: 14px;
+            line-height: 20px;
+            margin: 0;
+        }
+
+        .links {
+            display: flex;
+            flex: none;
+            gap: 16px;
+        }
+
+        .links button {
+            background: none;
+            border: 0;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px 0;
+            text-decoration: underline;
+            text-decoration-color: var(--line-2);
+            text-underline-offset: 4px;
+        }
+
+        .links button:hover {
+            color: var(--ink);
+            text-decoration-color: currentColor;
+        }
+
+        /* feature cards: an effect ground in the inset panel and a UI fragment on top */
+        .cards {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: inset 0 0 0 1px var(--line);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 28px 28px 24px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 560;
+            letter-spacing: -0.01em;
+            line-height: 24px;
+            margin: 0 0 8px;
+        }
+
+        .card > p:not(.ground) {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 24px;
+            margin: 0;
+            max-width: 44ch;
+            min-height: 48px;
+            text-wrap: pretty;
+        }
+
+        .panel {
+            border-radius: 12px;
+            display: grid;
+            height: 380px;
+            margin-top: 24px;
+            overflow: hidden;
+            padding: 32px;
+            place-items: center;
+            position: relative;
+        }
+
+        .panel--bleed {
+            padding-bottom: 0;
+            place-items: end center;
+        }
+
+        .panel--bleed > .slot {
+            margin-bottom: -48px;
+        }
+
+        .slot {
+            --fx-accent: var(--accent);
+            --fx-accent-ink: var(--accent-ink);
+            --fx-bg: var(--win);
+            --ui-font: var(--font);
+            --fx-ink: var(--ink);
+            max-width: 100%;
+            --ui-mono: var(--mono);
+            --fx-muted: var(--muted);
+            position: relative;
+            --ui-radius: 12px;
+            --fx-surface: var(--win-surface);
+            z-index: 1;
+        }
+
+        .ground {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 20px;
+            margin: 14px 2px 0;
+        }
+
+        .ground b {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .foot {
+            padding-bottom: 48px;
+            padding-top: 96px;
+        }
+
+        .foot-in > div {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 14px;
+            gap: 16px 48px;
+            justify-content: space-between;
+            padding-top: 24px;
+        }
+
+        .foot-in p {
+            margin: 0;
+            max-width: 72ch;
+        }
+
+        .foot a {
+            color: var(--ink);
+            text-decoration-color: var(--line-2);
+            text-underline-offset: 4px;
+        }
+
+        .empty {
+            color: var(--muted);
+            padding: 64px 0;
+        }
+
+        .toast {
+            background: var(--ink);
+            border-radius: 12px;
+            bottom: 24px;
+            color: var(--bg);
+            font-size: 14px;
+            left: 50%;
+            max-width: calc(100vw - 32px);
+            opacity: 0;
+            padding: 10px 16px;
+            pointer-events: none;
+            position: fixed;
+            transform: translate(-50%, 16px);
+            transition: opacity .2s ease, transform .2s ease;
+            z-index: 60;
+        }
+
+        .toast.on {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @media (max-width: 1080px) {
+            .hero-copy {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .grid, .cards {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .grid {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            :root {
+                --gut: 16px;
+            }
+
+            .top {
+                position: static;
+            }
+
+            .brand span, .select {
+                display: none;
+            }
+
+            .top-in {
+                display: grid;
+                grid-template-areas: "brand deal" "controls controls";
+                grid-template-columns: 1fr auto;
+            }
+
+            .brand {
+                grid-area: brand;
+            }
+
+            #deal {
+                grid-area: deal;
+            }
+
+            .top-in .controls {
+                flex-wrap: nowrap;
+                grid-area: controls;
+                margin-left: 0;
+            }
+
+            .seg {
+                flex: 1;
+            }
+
+            .seg button {
+                flex: 1;
+            }
+
+            .hero {
+                border-radius: 16px;
+                height: 560px;
+                margin-top: 16px;
+            }
+
+            .hero-copy {
+                padding: 28px 24px 72px;
+            }
+
+            .hero p {
+                font-size: 16px;
+                line-height: 24px;
+            }
+
+            .hero-tag {
+                bottom: 20px;
+                left: 24px;
+                right: auto;
+            }
+
+            section {
+                padding-top: 72px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .panel {
+                height: 340px;
+                padding: 20px 16px;
+            }
+
+            .info-foot {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
 <body>
 <header class="top">
-  <div class="wrap top-in">
-    <div class="brand"><b>Effects library</b><span id="count"></span></div>
-    <div class="controls">
-      <div aria-label="Palette kind" class="seg" role="group">
-        <button data-kind="light" type="button">Light</button>
-        <button data-kind="dark" type="button">Dark</button>
-        <button data-kind="colour" type="button">Colour</button>
-      </div>
-      <select aria-label="Palette" class="select" id="pal"></select>
-      <button aria-pressed="false" class="btn" id="pause" type="button">Pause</button>
+    <div class="wrap top-in">
+        <div class="brand"><b>Effects library</b><span id="count"></span></div>
+        <div class="controls">
+            <div aria-label="Palette kind" class="seg" role="group">
+                <button data-kind="light" type="button">Light</button>
+                <button data-kind="dark" type="button">Dark</button>
+                <button data-kind="colour" type="button">Colour</button>
+            </div>
+            <select aria-label="Palette" class="select" id="pal"></select>
+            <button aria-pressed="false" class="btn" id="pause" type="button">Pause</button>
+        </div>
+        <button class="btn btn--primary" id="deal" type="button">
+            <svg aria-hidden="true" viewBox="0 0 16 16">
+                <path
+                        d="M2.5 4.5h2.2c1.2 0 2 .6 2.7 1.6l1.2 1.8c.7 1 1.5 1.6 2.7 1.6h2.2M11.6 2.5l2 2-2 2M2.5 11.5h2.2c.9 0 1.6-.3 2.2-.9M11.6 9.5l2 2-2 2M9.3 5.4c.6-.6 1.3-.9 2.1-.9"
+                        fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="1.5"/>
+            </svg>
+            Random pick
+        </button>
     </div>
-    <button class="btn btn--primary" id="deal" type="button">
-      <svg aria-hidden="true" viewBox="0 0 16 16">
-        <path
-            d="M2.5 4.5h2.2c1.2 0 2 .6 2.7 1.6l1.2 1.8c.7 1 1.5 1.6 2.7 1.6h2.2M11.6 2.5l2 2-2 2M2.5 11.5h2.2c.9 0 1.6-.3 2.2-.9M11.6 9.5l2 2-2 2M9.3 5.4c.6-.6 1.3-.9 2.1-.9"
-            fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-            stroke-width="1.5"/>
-      </svg>
-      Random pick
-    </button>
-  </div>
 </header>
 
 <main>
-  <div class="wrap">
-    <div class="hero" id="hero">
-      <div class="hero-copy">
-        <h1>Effects for hero frames and feature cards</h1>
-        <p id="lede">Grain, dither, mesh, light, liquid, pattern and material grounds, drawn in
-          code. Every colour comes from the page palette, and each page is dealt its own at
-          random.</p>
-      </div>
-      <div class="hero-tag"><span class="tag" id="hero-tag"><span>Hero</span> <b></b></span></div>
-    </div>
-  </div>
-
-  <section id="all">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>All effects</h2>
-          <p>Each one live, in the palette above. A tile names the effect, its family and the slots
-            it is made for.</p>
+        <div class="hero" id="hero">
+            <div class="hero-copy">
+                <h1>Effects for hero frames and feature cards</h1>
+                <p id="lede">Grain, dither, mesh, light, liquid, pattern and material grounds, drawn in
+                    code. Every colour comes from the page palette, and each page is dealt its own at
+                    random.</p>
+            </div>
+            <div class="hero-tag"><span class="tag" id="hero-tag"><span>Hero</span> <b></b></span></div>
         </div>
-        <div aria-label="Family" class="filters" id="filters" role="group"></div>
-      </div>
-      <div class="grid" id="grid"></div>
     </div>
-  </section>
 
-  <section id="cards">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2>On feature cards</h2>
-          <p>Four effects dealt for card slots, each under a fragment from the UI kit. Random pick
-            deals a new set.</p>
+    <section id="all">
+        <div class="wrap">
+            <div class="sec-head">
+                <div>
+                    <h2>All effects</h2>
+                    <p>Each one live, in the palette above. A tile names the effect, its family and the slots
+                        it is made for.</p>
+                </div>
+                <div aria-label="Family" class="filters" id="filters" role="group"></div>
+            </div>
+            <div class="grid" id="grid"></div>
         </div>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <h3>Ask in plain words</h3>
-          <p>Ask about any project or document. Every answer links to its source.</p>
-          <div class="panel" data-card="0">
-            <div class="slot" data-ui-load="chat"></div>
-          </div>
-          <p class="ground">Ground: <b></b></p>
-        </article>
-        <article class="card">
-          <h3>Hand off busy work</h3>
-          <p>Show it a task once. It repeats the steps for you and asks before it publishes.</p>
-          <div class="panel" data-card="1">
-            <div class="slot" data-ui-load="cursor"></div>
-          </div>
-          <p class="ground">Ground: <b></b></p>
-        </article>
-        <article class="card">
-          <h3>See what changed</h3>
-          <p>A short weekly report shows what went up, what went down and why.</p>
-          <div class="panel" data-card="2">
-            <div class="slot" data-ui-load="stat"></div>
-          </div>
-          <p class="ground">Ground: <b></b></p>
-        </article>
-        <article class="card">
-          <h3>Connect your tools</h3>
-          <p>Slack, Notion, Figma and GitHub connect in a few clicks.</p>
-          <div class="panel" data-card="3">
-            <div class="slot" data-ui-load="integrations"></div>
-          </div>
-          <p class="ground">Ground: <b></b></p>
-        </article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <div>
-        <p>Every effect is drawn in code: no images, no video. It pauses when it leaves the screen,
-          holds one still frame under reduced motion and falls back to a CSS picture without
-          WebGL.</p>
-        <p><a href="lab.html" id="lab">Parameters and layouts</a></p>
-      </div>
-    </div>
-  </footer>
+    <section id="cards">
+        <div class="wrap">
+            <div class="sec-head">
+                <div>
+                    <h2>On feature cards</h2>
+                    <p>Four effects dealt for card slots, each under a fragment from the UI kit. Random pick
+                        deals a new set.</p>
+                </div>
+            </div>
+            <div class="cards">
+                <article class="card">
+                    <h3>Ask in plain words</h3>
+                    <p>Ask about any project or document. Every answer links to its source.</p>
+                    <div class="panel" data-card="0">
+                        <div class="slot" data-ui-load="chat"></div>
+                    </div>
+                    <p class="ground">Ground: <b></b></p>
+                </article>
+                <article class="card">
+                    <h3>Hand off busy work</h3>
+                    <p>Show it a task once. It repeats the steps for you and asks before it publishes.</p>
+                    <div class="panel" data-card="1">
+                        <div class="slot" data-ui-load="cursor"></div>
+                    </div>
+                    <p class="ground">Ground: <b></b></p>
+                </article>
+                <article class="card">
+                    <h3>See what changed</h3>
+                    <p>A short weekly report shows what went up, what went down and why.</p>
+                    <div class="panel" data-card="2">
+                        <div class="slot" data-ui-load="stat"></div>
+                    </div>
+                    <p class="ground">Ground: <b></b></p>
+                </article>
+                <article class="card">
+                    <h3>Connect your tools</h3>
+                    <p>Slack, Notion, Figma and GitHub connect in a few clicks.</p>
+                    <div class="panel" data-card="3">
+                        <div class="slot" data-ui-load="integrations"></div>
+                    </div>
+                    <p class="ground">Ground: <b></b></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div class="wrap foot-in">
+            <div>
+                <p>Every effect is drawn in code: no images, no video. It pauses when it leaves the screen,
+                    holds one still frame under reduced motion and falls back to a CSS picture without
+                    WebGL.</p>
+                <p><a href="lab.html" id="lab">Parameters and layouts</a></p>
+            </div>
+        </div>
+    </footer>
 </main>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
 
@@ -1397,464 +1397,464 @@
 }
 </script>
 <script type="module">
-  const $ = s => document.querySelector(s);
-  const PATHS = JSON.parse($('#paths').textContent);
-  const PALETTES = JSON.parse($('#palettes').textContent);
-  const PRESETS = JSON.parse($('#presets').textContent);
-  const byId = Object.fromEntries(PALETTES.map(p => [p.id, p]));
-  const q = new URLSearchParams(location.search);
+    const $ = s => document.querySelector(s);
+    const PATHS = JSON.parse($('#paths').textContent);
+    const PALETTES = JSON.parse($('#palettes').textContent);
+    const PRESETS = JSON.parse($('#presets').textContent);
+    const byId = Object.fromEntries(PALETTES.map(p => [p.id, p]));
+    const q = new URLSearchParams(location.search);
 
-  const [{default: fx}, {pick}] = await Promise.all(
-      [import(PATHS.fx + 'fx.js'), import(PATHS.fx + 'pick.js')]);
-  const ui = await import(PATHS.ui + 'ui.js').then(m => m.default).catch(() => null);
+    const [{default: fx}, {pick}] = await Promise.all(
+        [import(PATHS.fx + 'fx.js'), import(PATHS.fx + 'pick.js')]);
+    const ui = await import(PATHS.ui + 'ui.js').then(m => m.default).catch(() => null);
 
-  $('#lab').href = PATHS.fx + 'lab.html';
-  if (q.has('fallback')) {
-    fx.config.forceFallback = true;
-  }
-  if (q.has('webgl1')) {
-    fx.config.forceWebGL1 = true;
-  }
-  if (q.has('time')) {
-    fx.setClock(+q.get('time'));
-  }
-
-  const FAMILIES = {
-    grain: 'Grain',
-    dither: 'Dither',
-    mesh: 'Mesh',
-    light: 'Light',
-    liquid: 'Liquid',
-    pattern: 'Pattern',
-    material: 'Material',
-    photo: 'Photo'
-  };
-  const ORDER = Object.keys(FAMILIES);
-  const SLOT_WORDS = {hero: 'hero frames', card: 'cards', band: 'bands', footer: 'footers'};
-  const SLOT_ORDER = ['hero', 'card', 'band', 'footer'];
-  const KIND_WORDS = {light: 'light', dark: 'dark', colour: 'colour'};
-  // seeds that show each effect well in the grid; New seed on a tile deals another
-  const SEEDS = {};
-  const famName = f => FAMILIES[f] || f[0].toUpperCase() + f.slice(1);
-  const andList = a => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length
-  - 1]}`);
-
-  const tiles = [];
-  const cards = [...document.querySelectorAll('[data-card]')].map(
-      el => ({el, label: el.parentElement.querySelector('.ground b'), ctrl: null, id: null}));
-  const hero = {el: $('#hero'), label: $('#hero-tag b'), ctrl: null, id: null};
-  let index = null, palette = null, kind = 'light', paused = false, family = q.get('family') || '';
-
-  /* ---------------------------------------------------------------- palette */
-  function initialPalette() {
-    const key = q.get('palette');
-    if (key) {
-      return byId[PRESETS[key] || key] || byId[PRESETS.light];
+    $('#lab').href = PATHS.fx + 'lab.html';
+    if (q.has('fallback')) {
+        fx.config.forceFallback = true;
     }
-    const dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    return byId[PRESETS[dark ? 'dark' : 'light']] || PALETTES[0];
-  }
+    if (q.has('webgl1')) {
+        fx.config.forceWebGL1 = true;
+    }
+    if (q.has('time')) {
+        fx.setClock(+q.get('time'));
+    }
 
-  // the card, its inset panel and the UI window on it, all from the page palette
-  function derived(p, k) {
-    const c = fx.color;
-    if (k === 'light') {
-      return {
-        card: c.mix(p.bg, p.ink, 0.045),
-        panel: c.mix(p.surface, p.ink, 0.06),
-        win: c.mix(p.bg, '#ffffff', 0.55),
-        winSurface: c.mix(p.bg, '#ffffff', 0.25)
-      };
-    }
-    if (k === 'dark') {
-      return {
-        card: c.mix(p.bg, p.ink, 0.05),
-        panel: p.bg,
-        win: c.mix(p.surface, p.ink, 0.07),
-        winSurface: c.mix(p.surface, p.ink, 0.12)
-      };
-    }
-    return {
-      card: c.mix(p.bg, p.ink, 0.07),
-      panel: p.bg,
-      win: c.mix(p.surface, p.ink, 0.12),
-      winSurface: c.mix(p.surface, p.ink, 0.18)
+    const FAMILIES = {
+        grain: 'Grain',
+        dither: 'Dither',
+        mesh: 'Mesh',
+        light: 'Light',
+        liquid: 'Liquid',
+        pattern: 'Pattern',
+        material: 'Material',
+        photo: 'Photo'
     };
-  }
+    const ORDER = Object.keys(FAMILIES);
+    const SLOT_WORDS = {hero: 'hero frames', card: 'cards', band: 'bands', footer: 'footers'};
+    const SLOT_ORDER = ['hero', 'card', 'band', 'footer'];
+    const KIND_WORDS = {light: 'light', dark: 'dark', colour: 'colour'};
+    // seeds that show each effect well in the grid; New seed on a tile deals another
+    const SEEDS = {};
+    const famName = f => FAMILIES[f] || f[0].toUpperCase() + f.slice(1);
+    const andList = a => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length
+    - 1]}`);
 
-  const cardPalette = () => {
-    const d = derived(palette, kind);
-    return fx.normalizePalette({...palette, bg: d.panel, surface: d.card});
-  };
+    const tiles = [];
+    const cards = [...document.querySelectorAll('[data-card]')].map(
+        el => ({el, label: el.parentElement.querySelector('.ground b'), ctrl: null, id: null}));
+    const hero = {el: $('#hero'), label: $('#hero-tag b'), ctrl: null, id: null};
+    let index = null, palette = null, kind = 'light', paused = false, family = q.get('family') || '';
 
-  function applyVars() {
-    const r = document.documentElement;
-    const d = derived(palette, kind);
-    const vars = {
-      bg: palette.bg,
-      surface: palette.surface,
-      ink: palette.ink,
-      muted: palette.muted,
-      accent: palette.accent,
-      'accent-ink': palette.accentInk,
-      card: d.card,
-      panel: d.panel,
-      win: d.win,
-      'win-surface': d.winSurface
+    /* ---------------------------------------------------------------- palette */
+    function initialPalette() {
+        const key = q.get('palette');
+        if (key) {
+            return byId[PRESETS[key] || key] || byId[PRESETS.light];
+        }
+        const dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+        return byId[PRESETS[dark ? 'dark' : 'light']] || PALETTES[0];
+    }
+
+    // the card, its inset panel and the UI window on it, all from the page palette
+    function derived(p, k) {
+        const c = fx.color;
+        if (k === 'light') {
+            return {
+                card: c.mix(p.bg, p.ink, 0.045),
+                panel: c.mix(p.surface, p.ink, 0.06),
+                win: c.mix(p.bg, '#ffffff', 0.55),
+                winSurface: c.mix(p.bg, '#ffffff', 0.25)
+            };
+        }
+        if (k === 'dark') {
+            return {
+                card: c.mix(p.bg, p.ink, 0.05),
+                panel: p.bg,
+                win: c.mix(p.surface, p.ink, 0.07),
+                winSurface: c.mix(p.surface, p.ink, 0.12)
+            };
+        }
+        return {
+            card: c.mix(p.bg, p.ink, 0.07),
+            panel: p.bg,
+            win: c.mix(p.surface, p.ink, 0.12),
+            winSurface: c.mix(p.surface, p.ink, 0.18)
+        };
+    }
+
+    const cardPalette = () => {
+        const d = derived(palette, kind);
+        return fx.normalizePalette({...palette, bg: d.panel, surface: d.card});
     };
-    for (const [k, v] of Object.entries(vars)) {
-      r.style.setProperty('--' + k, v);
-    }
-    r.dataset.theme = kind === 'light' ? 'light' : 'dark';
-    r.style.colorScheme = kind === 'light' ? 'light' : 'dark';
-    for (const b of document.querySelectorAll('.seg button')) {
-      b.setAttribute('aria-pressed',
-          String(b.dataset.kind === kind));
-    }
-    $('#pal').value = palette.id;
-  }
 
-  // a controller may come back as a promise when the effect remounts to change colour
-  function hold(holder, result) {
-    if (result && typeof result.then === 'function') {
-      result.then(c => {
-        holder.ctrl = c;
-        if (paused) {
-          c.pause();
+    function applyVars() {
+        const r = document.documentElement;
+        const d = derived(palette, kind);
+        const vars = {
+            bg: palette.bg,
+            surface: palette.surface,
+            ink: palette.ink,
+            muted: palette.muted,
+            accent: palette.accent,
+            'accent-ink': palette.accentInk,
+            card: d.card,
+            panel: d.panel,
+            win: d.win,
+            'win-surface': d.winSurface
+        };
+        for (const [k, v] of Object.entries(vars)) {
+            r.style.setProperty('--' + k, v);
         }
-      });
-    }
-  }
-
-  function setPalette(p) {
-    const before = kind;
-    palette = p;
-    kind = fx.paletteKind(p);
-    applyVars();
-    if (kind !== before) {
-      order();
-    }
-    const pal = fx.normalizePalette(p);
-    for (const t of tiles) {
-      fitBadge(t);
-      if (t.ctrl) {
-        hold(t, t.ctrl.setPalette(pal));
-      }
-    }
-    if (kind !== before) {
-      deal();
-    } else {
-      if (hero.ctrl) {
-        hold(hero, hero.ctrl.setPalette(pal));
-      }
-      for (const c of cards) {
-        if (c.ctrl) {
-          hold(c, c.ctrl.setPalette(cardPalette()));
+        r.dataset.theme = kind === 'light' ? 'light' : 'dark';
+        r.style.colorScheme = kind === 'light' ? 'light' : 'dark';
+        for (const b of document.querySelectorAll('.seg button')) {
+            b.setAttribute('aria-pressed',
+                String(b.dataset.kind === kind));
         }
-      }
+        $('#pal').value = palette.id;
     }
-    syncUrl();
-  }
 
-  /* ---------------------------------------------------------------- tiles */
-  function fitBadge(t) {
-    const fits = t.meta.palettes.includes(kind);
-    t.badge.hidden = fits;
-    if (!fits) {
-      t.badge.querySelector('.tag').textContent = `Made for ${andList(
-          t.meta.palettes.map(k => KIND_WORDS[k]))} pages`;
+    // a controller may come back as a promise when the effect remounts to change colour
+    function hold(holder, result) {
+        if (result && typeof result.then === 'function') {
+            result.then(c => {
+                holder.ctrl = c;
+                if (paused) {
+                    c.pause();
+                }
+            });
+        }
     }
-  }
 
-  function snippet(t) {
-    return `<div data-fx="${t.meta.id}" data-fx-seed="${t.seed}"></div>`;
-  }
+    function setPalette(p) {
+        const before = kind;
+        palette = p;
+        kind = fx.paletteKind(p);
+        applyVars();
+        if (kind !== before) {
+            order();
+        }
+        const pal = fx.normalizePalette(p);
+        for (const t of tiles) {
+            fitBadge(t);
+            if (t.ctrl) {
+                hold(t, t.ctrl.setPalette(pal));
+            }
+        }
+        if (kind !== before) {
+            deal();
+        } else {
+            if (hero.ctrl) {
+                hold(hero, hero.ctrl.setPalette(pal));
+            }
+            for (const c of cards) {
+                if (c.ctrl) {
+                    hold(c, c.ctrl.setPalette(cardPalette()));
+                }
+            }
+        }
+        syncUrl();
+    }
 
-  function buildTile(meta) {
-    const el = document.createElement('article');
-    el.className = 'tile';
-    el.dataset.id = meta.id;
-    el.dataset.family = meta.family;
-    el.innerHTML = `
+    /* ---------------------------------------------------------------- tiles */
+    function fitBadge(t) {
+        const fits = t.meta.palettes.includes(kind);
+        t.badge.hidden = fits;
+        if (!fits) {
+            t.badge.querySelector('.tag').textContent = `Made for ${andList(
+                t.meta.palettes.map(k => KIND_WORDS[k]))} pages`;
+        }
+    }
+
+    function snippet(t) {
+        return `<div data-fx="${t.meta.id}" data-fx-seed="${t.seed}"></div>`;
+    }
+
+    function buildTile(meta) {
+        const el = document.createElement('article');
+        el.className = 'tile';
+        el.dataset.id = meta.id;
+        el.dataset.family = meta.family;
+        el.innerHTML = `
       <div class="stage"><div class="badge" hidden><span class="tag"></span></div></div>
       <div class="info">
         <div class="info-top"><h3></h3><span class="fam"></span></div>
         <p class="look"></p>
         <div class="info-foot"><p class="for"></p><div class="links"><button type="button" data-act="seed">New seed</button><button type="button" data-act="copy">Copy code</button></div></div>
       </div>`;
-    el.querySelector('h3').textContent = meta.name;
-    el.querySelector('.fam').textContent = famName(meta.family);
-    el.querySelector('.look').textContent = meta.look;
-    const slots = SLOT_ORDER.filter(s => meta.bestOn.includes(s)).map(s => SLOT_WORDS[s]);
-    // an effect with "random": false is a literal subject: the random pick never deals it
-    el.querySelector('.for').textContent = `For ${andList(slots)}${meta.motion === 'still'
-        ? ', still' : ''}${meta.random === false ? '. Chosen on purpose, never dealt' : ''}`;
-    const t = {
-      meta,
-      el,
-      stage: el.querySelector('.stage'),
-      badge: el.querySelector('.badge'),
-      seed: SEEDS[meta.id] ?? 100 + fx.hashSeed(meta.id) % 900,
-      ctrl: null
-    };
-    el.querySelector('[data-act="seed"]').addEventListener('click', () => {
-      t.seed = Math.floor(Math.random() * 10000);
-      mountTile(t);
-    });
-    el.querySelector('[data-act="copy"]').addEventListener('click', async () => {
-      const code = snippet(t);
-      try {
-        await navigator.clipboard.writeText(code);
-        toast('Copied ' + code);
-      } catch (_) {
-        toast(code, 4000);
-      }
-    });
-    return t;
-  }
-
-  async function mountTile(t) {
-    try {
-      t.ctrl = await fx.mount(t.stage, t.meta.id,
-          {palette: fx.normalizePalette(palette), seed: t.seed});
-      if (paused) {
-        t.ctrl.pause();
-      }
-    } catch (err) {
-      console.warn(`${t.meta.id}:`, err);
-    }
-  }
-
-  function buildFilters() {
-    const box = $('#filters');
-    const counts = {};
-    for (const e of index.effects) {
-      counts[e.family] = (counts[e.family] || 0) + 1;
-    }
-    const fams = [...ORDER.filter(f => counts[f]),
-      ...Object.keys(counts).filter(f => !ORDER.includes(f))];
-    const make = (key, label, n) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.family = key;
-      b.innerHTML = '<b></b><span></span>';
-      b.querySelector('b').textContent = label;
-      b.querySelector('span').textContent = n;
-      b.addEventListener('click', () => {
-        family = key;
-        filter();
-        syncUrl();
-      });
-      box.append(b);
-    };
-    make('', 'All', index.effects.length);
-    for (const f of fams) {
-      make(f, famName(f), counts[f]);
-    }
-  }
-
-  // effects made for this palette kind first, in family order; the others after them
-  function order() {
-    const grid = $('#grid');
-    const fits = t => t.meta.palettes.includes(kind);
-    for (const t of [...tiles.filter(fits), ...tiles.filter(t => !fits(t))]) {
-      grid.append(t.el);
-    }
-  }
-
-  function filter() {
-    if (family && !tiles.some(t => t.meta.family === family)) {
-      family = '';
-    }
-    for (const t of tiles) {
-      t.el.hidden = !!family && t.meta.family !== family;
-    }
-    for (const b of document.querySelectorAll('#filters button')) {
-      b.setAttribute('aria-pressed',
-          String(b.dataset.family === family));
-    }
-  }
-
-  /* ---------------------------------------------------------------- random pick */
-  const HISTORY_KEY = 'fx-gallery-history';
-
-  function readHistory() {
-    try {
-      const h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-      return Array.isArray(h) ? h : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function writeHistory(h) {
-    try {
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(h.slice(-100)));
-    } catch (_) { /* no storage: picks are still spread within a deal */
-    }
-  }
-
-  let dealSeed = q.get('deal') || null;
-
-  async function deal(seed) {
-    const history = readHistory();
-    let dealt;
-    try {
-      // a seed from the address deals the same set every time, so it ignores this browser's history
-      dealt = pick(index.effects, {
-        palette: kind,
-        slots: ['hero', 'card', 'card', 'card', 'card'],
-        history: seed == null ? history : [],
-        seed: seed ?? undefined
-      });
-    } catch (err) {
-      toast(err.message);
-      return;
-    }
-    if (seed == null) {
-      writeHistory([...history, ...dealt.picks.map(p => p.id)]);
-    }
-    dealSeed = dealt.seed;
-    const n = fx.hashSeed(dealt.seed);
-    const [h, ...rest] = dealt.picks;
-    const jobs = [];
-    hero.id = h.id;
-    hero.label.textContent = nameOf(h.id);
-    // the effect keeps the area under the hero's text calm
-    const fr = hero.el.getBoundingClientRect(),
-        tr = hero.el.querySelector('.hero-copy h1').getBoundingClientRect();
-    const tp = hero.el.querySelector('.hero-copy p').getBoundingClientRect();
-    const calm = fr.width ? {
-      calmX: Math.min(0.8,
-          Math.max(0.15, (tr.left + Math.min(tr.width, tp.width) * 0.42 - fr.left) / fr.width)),
-      calmY: Math.min(0.85, Math.max(0.3, ((tr.top + tp.bottom) / 2 - fr.top) / fr.height))
-    } : {calmX: 0.24, calmY: 0.7};
-    jobs.push(fx.mount(hero.el, h.id,
-        {palette: fx.normalizePalette(palette), seed: n, params: calm}).then(c => {
-      hero.ctrl = c;
-      if (paused) {
-        c.pause();
-      }
-    }));
-    rest.forEach((p, i) => {
-      const c = cards[i];
-      c.id = p.id;
-      c.label.textContent = nameOf(p.id);
-      jobs.push(
-          fx.mount(c.el, p.id, {palette: cardPalette(), seed: n + 17 * (i + 1)}).then(ctrl => {
-            c.ctrl = ctrl;
-            if (paused) {
-              ctrl.pause();
+        el.querySelector('h3').textContent = meta.name;
+        el.querySelector('.fam').textContent = famName(meta.family);
+        el.querySelector('.look').textContent = meta.look;
+        const slots = SLOT_ORDER.filter(s => meta.bestOn.includes(s)).map(s => SLOT_WORDS[s]);
+        // an effect with "random": false is a literal subject: the random pick never deals it
+        el.querySelector('.for').textContent = `For ${andList(slots)}${meta.motion === 'still'
+            ? ', still' : ''}${meta.random === false ? '. Chosen on purpose, never dealt' : ''}`;
+        const t = {
+            meta,
+            el,
+            stage: el.querySelector('.stage'),
+            badge: el.querySelector('.badge'),
+            seed: SEEDS[meta.id] ?? 100 + fx.hashSeed(meta.id) % 900,
+            ctrl: null
+        };
+        el.querySelector('[data-act="seed"]').addEventListener('click', () => {
+            t.seed = Math.floor(Math.random() * 10000);
+            mountTile(t);
+        });
+        el.querySelector('[data-act="copy"]').addEventListener('click', async () => {
+            const code = snippet(t);
+            try {
+                await navigator.clipboard.writeText(code);
+                toast('Copied ' + code);
+            } catch (_) {
+                toast(code, 4000);
             }
-          }));
+        });
+        return t;
+    }
+
+    async function mountTile(t) {
+        try {
+            t.ctrl = await fx.mount(t.stage, t.meta.id,
+                {palette: fx.normalizePalette(palette), seed: t.seed});
+            if (paused) {
+                t.ctrl.pause();
+            }
+        } catch (err) {
+            console.warn(`${t.meta.id}:`, err);
+        }
+    }
+
+    function buildFilters() {
+        const box = $('#filters');
+        const counts = {};
+        for (const e of index.effects) {
+            counts[e.family] = (counts[e.family] || 0) + 1;
+        }
+        const fams = [...ORDER.filter(f => counts[f]),
+            ...Object.keys(counts).filter(f => !ORDER.includes(f))];
+        const make = (key, label, n) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.family = key;
+            b.innerHTML = '<b></b><span></span>';
+            b.querySelector('b').textContent = label;
+            b.querySelector('span').textContent = n;
+            b.addEventListener('click', () => {
+                family = key;
+                filter();
+                syncUrl();
+            });
+            box.append(b);
+        };
+        make('', 'All', index.effects.length);
+        for (const f of fams) {
+            make(f, famName(f), counts[f]);
+        }
+    }
+
+    // effects made for this palette kind first, in family order; the others after them
+    function order() {
+        const grid = $('#grid');
+        const fits = t => t.meta.palettes.includes(kind);
+        for (const t of [...tiles.filter(fits), ...tiles.filter(t => !fits(t))]) {
+            grid.append(t.el);
+        }
+    }
+
+    function filter() {
+        if (family && !tiles.some(t => t.meta.family === family)) {
+            family = '';
+        }
+        for (const t of tiles) {
+            t.el.hidden = !!family && t.meta.family !== family;
+        }
+        for (const b of document.querySelectorAll('#filters button')) {
+            b.setAttribute('aria-pressed',
+                String(b.dataset.family === family));
+        }
+    }
+
+    /* ---------------------------------------------------------------- random pick */
+    const HISTORY_KEY = 'fx-gallery-history';
+
+    function readHistory() {
+        try {
+            const h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+            return Array.isArray(h) ? h : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function writeHistory(h) {
+        try {
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(h.slice(-100)));
+        } catch (_) { /* no storage: picks are still spread within a deal */
+        }
+    }
+
+    let dealSeed = q.get('deal') || null;
+
+    async function deal(seed) {
+        const history = readHistory();
+        let dealt;
+        try {
+            // a seed from the address deals the same set every time, so it ignores this browser's history
+            dealt = pick(index.effects, {
+                palette: kind,
+                slots: ['hero', 'card', 'card', 'card', 'card'],
+                history: seed == null ? history : [],
+                seed: seed ?? undefined
+            });
+        } catch (err) {
+            toast(err.message);
+            return;
+        }
+        if (seed == null) {
+            writeHistory([...history, ...dealt.picks.map(p => p.id)]);
+        }
+        dealSeed = dealt.seed;
+        const n = fx.hashSeed(dealt.seed);
+        const [h, ...rest] = dealt.picks;
+        const jobs = [];
+        hero.id = h.id;
+        hero.label.textContent = nameOf(h.id);
+        // the effect keeps the area under the hero's text calm
+        const fr = hero.el.getBoundingClientRect(),
+            tr = hero.el.querySelector('.hero-copy h1').getBoundingClientRect();
+        const tp = hero.el.querySelector('.hero-copy p').getBoundingClientRect();
+        const calm = fr.width ? {
+            calmX: Math.min(0.8,
+                Math.max(0.15, (tr.left + Math.min(tr.width, tp.width) * 0.42 - fr.left) / fr.width)),
+            calmY: Math.min(0.85, Math.max(0.3, ((tr.top + tp.bottom) / 2 - fr.top) / fr.height))
+        } : {calmX: 0.24, calmY: 0.7};
+        jobs.push(fx.mount(hero.el, h.id,
+            {palette: fx.normalizePalette(palette), seed: n, params: calm}).then(c => {
+            hero.ctrl = c;
+            if (paused) {
+                c.pause();
+            }
+        }));
+        rest.forEach((p, i) => {
+            const c = cards[i];
+            c.id = p.id;
+            c.label.textContent = nameOf(p.id);
+            jobs.push(
+                fx.mount(c.el, p.id, {palette: cardPalette(), seed: n + 17 * (i + 1)}).then(ctrl => {
+                    c.ctrl = ctrl;
+                    if (paused) {
+                        ctrl.pause();
+                    }
+                }));
+        });
+        await Promise.all(jobs.map(j => j.catch(err => console.warn(err))));
+        syncUrl();
+        return dealt;
+    }
+
+    const nameOf = id => (index.effects.find(e => e.id === id) || {name: id}).name;
+
+    /* ---------------------------------------------------------------- controls */
+    function toast(msg, ms = 1800) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('on');
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => el.classList.remove('on'), ms);
+    }
+
+    function syncUrl() {
+        try {
+            const u = new URL(location.href);
+            u.searchParams.set('palette', palette.id);
+            if (family) {
+                u.searchParams.set('family', family);
+            } else {
+                u.searchParams.delete('family');
+            }
+            if (dealSeed) {
+                u.searchParams.set('deal', dealSeed);
+            }
+            history.replaceState(null, '', u);
+        } catch (_) { /* a sandboxed frame may refuse; the page works without it */
+        }
+    }
+
+    for (const b of document.querySelectorAll('.seg button')) {
+        b.addEventListener('click',
+            () => setPalette(byId[PRESETS[b.dataset.kind]]));
+    }
+    const sel = $('#pal');
+    const groups = {light: [], dark: [], colour: []};
+    for (const p of PALETTES) {
+        groups[fx.paletteKind(p)].push(p);
+    }
+    for (const [k, list] of Object.entries(groups)) {
+        const og = document.createElement('optgroup');
+        og.label = k[0].toUpperCase() + k.slice(1);
+        for (const p of list) {
+            og.append(new Option(p.name, p.id));
+        }
+        sel.append(og);
+    }
+    sel.addEventListener('change', () => setPalette(byId[sel.value]));
+    $('#pause').addEventListener('click', e => {
+        paused = !paused;
+        e.currentTarget.textContent = paused ? 'Play' : 'Pause';
+        e.currentTarget.setAttribute('aria-pressed', String(paused));
+        for (const h of [...tiles, hero, ...cards]) {
+            if (h.ctrl) {
+                paused ? h.ctrl.pause()
+                    : h.ctrl.resume();
+            }
+        }
     });
-    await Promise.all(jobs.map(j => j.catch(err => console.warn(err))));
-    syncUrl();
-    return dealt;
-  }
+    $('#deal').addEventListener('click', async () => {
+        const d = await deal();
+        if (d) {
+            toast(`Dealt: ${d.picks.map(p => nameOf(p.id)).join(', ')}`, 2600);
+        }
+    });
 
-  const nameOf = id => (index.effects.find(e => e.id === id) || {name: id}).name;
-
-  /* ---------------------------------------------------------------- controls */
-  function toast(msg, ms = 1800) {
-    const el = $('#toast');
-    el.textContent = msg;
-    el.classList.add('on');
-    clearTimeout(toast.t);
-    toast.t = setTimeout(() => el.classList.remove('on'), ms);
-  }
-
-  function syncUrl() {
+    /* ---------------------------------------------------------------- load */
+    palette = initialPalette();
+    kind = fx.paletteKind(palette);
+    applyVars();
     try {
-      const u = new URL(location.href);
-      u.searchParams.set('palette', palette.id);
-      if (family) {
-        u.searchParams.set('family', family);
-      } else {
-        u.searchParams.delete('family');
-      }
-      if (dealSeed) {
-        u.searchParams.set('deal', dealSeed);
-      }
-      history.replaceState(null, '', u);
-    } catch (_) { /* a sandboxed frame may refuse; the page works without it */
+        index = await fetch(PATHS.fx + 'index.json', {cache: 'no-store'}).then(r => {
+            if (!r.ok) {
+                throw new Error(r.status);
+            }
+            return r.json();
+        });
+    } catch (err) {
+        $('#grid').innerHTML = '<p class="empty">The effects index did not load. Serve this folder over http (node scripts/effects.mjs serve) and run node scripts/effects.mjs index.</p>';
+        throw err;
     }
-  }
-
-  for (const b of document.querySelectorAll('.seg button')) {
-    b.addEventListener('click',
-        () => setPalette(byId[PRESETS[b.dataset.kind]]));
-  }
-  const sel = $('#pal');
-  const groups = {light: [], dark: [], colour: []};
-  for (const p of PALETTES) {
-    groups[fx.paletteKind(p)].push(p);
-  }
-  for (const [k, list] of Object.entries(groups)) {
-    const og = document.createElement('optgroup');
-    og.label = k[0].toUpperCase() + k.slice(1);
-    for (const p of list) {
-      og.append(new Option(p.name, p.id));
+    const famCount = new Set(index.effects.map(e => e.family)).size;
+    $('#count').textContent = `${index.effects.length} effects in ${famCount} families`;
+    const sorted = [...index.effects].sort(
+        (a, b) => (ORDER.indexOf(a.family) + 99 * !ORDER.includes(a.family)) - (ORDER.indexOf(
+            b.family) + 99 * !ORDER.includes(b.family)) || a.name.localeCompare(b.name));
+    for (const meta of sorted) {
+        const t = buildTile(meta);
+        tiles.push(t);
+        $('#grid').append(t.el);
+        fitBadge(t);
     }
-    sel.append(og);
-  }
-  sel.addEventListener('change', () => setPalette(byId[sel.value]));
-  $('#pause').addEventListener('click', e => {
-    paused = !paused;
-    e.currentTarget.textContent = paused ? 'Play' : 'Pause';
-    e.currentTarget.setAttribute('aria-pressed', String(paused));
-    for (const h of [...tiles, hero, ...cards]) {
-      if (h.ctrl) {
-        paused ? h.ctrl.pause()
-            : h.ctrl.resume();
-      }
+    order();
+    buildFilters();
+    filter();
+    if (!ui) {
+        document.getElementById('cards').hidden = true;
     }
-  });
-  $('#deal').addEventListener('click', async () => {
-    const d = await deal();
-    if (d) {
-      toast(`Dealt: ${d.picks.map(p => nameOf(p.id)).join(', ')}`, 2600);
-    }
-  });
-
-  /* ---------------------------------------------------------------- load */
-  palette = initialPalette();
-  kind = fx.paletteKind(palette);
-  applyVars();
-  try {
-    index = await fetch(PATHS.fx + 'index.json', {cache: 'no-store'}).then(r => {
-      if (!r.ok) {
-        throw new Error(r.status);
-      }
-      return r.json();
-    });
-  } catch (err) {
-    $('#grid').innerHTML = '<p class="empty">The effects index did not load. Serve this folder over http (node scripts/effects.mjs serve) and run node scripts/effects.mjs index.</p>';
-    throw err;
-  }
-  const famCount = new Set(index.effects.map(e => e.family)).size;
-  $('#count').textContent = `${index.effects.length} effects in ${famCount} families`;
-  const sorted = [...index.effects].sort(
-      (a, b) => (ORDER.indexOf(a.family) + 99 * !ORDER.includes(a.family)) - (ORDER.indexOf(
-          b.family) + 99 * !ORDER.includes(b.family)) || a.name.localeCompare(b.name));
-  for (const meta of sorted) {
-    const t = buildTile(meta);
-    tiles.push(t);
-    $('#grid').append(t.el);
-    fitBadge(t);
-  }
-  order();
-  buildFilters();
-  filter();
-  if (!ui) {
-    document.getElementById('cards').hidden = true;
-  }
-  await Promise.all([
-    ...tiles.map(mountTile),
-    deal(dealSeed),
-    ui ? ui.loadAll(document).catch(err => console.warn(err)) : null,
-  ]);
-  document.documentElement.dataset.ready = '1';
+    await Promise.all([
+        ...tiles.map(mountTile),
+        deal(dealSeed),
+        ui ? ui.loadAll(document).catch(err => console.warn(err)) : null,
+    ]);
+    document.documentElement.dataset.ready = '1';
 </script>
 </body>
 </html>

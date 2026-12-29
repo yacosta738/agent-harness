@@ -51,8 +51,8 @@ container.
 
 #### 3. Query the `snapped` state
 
-Because container queries style **descendants**, you must apply the highlight styles to an element
-*inside* the snap target. Because the scroll container is set to overflow on the x axis, use the
+Because container queries style **descendants**, you must apply the highlight styles to an element *inside* the snap
+target. Because the scroll container is set to overflow on the x axis, use the
 `scroll-state(snapped: x)` query.
 
 **MANDATORY**: Wrap the styles in ` @media (prefers-reduced-motion: no-preference)` to only show the

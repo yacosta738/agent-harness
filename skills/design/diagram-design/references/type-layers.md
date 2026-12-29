@@ -15,8 +15,8 @@ hierarchy.
 - Border between layers: 1px hairline `rgba(45,49,66,0.12)`. Outer silhouette 1px ink or muted.
 - Fills: either alternating subtle shades (paper / paper-2) OR all paper with hairline dividers.
   Pick one and hold it.
-- Direction indicator on the LEFT margin (outside the stack): small up/down arrow + Geist Mono label
-  (`abstraction ↑`, `packets ↓`).
+- Direction indicator on the LEFT margin (outside the stack): small up/down arrow + Geist Mono label (`abstraction ↑`,
+  `packets ↓`).
 - Coral on **one** focal layer (stroke + subtle tint fill) — the bottleneck, the pay-rent layer, the
   one under discussion.
 

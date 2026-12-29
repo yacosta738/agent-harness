@@ -150,8 +150,7 @@ a reference implementation of the same pattern used by the Cloudflare Actors fra
 
 ### Input/Output Gates
 
-Storage operations automatically block other requests (input gates). Responses wait for writes
-(output gates).
+Storage operations automatically block other requests (input gates). Responses wait for writes (output gates).
 
 ```typescript
 async

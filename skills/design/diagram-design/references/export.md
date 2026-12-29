@@ -44,8 +44,8 @@ different request — fall back to a normal full-page screenshot via the user's 
       absent rather than guessing.
     - Preserve `role="img"`, `aria-labelledby`, and the first-child `<title>` / `<desc>` exactly as
       authored.
-    - Inject Google Fonts `@import` so the SVG renders with correct typography in a browser.
-      **XML-escape the `&` separators as `&amp;`** — a standalone `.svg` is parsed as strict XML,
+    - Inject Google Fonts `@import` so the SVG renders with correct typography in a browser. **XML-escape the `&`
+      separators as `&amp;`** — a standalone `.svg` is parsed as strict XML,
       where a bare `&` starts an entity reference and makes the whole file fail to parse. (Don't
       copy the raw URL from the HTML `<link href>`; that ampersand form is only valid in HTML.)
       ```svg

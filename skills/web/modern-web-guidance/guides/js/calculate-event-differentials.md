@@ -116,8 +116,8 @@ console.log(formatter.format(balanced)); // "1 hour, 30 minutes"
 - **DO NOT** fall back to `Date` / `.getTime()` arithmetic for the differential itself; `Date` has
   no time-zone-aware calendar math and only millisecond precision.
 - **DO** use the native `.sign` property of the computed `Temporal.Duration` (or
-  `Temporal.ZonedDateTime.compare()`) to check if a duration represents a past/expired time point
-  (`sign < 0`) or a future pending start.
+  `Temporal.ZonedDateTime.compare()`) to check if a duration represents a past/expired time point (`sign < 0`) or a
+  future pending start.
 
 ## Fallback Strategy
 
@@ -150,5 +150,4 @@ global scope. Assign it explicitly if your code relies on `globalThis.Temporal`.
 ### Intl.DurationFormat
 
 Baseline status for Intl.DurationFormat: Newly available. It's been Baseline since 2025-03-04.
-Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 136 (Mar 2025), and Safari 16.4
-(Mar 2023).
+Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 136 (Mar 2025), and Safari 16.4 (Mar 2023).

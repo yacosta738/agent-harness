@@ -61,8 +61,8 @@ identity-mode page, a direction pinned without the decision round) renders all t
   for the product, by name, rendered edge to edge with crisp readable text and no browser window,
   device, or desk around it. Then the product and the visitor's job in plain words, with the real
   content that answers it: names, numbers with units, the offer or the state, any claim at its
-  honest certainty, and the next action by name. Then what leads this comp, its product concept
-  (summary-led, timeline-led, offer-led, reference-led), and the parts the screen holds in reading
+  honest certainty, and the next action by name. Then what leads this comp, its product concept (summary-led,
+  timeline-led, offer-led, reference-led), and the parts the screen holds in reading
   order, a phrase each. Then the frame in one line: the product's mark and name, its navigation, its
   utility controls, and the far edge, so the comp is a finished screen, never a fragment; a page
   with no navigation says so instead of inventing one. Leave sizes, positions, colours, and

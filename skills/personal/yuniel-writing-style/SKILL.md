@@ -121,8 +121,7 @@ feel less intelligent**.
 ## 3. Vocabulary
 
 - **Keep technical terms in their original form** when translating them would be awkward:
-  *dotfiles*, *raster*, *dataset*, *verbose*, *buffer*, *plugin*, *build*, *deploy*, *branch*,
-  *commit*, *runtime*.
+  *dotfiles*, *raster*, *dataset*, *verbose*, *buffer*, *plugin*, *build*, *deploy*, *branch*, *commit*, *runtime*.
 - **Mix technical register with conversational expressions:** "that changed everything", "
   honestly", "look", "the thing is", "turns out".
 - **Never use these AI filler phrases:** "It's important to note that", "It's worth mentioning", "In

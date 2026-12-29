@@ -1,9 +1,9 @@
 <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-  stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
-  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-    stroke-width="2">
-    <path d="M8 2v4m8-4v4"/>
-    <path d="M3 10h18"/>
-    <rect height="18" rx="2" width="18" x="3" y="4"/>
-  </g>
+     stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+       stroke-width="2">
+        <path d="M8 2v4m8-4v4"/>
+        <path d="M3 10h18"/>
+        <rect height="18" rx="2" width="18" x="3" y="4"/>
+    </g>
 </svg>

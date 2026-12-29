@@ -255,8 +255,8 @@ character.
 Note any additional issues the detector caught that you missed, and flag any false positives. On a
 native platform, write `not applicable (native platform)` instead.
 
-**Visual overlays** (if injection succeeded): Tell the user that overlays are now visible in the
-**[Human]** tab in their browser, highlighting the detected issues. Summarize what the console
+**Visual overlays** (if injection succeeded): Tell the user that overlays are now visible in the **[Human]** tab in
+their browser, highlighting the detected issues. Summarize what the console
 output reported. If browser visualization was attempted but injection failed, say that no reliable
 user-visible overlay is available and report the fallback signal instead.
 
@@ -362,8 +362,8 @@ and so `/impeccable polish` can pick up the priority issues without a copy-paste
 Skip this step if the Setup slug was null (vague or root-level target), and say why in one line of
 the close: "Not saved: critique one page, component or file to keep its history."
 
-1. **Write the body to a temp file** so you can pipe it to the helper. Use the full critique report
-   (heuristic table, design-specificity verdict, priority issues, persona red flags, minor
+1. **Write the body to a temp file** so you can pipe it to the helper. Use the full critique report (heuristic table,
+   design-specificity verdict, priority issues, persona red flags, minor
    observations, and questions) with the Since Last Run list and the All Findings table in full, but
    stop before the "Ask the User" / "Recommended Actions" sections that come later.
 

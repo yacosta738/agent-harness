@@ -4,8 +4,8 @@
 
 ### "Stale Read After Write"
 
-**Cause:** Eventual consistency means writes may not be immediately visible in other regions
-**Solution:** Don't read immediately after write; return confirmation without reading or use the
+**Cause:** Eventual consistency means writes may not be immediately visible in other regions **Solution:** Don't read
+immediately after write; return confirmation without reading or use the
 local value you just wrote. Writes visible immediately in same location, ≤60s globally
 
 ```typescript

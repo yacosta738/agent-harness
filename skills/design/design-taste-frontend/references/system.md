@@ -58,8 +58,8 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
 - Highlight by contrast, never by colour: no marker highlights or coloured bars behind words; colour
   inside a word once a page at most, never on a place.
 - Sentence case everywhere; labels 13px at 500, never tracked capitals or small caps; italic only
-  for quotes, attributions and contact lines. Curly quotes; a number never breaks from its unit
-  (never "250 / W"); lines at most 62 characters (`.measure`). Nothing under 13px: notes, the legal
+  for quotes, attributions and contact lines. Curly quotes; a number never breaks from its unit (never "250 / W"); lines
+  at most 62 characters (`.measure`). Nothing under 13px: notes, the legal
   line, dropdown heads, image text.
 - One size per kind of element across the page (every card title, address, figure). A figure never
   outgrows the h2 or the h1, at 390 too. Every word is live text, never baked into a picture; text
@@ -70,8 +70,7 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
 - **The interface stays 90 to 95% neutral;** colour comes from the photographs, the product, the
   work and real logos. One near-black ink, often warm, never #000, for text, hairlines (12 to 15% of
   it), button borders, interface glyphs and a designed mark.
-- **Real logos keep their own full colours** (house rule): a client's logo or a known product's icon
-  (the
+- **Real logos keep their own full colours** (house rule): a client's logo or a known product's icon (the
   Google Docs icon) from `icons.mjs` or the brand's press kit, never redrawn or tinted (`icons.md`).
   A fictional client's own mark is designed, not borrowed.
 - **One accent at most,** from the client (its product, shopfront paint, tiles, a bag label): the
@@ -156,8 +155,8 @@ unless the brief gives the accounts.
 
 ## Cards, lists and forms
 
-- `.card` as `cards.md` builds it; one height per row; never text in a box in a box. Open tiles
-  (`.tile`) for rooms, models and people; `.rows` for menus, prices and specs (a 1px rule closing
+- `.card` as `cards.md` builds it; one height per row; never text in a box in a box. Open tiles (`.tile`) for rooms,
+  models and people; `.rows` for menus, prices and specs (a 1px rule closing
   each row); FAQs open in full (`.faq`, no accordion).
 - Opening hours: `<dl class="hours">` of `dt`/`dd` pairs with `data-days="tue-sun"` or
   `data-days="sat,sun"` on each `dt` (the row's label; the `dd` takes none) and

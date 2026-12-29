@@ -32,8 +32,8 @@ Replaced elements (`<img>`, `<video>`, `<canvas>`, etc.) default to `overflow: c
 3. **Define a Specified Offset (The Bleed)**: Provide a length value (e.g., `15px` or `5px`) to
    create a safety zone before cutting pixels. This allows prominent child element shadows to render
    unclipped past the boundary edge without expanding layout geometry.
-4. **Combine Box-Edge and Offset**: Specify both a box edge and a length offset simultaneously
-   (e.g., `content-box 15px`) to offset from a specific box edge.
+4. **Combine Box-Edge and Offset**: Specify both a box edge and a length offset simultaneously (e.g.,
+   `content-box 15px`) to offset from a specific box edge.
 
 ## Example Code
 

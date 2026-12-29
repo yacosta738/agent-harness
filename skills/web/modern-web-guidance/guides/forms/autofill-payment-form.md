@@ -50,8 +50,7 @@ submission functionality, and can easily be styled.
 
 Give each form submit button a value that says what it does. For each step toward checkout, use a
 descriptive call-to-action that shows progress and makes the next step obvious. For example, label
-the submit button on your delivery address form **Proceed to Payment** rather than **Continue** or
-**Save**.
+the submit button on your delivery address form **Proceed to Payment** rather than **Continue** or **Save**.
 
 ### Use a single name input where possible
 

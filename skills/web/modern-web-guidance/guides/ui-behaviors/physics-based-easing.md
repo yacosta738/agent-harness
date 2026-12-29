@@ -85,8 +85,7 @@ This example shows how to use a custom `linear()` function to create a bounce ef
 ### Fallback strategies
 
 Baseline status for linear() easing: Widely available. It's been Baseline since 2023-12-11.
-Supported by: Chrome 113 (May 2023), Edge 113 (May 2023), Firefox 112 (Apr 2023), and Safari 17.2
-(Dec 2023).
+Supported by: Chrome 113 (May 2023), Edge 113 (May 2023), Firefox 112 (Apr 2023), and Safari 17.2 (Dec 2023).
 
 #### CSS Fallback
 

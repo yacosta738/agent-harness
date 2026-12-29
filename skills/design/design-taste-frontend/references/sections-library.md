@@ -17,8 +17,8 @@ checker or a reviewer catches. A place page follows `sections.md` section 4 wher
   corners) or runs its panel flush (`.panel--flush`); an inset panel holds only a picture. From 640
   to 1023 a card with a panel takes the full row; from 1024 to 1279 span-4 cards with a panel go
   two-up, so a span-4 panel is never under 304px.
-- **Grounds in frames (tech).** The page has one effect and one card group's still grounds
-  (`effects-usage.md`). Where a recipe below says "the card ground", it means that group's dealt id
+- **Grounds in frames (tech).** The page has one effect and one card group's still grounds (`effects-usage.md`). Where a
+  recipe below says "the card ground", it means that group's dealt id
   with its own seed per panel; "the effect" means the page's one effect, only in the hero or the one
   `[data-visual]` frame. Every other frame takes the lit ground plain (`.frame--lit`), a flat
   `--g-alt` panel, a photograph or a diagram. Product, service and place frames hold photographs on
@@ -44,8 +44,8 @@ checker or a reviewer catches. A place page follows `sections.md` section 4 wher
 - **Names** in the examples (Ferrow, Rotaro, Kestrow, Ledgewick, Clausewise, Fenn, Halden...) are
   invented to show the form. Copy how they are written, never the words. Proof, quotes, customers
   and figures come only from the brief (`copy.md`).
-- **Logo, buttons, links.** `.nav__logo` holds the client's SVG, else the dealt mark and the name
-  (the same in the footer). Buttons take the dealt look from `<html data-buttons>`; the nav's main
+- **Logo, buttons, links.** `.nav__logo` holds the client's SVG, else the dealt mark and the name (the same in the
+  footer). Buttons take the dealt look from `<html data-buttons>`; the nav's main
   action is `.btn.btn--primary` at the one button height (`system.md` Nav). Nav words, buttons and
   footer links go to `#ids`, the logo
   to `#top`, Contact to `#contact`; Privacy and Imprint to pages you write, or left out.
@@ -271,8 +271,8 @@ below, three facts on `span-4`: a 1px hairline, the value at 28px with its unit,
 technical product may show the client's render or its object of its own kind instead (`.frame--lit`
 with `<div data-print="print-…">`, its `hero` preset large and right of centre, the facts in
 `div.frame__text` at the lower left). A product or hardware with no photograph shows a stand-in
-photograph of its kind in the frame (`sections.md`, Product; `photos.md`); its product render
-(`data-product`, place `stage`, on the page's flat ground, the lit ground on hardware) only when
+photograph of its kind in the frame (`sections.md`, Product; `photos.md`); its product render (`data-product`, place
+`stage`, on the page's flat ground, the lit ground on hardware) only when
 the brief asks for 3D (`effects-objects.md`, Product renders).
 
 **At 390.** The h2 at 30px; the frame square, facts under it as a list.
@@ -377,8 +377,8 @@ main piece is cut by the bottom, never floating with ground on all four sides:
   One small piece that shows the result (`cursor`, `notify`) only over a `window` or screenshot:
   `.at-over` its lower-right edge (`--bx: 24px; --by: -40px`), never over its first rows (Figma's
   panel with a small card over the product UI).
-  A product or service: the frame holds the photograph of the part or the work the text names
-  (`.frame--photo`, 628x471), never UI.
+  A product or service: the frame holds the photograph of the part or the work the text names (`.frame--photo`,
+  628x471), never UI.
 
 **At 1024 to 1279.** The frame is 436 to 564 wide: the main piece alone. **At 768 and 390.** Text
 first, the frame 48px below, full width.
@@ -424,10 +424,10 @@ tabs; tabs on a product, service or place page.
 it, four feature names. Two to four in a row for a platform: a chapter series is the one place
 where neighbours share a layout. Usually a two-screen section (`.g2`).
 
-**At 1440.** `.grid`, top-aligned: the h2 on `span-5`, and on `span-6 start-7` a grey paragraph
-(about 25 words) with a `.link`. 64px below, `.frame.frame--hero` with a `.stage` (16:7): the area's
-main screen (`window`, `code`, `doc` or `files`) `.at-rise.to-edge` 64px down and the one action
-(`cursor`, `notify`, `stat`, `search`) `.at-over` its right edge. 48px below, four `div.span-3`: a
+**At 1440.** `.grid`, top-aligned: the h2 on `span-5`, and on `span-6 start-7` a grey paragraph (about 25 words) with a
+`.link`. 64px below, `.frame.frame--hero` with a `.stage` (16:7): the area's
+main screen (`window`, `code`, `doc` or `files`) `.at-rise.to-edge` 64px down and the one action (`cursor`, `notify`,
+`stat`, `search`) `.at-over` its right edge. 48px below, four `div.span-3`: a
 feature name and one grey line.
 
 **At 390.** Text first; the square frame keeps the main screen; the four names as a list.
@@ -596,8 +596,8 @@ show the client's render per size. No line-up without pictures of every model.
 
 ## rooms-list
 
-**Job and use.** Rooms, cabins or studios to rent. On a place the rooms are `sections.md` section 4
-(Rooms: tiles, row or side). A service or product with rooms (a co-working space) uses the same
+**Job and use.** Rooms, cabins or studios to rent. On a place the rooms are `sections.md` section 4 (Rooms: tiles, row
+or side). A service or product with rooms (a co-working space) uses the same
 tiles: a 4:3 photograph of the whole room, the name, the facts, the price from with its season,
 "Book this room".
 
@@ -654,16 +654,16 @@ on what they do.
 
 ## integrations-grid
 
-**Job and use.** Which tools and file types the product works with, by their real full-colour icons
-(house rule). When the point is what feeds the product, a `fanin-warehouse` or `hub-tools` diagram
+**Job and use.** Which tools and file types the product works with, by their real full-colour icons (house rule). When
+the point is what feeds the product, a `fanin-warehouse` or `hub-tools` diagram
 card
 with the real icons on its spokes, inside a feature section. Up to eight tools: four cards. The big
 grid only for 9 or more tools the brief lists.
 
 **At 1440.** Four cards: `.section-head`, then four `article.card.card--row.span-6`, each a title
 naming the tool ("Syncs with Notion and Dropbox"), two lines, and the panel (336px) holding one
-fragment: `integrations` with its apps swapped for the client's real tools, `.at-rise.fit` low
-(`--fit-max: 380px`, `--ay` and `--ay-sm` `calc(100% - 180px)`); `files` with the real files and
+fragment: `integrations` with its apps swapped for the client's real tools, `.at-rise.fit` low (`--fit-max: 380px`,
+`--ay` and `--ay-sm` `calc(100% - 180px)`); `files` with the real files and
 icons, `.at-corner.wide` (`--w: 680px`); or a hub diagram (`hub-tools`) with the product at the
 centre and its real tools on the spokes. Big grid: `.frame` on `span-12` (48px padding) with eight
 72px tiles across (24px column gap, 32px row gap), each a real icon over the tool's name in
@@ -683,8 +683,8 @@ in a card.
 **Job and use.** The dates the product deals with, on the client's real month, beside what they are
 for. Tech only, with real dates.
 
-**At 1440.** As split-text-left, with the frame one height at every width so the month shows whole
-(page CSS `#dates .frame--split { --ratio: 0px; min-height: 600px }`), holding the pasted `calendar`
+**At 1440.** As split-text-left, with the frame one height at every width so the month shows whole (page CSS
+`#dates .frame--split { --ratio: 0px; min-height: 600px }`), holding the pasted `calendar`
 alone, `.at-rise.fit.to-edge` 48px down (`--fit-max: 440px; --ax: max(48px, 50% - 220px)`). No
 second piece.
 
@@ -728,8 +728,8 @@ PDF or an image; tabs or an accordion.
 
 ## visit-map
 
-**Job and use.** Where the place is, when it opens and how to get there, with the practical facts
-(parking, dogs, step-free access, check-in) as two to six rows. Showrooms, studios, services with a
+**Job and use.** Where the place is, when it opens and how to get there, with the practical facts (parking, dogs,
+step-free access, check-in) as two to six rows. Showrooms, studios, services with a
 door; on a place the visit section is `sections.md` section 4 (Visit) and this recipe gives only
 the map.
 
@@ -757,8 +757,8 @@ books through a system, its link is the button instead.
 and email only when the brief gives them); on the right the form on `--g-alt` (48px padding, never
 over a photograph, texture or glass), beside or under a photograph of the room or counter on a
 place (`sections.md`, Booking): dates, guests, name, email, at most six fields, the `.btn-row` with
-the primary, the status line and the reply line: `starter.html` `booking-form`, run by system.js
-(`system.md`, Forms). It posts to `data-endpoint`, the client's form address, when the brief gives
+the primary, the status line and the reply line: `starter.html` `booking-form`, run by system.js (`system.md`, Forms).
+It posts to `data-endpoint`, the client's form address, when the brief gives
 one; else its `action` is a `mailto:` on `.example`, a stand-in the report lists. Labels you can
 see, each error under its field, the type and autocomplete each field needs. Text fields, not
 `type="date"`, on a page not in English.
@@ -874,8 +874,8 @@ carries `data-monthly` and `data-yearly`.
 **Copy.** Example, Rotaro: "Priced per restaurant. Try any plan free for 14 days."; Team: "For
 restaurants with 15 to 50 staff", €59/month.
 
-**Visual and motion.** No ground; still. On tech the featured plan's border may be lit
-(`fx-pricing`, or `data-glow="edge-glow"`: one light round its edge on hover or focus) when that is
+**Visual and motion.** No ground; still. On tech the featured plan's border may be lit (`fx-pricing`, or
+`data-glow="edge-glow"`: one light round its edge on hover or focus) when that is
 the page's one effect.
 
 **Mistakes.** Cards that change height on the switch; a saving that does not match the prices; plans
@@ -990,9 +990,9 @@ the legal row. Software, products, services.
 
 **At 1440.** As `starter.html`: the company block on `span-4` (the logo, then `p.footer__lede`, one
 line of at most eight words in the display face at 28px), four `.footer__col.span-2` named and
-ordered as the nav, each link a section of the page and Contact `#contact`; the newsletter field
-(once, "Subscribe") when the page has one; then `.footer__legal`: the brand and year, Privacy, Terms
-(an Imprint only when the brief gives the company's own details), the empty `.socials`, the credits
+ordered as the nav, each link a section of the page and Contact `#contact`; the newsletter field (once, "Subscribe")
+when the page has one; then `.footer__legal`: the brand and year, Privacy, Terms (an Imprint only when the brief gives
+the company's own details), the empty `.socials`, the credits
 line last.
 
 **At 390.** Columns two-up, the legal row stacked.
@@ -1078,8 +1078,8 @@ customers; no quote either.
 
 Order: hero (the desk in a real room), product-statement (the cut-out and three facts: load 120 kg,
 height 65 to 130 cm, delivery in 3 weeks), line-up (three sizes from €1,290), split-text-left (the
-oak top: a photograph of the grain), photo-band ("Built to order in Porto"), split-text-left again
-(the handset with its presets: a photograph, since a product never shows UI it does not have),
+oak top: a photograph of the grain), photo-band ("Built to order in Porto"), split-text-left again (the handset with its
+presets: a photograph, since a product never shows UI it does not have),
 specs (`rows--spec` beside a photograph of the frame), proof (a review the brief gives, merged),
 faq (four questions), footer.closing. Flat grounds, no effect; the hero's entrance and one dealt
 moment in its own section.
@@ -1126,8 +1126,8 @@ the h2 above it; what you do: the screenshot strip as three open cards, each a v
 stand-in frame, 16:9 (client-slots); a section holding the dealt moment; platforms with the real
 store icons; faq; footer.closing. The one effect, when dealt, stands in a section of its own,
 never on a photograph. Nothing says "stand-in"; each slot names the client's file in its comment.
-The report names every stand-in and the art to replace it. A rendered sloop and pier
-(`effects-objects.md`, Product renders) only when the brief asks for 3D.
+The report names every stand-in and the art to replace it. A rendered sloop and pier (`effects-objects.md`, Product
+renders) only when the brief asks for 3D.
 
 ## Place
 
@@ -1142,8 +1142,8 @@ Order: the place hero (the workshop in morning light; "Pottery classes in Leipzi
 hours; step-free entrance; the shopfront 4:3), the offer on the surface band (classes and prices as
 two open groups beside `tall-small`: a class at the wheel tall, a glazed bowl small, each linking to
 its class), the place (`trio`: the workshop, a shelf of drying pots, a hand trimming a foot ring,
-tops on one line), booking (a photograph of the class room beside the form), footer.closing
-(`footer-visit`, the name capped at 12vw, the one credits line, `data-tz="Europe/Berlin"`).
+tops on one line), booking (a photograph of the class room beside the form), footer.closing (`footer-visit`, the name
+capped at 12vw, the one credits line, `data-tz="Europe/Berlin"`).
 Fourteen photographs, all the studio's own; no effect; the hero's entrance and one dealt moment;
 every linked photograph zooms
 1.03 under the pointer.
@@ -1155,6 +1155,6 @@ every linked photograph zooms
 
 Order: hero (a treatment room, 4:5), services-list (six treatments from €95 beside a photograph of
 the reception), steps (book online, the check-up, the plan: a photograph each), people-row (the four
-dentists the brief names), pricing-two (Check-up and Check-up with cleaning as fixed prices), faq
-(merged with a patient's quote the brief gives), booking-form with the address and hours,
+dentists the brief names), pricing-two (Check-up and Check-up with cleaning as fixed prices), faq (merged with a
+patient's quote the brief gives), booking-form with the address and hours,
 footer.closing. Flat grounds, no effect.

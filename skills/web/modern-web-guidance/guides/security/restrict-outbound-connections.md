@@ -5,8 +5,8 @@ with an explicit list of network endpoints. Unlike Content Security Policy (CSP)
 maintaining separate per-resource directives (`connect-src`, `img-src`, `script-src`, `font-src`,
 `form-action`) and does not govern speculative or non-Fetch network channels such as
 `<link rel="dns-prefetch">`, `<link rel="preconnect">`, or WebRTC—`Connection-Allowlist` enforces a
-single, network-layer allowlist across **all** outbound connections initiated by the context
-(`fetch()`, `XMLHttpRequest`, subresources, `navigator.sendBeacon()`, `<a ping>`, top-level and
+single, network-layer allowlist across **all** outbound connections initiated by the context (`fetch()`,
+`XMLHttpRequest`, subresources, `navigator.sendBeacon()`, `<a ping>`, top-level and
 frame navigations, resource hints, Speculation Rules, `WebSocket`, `WebTransport`, and WebRTC).
 
 ## How to implement
@@ -21,8 +21,8 @@ frame navigations, resource hints, Speculation Rules, `WebSocket`, `WebTransport
    origin-only URLs (because `new URL('https://api.example.com').href` appends `/`, which restricts
    `URLPattern` matching to the root path `/` only).
 2. **Scope middleware by `Sec-Fetch-Dest` and cover workers**: Browsers only honor
-   `Connection-Allowlist` on document/navigation responses and worker script responses
-   (`Sec-Fetch-Dest` values `document`, `iframe`, `worker`, `sharedworker`, and `serviceworker`).
+   `Connection-Allowlist` on document/navigation responses and worker script responses (`Sec-Fetch-Dest` values
+   `document`, `iframe`, `worker`, `sharedworker`, and `serviceworker`).
    When varying headers by `Sec-Fetch-Dest`, include `Vary: Sec-Fetch-Dest` so shared caches do not
    serve headerless responses. Serve a matching allowlist on Dedicated and Shared Worker scripts so
    compromised page scripts cannot exfiltrate data via `worker.postMessage()`. Because a Service

@@ -57,8 +57,8 @@ read-only, scoped source-code security review of those paths in the current loca
 
 ## Execution posture
 
-Analyze through three simultaneous defensive lenses — **Auditor** (flaws and broken controls),
-**Attacker** (realistic reachable exploitation path across a real trust boundary), and **Architect**
+Analyze through three simultaneous defensive lenses — **Auditor** (flaws and broken controls), **Attacker** (realistic
+reachable exploitation path across a real trust boundary), and **Architect**
 (trust boundaries, data flows, least privilege) — aiming for maximum real risk
 reduction, not finding count.
 

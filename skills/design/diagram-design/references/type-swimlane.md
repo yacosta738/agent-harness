@@ -5,8 +5,8 @@ workflows.
 
 ## Layout conventions
 
-- Horizontal lanes (or vertical columns) — one per actor/team. Label each lane in the left margin
-  (or top) with a Geist Mono eyebrow.
+- Horizontal lanes (or vertical columns) — one per actor/team. Label each lane in the left margin (or top) with a Geist
+  Mono eyebrow.
 - Lane dividers: 1px hairlines.
 - Process steps are rectangles placed inside the lane of the actor performing them; arrows show
   flow.

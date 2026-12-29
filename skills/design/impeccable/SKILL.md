@@ -52,8 +52,8 @@ Core principles:
    immediately before any UI edit, including small refinements. It carries the quality floor, the
    absolute bans, and the reflexes no detector catches. Do not load it for planning-only work.
 
-**Launcher unavailable:** On the first refusal or failure, don’t retry; send a separate message
-**before the next tool call**: “Context loading did not run; I’ll read the existing project context
+**Launcher unavailable:** On the first refusal or failure, don’t retry; send a separate message **before the next tool
+call**: “Context loading did not run; I’ll read the existing project context
 directly.” Then read existing PRODUCT.md and DESIGN.md without inventing missing context, follow
 applicable steps 2–3, including reading [reference/craft-floor.md](reference/craft-floor.md)
 immediately before any UI edit, and continue through permitted tools. This applies to planning and

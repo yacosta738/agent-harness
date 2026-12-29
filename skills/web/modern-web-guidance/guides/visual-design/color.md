@@ -56,8 +56,8 @@ icons or text (WCAG 1.4.1 Use of Color).
 - **Don't rely on `background-image`, `box-shadow`, or `border-image` to convey borders, separators,
   or state**: In forced colors they disappear or keep their own colors, which may not contrast with
   the system colors (and they often disappear in print too). If you must, ensure there's an
-  alternative in forced colors mode, such as `outline` or `border` with system color keywords
-  (`CanvasText`, `LinkText`, `ButtonText`, `Highlight`, `GrayText`, etc.).
+  alternative in forced colors mode, such as `outline` or `border` with system color keywords (`CanvasText`, `LinkText`,
+  `ButtonText`, `Highlight`, `GrayText`, etc.).
 
 ## Generating tints
 
@@ -72,8 +72,8 @@ If you need to generate lighter or darker colors dynamically:
 - You can use `color-mix()` to mix with white or black (default to `in oklab` unless you have a
   reason to use a different color space for mixing). This keeps the color safely in gamut, but tends
   to over-desaturate colors and produce washed out tints and shades. Never use `in oklch` when
-  mixing with neutrals. `oklch` confers no benefit in that case and due to a Chromium bug
-  (565837690) low-chroma colors (`chroma < 0.02`) are treated as having powerless hue that resolves
+  mixing with neutrals. `oklch` confers no benefit in that case and due to a Chromium bug (565837690) low-chroma colors
+  (`chroma < 0.02`) are treated as having powerless hue that resolves
   to `0deg` (magenta-red) in Chromium, producing an unintended reddish or pink tint.
 - You MAY combine lightness adjustment with any of the other methods (e.g.
   `color-mix(in oklab, oklch(from var(--primary) 0.9 c h), white 30%)`) for a balance between the

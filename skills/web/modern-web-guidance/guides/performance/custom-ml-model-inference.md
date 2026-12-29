@@ -17,8 +17,8 @@ isn't a neural network, see `data-parallel-computation` (via
 
 ## Choose how to run the model
 
-- **WebGPU compute shaders (this guide):** models and layers you define yourself, such as dense
-  (fully connected) layers, small multilayer perceptrons, classifier heads, similarity scoring, or
+- **WebGPU compute shaders (this guide):** models and layers you define yourself, such as dense (fully connected)
+  layers, small multilayer perceptrons, classifier heads, similarity scoring, or
   custom operators. You control the weight format, the precision, and the fallback.
 - **An ML runtime with a WebGPU backend:** standard architectures exported from a training
   framework, such as transformers, convolutional networks, or speech models with dozens of operator
@@ -390,8 +390,7 @@ upload `f32` data, as shown above.
 ### `Float16Array` fallback
 
 Baseline status for Float16Array: Newly available. It's been Baseline since 2025-04-04.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 129 (Aug 2024), and Safari 18.2
-(Dec 2024).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 129 (Aug 2024), and Safari 18.2 (Dec 2024).
 
 If your Baseline target doesn't include `Float16Array`, convert `f32` values to 16-bit bit patterns
 in a `Uint16Array` and upload that instead:

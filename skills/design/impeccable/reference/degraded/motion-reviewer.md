@@ -43,8 +43,8 @@ not a defect; missing required capture evidence is.
    every middle against its neighbors, and last animated against settled. Inspect the entire region:
    content replacement during a morph, cross-fade at frame zero, sibling occlusion or stacking
    changes, clipping, late hover/focus lifts, and interruption artifacts. Explicitly check these
-   five failure shapes and cite their frames: repeated CSS entrances on existing content
-   (`entrance-replay`); old/new opacity sums below 0.95 or above 1.05 across multiple samples,
+   five failure shapes and cite their frames: repeated CSS entrances on existing content (`entrance-replay`); old/new
+   opacity sums below 0.95 or above 1.05 across multiple samples,
    including plus-lighter over an opaque isolated layer (`crossfade-dip`); old-only or new-only
    content whose animation outlasts surrounding motion (`orphan-linger`); a top item that swaps when
    transition layers disappear (`end-paint-swap`); and a shadow switched off at the start or on at

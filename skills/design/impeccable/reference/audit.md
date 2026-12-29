@@ -26,8 +26,8 @@ Run comprehensive checks across 5 dimensions. Score each dimension 0-4 using the
 - **Form issues**: Inputs without labels, poor error messaging, missing required indicators
 
 **Score 0-4**: 0=Inaccessible (fails WCAG A), 1=Major gaps (few ARIA labels, no keyboard nav), 2=
-Partial (some a11y effort, significant gaps), 3=Good (WCAG AA mostly met, minor gaps), 4=Excellent
-(WCAG AA fully met, approaches AAA)
+Partial (some a11y effort, significant gaps), 3=Good (WCAG AA mostly met, minor gaps), 4=Excellent (WCAG AA fully met,
+approaches AAA)
 
 ### 2. Performance
 
@@ -55,9 +55,9 @@ optimized, minor improvements possible), 4=Excellent (fast, lean, well-optimized
 - **Inconsistent tokens**: Using wrong tokens, mixing token types
 - **Theme switching issues**: Values that don't update on theme change
 
-**Score 0-4**: 0=No theming (hard-coded everything), 1=Minimal tokens (mostly hard-coded), 2=Partial
-(tokens exist but inconsistently used), 3=Good (tokens used, minor hard-coded values), 4=Excellent
-(full token system, dark mode works perfectly)
+**Score 0-4**: 0=No theming (hard-coded everything), 1=Minimal tokens (mostly hard-coded), 2=Partial (tokens exist but
+inconsistently used), 3=Good (tokens used, minor hard-coded values), 4=Excellent (full token system, dark mode works
+perfectly)
 
 ### 4. Responsive Design
 

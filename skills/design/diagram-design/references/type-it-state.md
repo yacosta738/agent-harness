@@ -2,8 +2,8 @@
 
 **Best for:** documenting the *before* picture of a modernization proposal — the legacy IT landscape
 grouped by phase or department (Collection → Processing → Dissemination, or Frontend / Backend /
-Storage, or Survey → Analysts → Reports), with pain-points flagged, file-based hand-offs labelled
-(CSV / Excel / Email / Copy), and pre-platform tooling visible. The companion to
+Storage, or Survey → Analysts → Reports), with pain-points flagged, file-based hand-offs labelled (CSV / Excel / Email /
+Copy), and pre-platform tooling visible. The companion to
 `type-dp-integration.md`: this type shows the gap that a data-platform proposal is going to close.
 
 Use when stakeholders need to see the friction in the current setup — siloed scripts, manual file
@@ -273,8 +273,8 @@ must be `dashed: true`.
 
 ### 3.3 Markers MUST touch the destination rectangle
 
-The path's last command ends at the destination's rectangle edge (`V {dst_top}` or `H {dst_left}`),
-**not** at the centroid. After applying `refX=7` on the marker, the triangle sits flush against the
+The path's last command ends at the destination's rectangle edge (`V {dst_top}` or `H {dst_left}`), **not** at the
+centroid. After applying `refX=7` on the marker, the triangle sits flush against the
 border. Stopping the line short of the edge — or sending it to the centroid and burying the
 arrowhead inside the rect — is a hard fail.
 
@@ -436,8 +436,8 @@ Before emitting SVG, verify **every** item:
 5. Every connector exits the right (or bottom) of source and enters the top (or left) of
    destination; rounded right-angle Q-bezier `r=8` at every bend; marker triangle visibly touches
    the destination rectangle edge.
-6. Connector labels sit at the **start** of the connector (not mid-segment) and are offset
-   **perpendicular** to the line (5 px gap above for horizontal segments, 6 px gap to the right for
+6. Connector labels sit at the **start** of the connector (not mid-segment) and are offset **perpendicular** to the line
+   (5 px gap above for horizontal segments, 6 px gap to the right for
    vertical segments) — never overlapping the stroke. Paper-fill mask kept behind text; icon (when
    `icon:` is set) sits left of text inside the same mask.
 7. ≤ 3 custom-colored components; none on focal.
@@ -486,9 +486,8 @@ Before emitting SVG, verify **every** item:
   connectors, 0 footer bars, SQL Server tinted olive). Gallery default.
 - `assets/example-it-state-dark.html` — same, dark skin.
 - `assets/example-it-state-full.html` — same, editorial-card frame with summary cards.
-- `assets/example-it-state-extended.html` — exercises §4 color override + footer bars: 2 footer bars
-  (Identity Manager + Observability) below the zones, third custom color on Analyst Machines
-  (slate-blue, data-quality concern).
+- `assets/example-it-state-extended.html` — exercises §4 color override + footer bars: 2 footer bars (Identity Manager +
+  Observability) below the zones, third custom color on Analyst Machines (slate-blue, data-quality concern).
 - `assets/example-it-state-extended-dark.html` — extended pattern, dark skin.
 
 ---
@@ -563,8 +562,8 @@ dark: false
       `H 308 Q 316,196 316,188 V 132 Q 316,124 324,124 H 340`. Lands at `(340, 124)`.
     - **C3** (Civil Registry → Shared Drive) detours up through zone-2 background — vertical at
       `x = 332` (clear of Analyst Machines, which starts at `x = 340`):
-      `H 324 Q 332,284 332,276 V 148 Q 332,140 340,140`. Lands at `(340, 140)` via a final Q-bend
-      (no trailing H needed).
+      `H 324 Q 332,284 332,276 V 148 Q 332,140 340,140`. Lands at `(340, 140)` via a final Q-bend (no trailing H
+      needed).
     - **C6** (Analyst Machines → LegacyPortal) cannot use a direct H+Q+V into LegacyPortal's left
       edge — Analyst Machines and LegacyPortal are in different rows, and the direct horizontal at
       `y = 268` would cross NatStat Website. It detours through the zone gap and **over**

@@ -66,8 +66,8 @@ earlier gate is open):
    sets out; a framed view is a frame plate over its own image region. A crop of the comp is never a
    plate (the plates gate refuses a resample of the comp region); the crop is the reference the
    plate is generated from. A plate region's box has to hold its whole artwork with a margin: the
-   spec measures the artwork's contact with the box edges and refuses a box that cuts through it
-   (`bleed: true` only when the page really crops it there), because a plate placed with
+   spec measures the artwork's contact with the box edges and refuses a box that cuts through it (`bleed: true` only
+   when the page really crops it there), because a plate placed with
    `object-fit: cover` on such a box shows the artwork minus the side the box lost. Anything not in
    the spec does not exist on the page: no borders, rules, containers, or chrome the comp does not
    show. Only three concessions exist: fonts (the closest obtainable face), icon glyphs (close
@@ -95,8 +95,8 @@ earlier gate is open):
    (use `--background opaque` for full-frame assets); create the output directory first. Verify
    actual alpha, white foregrounds, fine edges, and clear holes on light and dark grounds; do not
    chroma-key native output. The plates gate scores the assets against the comp; also inspect
-   placement and scale visually. With parallel subagents, spawn the shipped asset producer
-   (`impeccable-asset-producer`; `impeccable_asset_producer` in codex; `/impeccable-asset-producer`
+   placement and scale visually. With parallel subagents, spawn the shipped asset producer (`impeccable-asset-producer`;
+   `impeccable_asset_producer` in codex; `/impeccable-asset-producer`
    in Cursor; on GitHub Copilot say "Use the impeccable-asset-producer agent") with the spec path
    and let it produce them all; without subagents, produce them here. A crop of the comp is a
    reference, never a shipping pixel. The approved comp is a fixed reference: never edit it,
@@ -114,8 +114,8 @@ earlier gate is open):
 
 3. **hero.** `impeccable build-phase scaffold` first: it writes the measured layout as CSS custom
    properties (`.impeccable/build/scaffold/layout.css`: `--r-<id>-x/y/w/h` in % of the comp, plus
-   cap height, font-size, family, and weight where measured) and a reference page
-   (`hero-reference.html`) with every region at its box and every plate placed. Bind the numbers to
+   cap height, font-size, family, and weight where measured) and a reference page (`hero-reference.html`) with every
+   region at its box and every plate placed. Bind the numbers to
    your own semantic structure, an element per region; the reference is a check on positions, never
    the page, and overlapping boxes are overlapping boxes. Then build only the first viewport, at the
    comp's own dimensions, the comp's words copied verbatim (the user approved that comp with those

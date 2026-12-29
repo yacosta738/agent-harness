@@ -34,8 +34,8 @@ On tech, gaming and software pages also: loops inside a card's visual (diagram p
 one timed loop in the hero or the `[data-visual]` frame, one count, and the effect and scene
 `effects-usage.md` deals. Other pages have none of those: no ticker, marquee, slideshow, looping
 picture, pulsing dot or count. An open-now line may be filled once at load; the panel reads right
-without it. A product render is a still by default; live only when asked
-(`data-product-mode="live"`), at most one live context, with its pause button in the corner, a still
+without it. A product render is a still by default; live only when asked (`data-product-mode="live"`), at most one live
+context, with its pause button in the corner, a still
 on a phone and under reduced motion (`effects-objects.md`).
 
 **Scrolling moves nothing but the dealt moment.** No card, row or tile ever fades, rises or staggers
@@ -61,8 +61,8 @@ an entrance settling (the hero, a moment, a digit roll; `--u-spring` in `ui/base
 curve); `--m-ease-io` cubic-bezier(.65,0,.35,1) only for travel; linear for loops and drifts. No
 curve passes its mark: no bounce, no overshoot. The motion layer moves transform, scale and opacity
 only (a hover also changes colours) and never animates width, height, top, left, margin or padding.
-Inside a dealt moment a few more cheap properties move, each named in its `meta.json`: a clip-path
-(a wipe), a filter (a photograph developing), the colour of words (a statement lighting up) and,
+Inside a dealt moment a few more cheap properties move, each named in its `meta.json`: a clip-path (a wipe), a filter (a
+photograph developing), the colour of words (a statement lighting up) and,
 on tech only, a background position (a photograph passing through type). Distances: card lift 2px,
 photo zoom 1.02 to 1.03, arrow 3px, menu drop 6px, button step 1px
 up (2px on `.btn--xl`; none on the text-link secondary of the `arrow` and `block` looks), press 1px
@@ -125,8 +125,8 @@ Optional: `data-enter-media` on the hero's picture when it is none of the layout
 that holds a big scene with its own load motion (the checker takes the scene as the entrance, and
 only
 inside such a hero). `motion.js` does the rest (`enter()`): it lends
-the h1 its word masks for the length of the entrance and gives the h1 its own nodes back afterwards
-(`.is-entering` while it runs, `.is-entered` after). Only the words are hidden, and only while
+the h1 its word masks for the length of the entrance and gives the h1 its own nodes back afterwards (`.is-entering`
+while it runs, `.is-entered` after). Only the words are hidden, and only while
 `html.m-enter` is on and before `motion.js` takes over or the 700ms mark passes: without script,
 under reduced motion, in print and with `data-motion="off"` the hero stands as written; when the
 script is later than the mark, the words fade in over 400ms and the picture settles by CSS alone. A
@@ -156,8 +156,8 @@ House rule: a bit faster, and repeating.
   `data-ui-still` too, or hold the diagram with `data-dg-still` (it then plays under the pointer).
 - A page's own CSS loop sits in `[data-m-loop]`, every keyframe on `var(--m-cycle)`, `--m-still`
   (0 to 1) the finished frame, a 48px band (`--m-safe`) kept clear for the pause button.
-- Life signs inside the looping visual only: spinner 1s (12 to 16px, then a check), live dot 2.4s
-  (the dot still, a ring grows and fades), caret 1s with a hard step inside a field, level bars .6s.
+- Life signs inside the looping visual only: spinner 1s (12 to 16px, then a check), live dot 2.4s (the dot still, a ring
+  grows and fades), caret 1s with a hard step inside a field, level bars .6s.
   No typing dots, no lone pulsing dot elsewhere, no block cursor after a headline.
 - Kinds of card story (each in a box of fixed height): a prompt types at 12 to 20 characters a
   second and holds; an answer streams about a bubble a second; a notification enters at the top and
@@ -172,8 +172,8 @@ House rule: a bit faster, and repeating.
 - **One timed loop** a page, in the hero or the `[data-visual]` frame, in whatever form (a story, a
   reel, a lit border, a live ground, a turning object, a marquee); its life signs are part of it.
   One timed loop plus the one effect at most; with a live effect in the hero, no other timed loop
-  runs. Never two self-moving things in one 900px window, never two loops in one panel. Card loops
-  (one per card group), diagram pulses (one per diagram card) and the dealt moments are outside
+  runs. Never two self-moving things in one 900px window, never two loops in one panel. Card loops (one per card group),
+  diagram pulses (one per diagram card) and the dealt moments are outside
   this count.
 - **A count** once a page (`data-m-count` or the `counter-rolls` moment, never both): on load in the
   hero (1000ms, 1.2 s at most), or as the dealt counter moment in its own section. On the open
@@ -198,8 +198,8 @@ House rule: a bit faster, and repeating.
   animates on scroll. No card, row or tile reveal of any kind (fade, rise, stagger, mask wipe), no
   parallax or drift, no scroll-snap, scroll-tinted ground, progress line, scroll-spy marker or count
   on view.
-- **Every kind:** the one or two dealt moments may follow the scroll, each inside its own section
-  (`data-moment`; on tech also the big scene, `data-big-scene` with `{"hold": 1}`), which stays 1H
+- **Every kind:** the one or two dealt moments may follow the scroll, each inside its own section (`data-moment`; on
+  tech also the big scene, `data-big-scene` with `{"hold": 1}`), which stays 1H
   or 2H (`scenes.md`, Its height; `photo-chapters` is 3H or 4H live, about two thirds of a screen a
   chapter, `moments.md`), pinned only with `position: sticky` inside that box. A scroll
   moment is scrubbed to the scrollbar (it runs back on the way up) and shows a finished state at
@@ -215,8 +215,8 @@ House rule: a bit faster, and repeating.
   section without its pin (tech only). No smooth-scroll library (Lenis, Locomotive, ScrollSmoother)
   on any page, no animation library at all on other: the kit's moments need none.
 - The header and the phone bar look the same at every scroll position; the bar only comes up once
-  the hero's button has scrolled away and steps down while the screen shows one of its actions
-  (system.js, 240ms, at once under reduced motion).
+  the hero's button has scrolled away and steps down while the screen shows one of its actions (system.js, 240ms, at
+  once under reduced motion).
 
 ## Reduced motion, no script, phones
 

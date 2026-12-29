@@ -83,8 +83,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 - **Sounds like:** "The old customs house above the harbour, built 1871. Eight rooms face the
   strait;
   the ferry to the island leaves below the terrace at 7:40."
-- **Moves:** places, history, buildings and geography do the work; unhurried physical verbs
-  (overlook,
+- **Moves:** places, history, buildings and geography do the work; unhurried physical verbs (overlook,
   stroll, reside); no prices in the hero, no quotes; the story in three sentences and a date. The
   word
   "luxury" never appears.
@@ -95,8 +94,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 - **Sounds like:** "You order at the counter beside the roaster. The cardamom buns come out at 8:00
   and again at 11:00."
-- **Moves:** what the reader will see, smell, hear or carry, each one a literal fact of the place
-  (the
+- **Moves:** what the reader will see, smell, hear or carry, each one a literal fact of the place (the
   oven, the hour, the floor, the weight); craft shown as a repeated step and a constraint; one
   defining
   absence ("no mirrors in the studio"); odd human numbers. Never a metaphor or a mood paragraph: the

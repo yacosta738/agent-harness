@@ -22,8 +22,8 @@ same order at 390. Photograph layers and the tech grounds below do not count amo
   the brand hue, never charcoal, never violet. One dark body section at most (one screen tall), at
   the page's middle or later, never right under the hero; the footer may be dark. A dark page (main
   ground 0.02 or darker) and a dark hero are for tech only.
-- **The brand band** (`.ground-brand`, product and place): one section in the brand's own colour
-  (from the product or the shopfront) may replace the dark band, once, in the second half. On a
+- **The brand band** (`.ground-brand`, product and place): one section in the brand's own colour (from the product or
+  the shopfront) may replace the dark band, once, in the second half. On a
   place its lightness is 0.03 to 0.60 and its saturation 0.25 or more, never a neutral near-black;
   every word on it (heading, text, label, link) takes the colour that passes 7:1, the one number:
   darken the brand colour until it does (`check.mjs` and `consistency.mjs` ask 7:1 for text people

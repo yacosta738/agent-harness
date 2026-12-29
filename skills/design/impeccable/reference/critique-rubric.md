@@ -65,8 +65,8 @@ Evaluate the interface against these 8 items:
   on the current one?
 - [ ] **Progressive disclosure**: Is complexity revealed only when the user needs it?
 
-**Scoring**: Count the failed items. 0–1 failures = low cognitive load (good). 2–3 = moderate
-(address soon). 4+ = high cognitive load (critical fix needed).
+**Scoring**: Count the failed items. 0–1 failures = low cognitive load (good). 2–3 = moderate (address soon). 4+ = high
+cognitive load (critical fix needed).
 
 ---
 
@@ -107,8 +107,8 @@ visible, or repeat it where it's needed.
 
 ##### 3. The Hidden Navigation
 
-**Problem**: User must build a mental map of where things are. **Fix**: Always show current location
-(breadcrumbs, active states, progress indicators).
+**Problem**: User must build a mental map of where things are. **Fix**: Always show current location (breadcrumbs,
+active states, progress indicators).
 
 ##### 4. The Jargon Barrier
 
@@ -132,8 +132,8 @@ navigating). **Fix**: Sequence the steps. Let the user do one thing at a time.
 
 ##### 8. The Context Switch
 
-**Problem**: User must jump between screens/tabs/modals to gather info for a single decision.
-**Fix**: Co-locate the information needed for each decision. Reduce back-and-forth.
+**Problem**: User must jump between screens/tabs/modals to gather info for a single decision. **Fix**: Co-locate the
+information needed for each decision. Reduce back-and-forth.
 
 ### Heuristics Scoring Guide
 

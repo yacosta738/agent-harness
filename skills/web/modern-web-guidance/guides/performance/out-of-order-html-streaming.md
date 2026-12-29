@@ -78,8 +78,8 @@ For example, consider the following use cases.
    are added to the list via streaming. There is a short delay to allow the streaming content to
    load, during which time a "Loading additional products..." message is displayed and then replaced
    with the new content. Similarly to the first use case, this message should be wrapped in a live
-   region, the `aria-busy` attribute should be applied to the container for the updating content
-   (being reset to `aria-busy="false"` when the content is fully loaded), and focus should remain
+   region, the `aria-busy` attribute should be applied to the container for the updating content (being reset to
+   `aria-busy="false"` when the content is fully loaded), and focus should remain
    where it is and not move to the new content.
 4. **A mega menu with a submenu whose content is rendered via streaming:** Whether the submenu
    content is streamed out-of-order while still collapsed or streamed almost immediately when
@@ -219,8 +219,8 @@ await response
 * **Do not assume script execution order.** Scripts inside a `<template for>` will execute as soon
   as they are patched into the document. Do not rely on them executing in a specific sequence
   relative to other deferred templates.
-* **Do not use without a polyfill strategy.** Ensure you have a fallback or use polyfills
-  (`html-setters-polyfill` and `template-for-polyfill`) to support your required browsers until this
+* **Do not use without a polyfill strategy.** Ensure you have a fallback or use polyfills (`html-setters-polyfill` and
+  `template-for-polyfill`) to support your required browsers until this
   feature becomes Baseline.
 
 ## Fallback strategies

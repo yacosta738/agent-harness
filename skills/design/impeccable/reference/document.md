@@ -161,8 +161,8 @@ DESIGN.md in Step 4). This is the machine-readable layer: what the live panel an
 consume.
 
 - **Colors**: one entry per extracted color. Key = descriptive slug (`oxblood-deep`,
-  `editorial-magenta`, not `blue-800`). Value = whichever format the project treats as canonical
-  (OKLCH or hex; see the frontmatter rules above). Don't split the source of truth: one format in
+  `editorial-magenta`, not `blue-800`). Value = whichever format the project treats as canonical (OKLCH or hex; see the
+  frontmatter rules above). Don't split the source of truth: one format in
   the frontmatter, don't redefine the same token in prose with a different value.
 - **Typography**: one entry per role (`display`, `headline`, `title`, `body`, `label`). Typography
   is an object; include only the props that are real for the project (`fontFamily`, `fontSize`,
@@ -378,11 +378,11 @@ the sidecar (e.g., from the live panel's stale-hint), preserve `DESIGN.md` and w
 }
 ```
 
-**What changed from schemaVersion 1.** The old sidecar carried token primitive arrays
-(`tokens.colors[]`, `tokens.typography[]`, etc.). Those values now live in the frontmatter. The
+**What changed from schemaVersion 1.** The old sidecar carried token primitive arrays (`tokens.colors[]`,
+`tokens.typography[]`, etc.). Those values now live in the frontmatter. The
 sidecar only carries metadata that can't live in the frontmatter (tonal ramps, canonical OKLCH when
-the hex is an approximation, display names, role hints), keyed by the frontmatter token name
-(`colorMeta.<token-name>`, `typographyMeta.<token-name>`). Components still carry full HTML/CSS
+the hex is an approximation, display names, role hints), keyed by the frontmatter token name (`colorMeta.<token-name>`,
+`typographyMeta.<token-name>`). Components still carry full HTML/CSS
 because Stitch's 8-prop set can't hold them.
 
 #### Component translation rules
@@ -397,8 +397,8 @@ runtime.
    self-contained.
 2. **Token resolution.** If the project exposes tokens as CSS custom properties on `:root` (e.g.
    `--color-primary`, `--radius-md`), reference them via `var(--color-primary)`; they inherit
-   through the shadow DOM and stay live-bound. If tokens live only in JS theme objects
-   (styled-components, CSS-in-JS), resolve to literal values at generation time.
+   through the shadow DOM and stay live-bound. If tokens live only in JS theme objects (styled-components, CSS-in-JS),
+   resolve to literal values at generation time.
 3. **Icons.** Inline as SVG. Do not reference Lucide/Heroicons packages, icon fonts, or
    `<img src="...">`. A typical icon is 16-24px; copy the SVG path data directly.
 4. **States.** Include `:hover`, `:focus-visible`, and (if meaningful) `:active` rules inline. A
@@ -448,8 +448,8 @@ Markdown carries through.
 
 ### Step 5: Confirm and refine
 
-1. Show the user the full DESIGN.md you wrote. Briefly highlight the non-obvious creative choices
-   (descriptive color names, atmosphere language, named rules).
+1. Show the user the full DESIGN.md you wrote. Briefly highlight the non-obvious creative choices (descriptive color
+   names, atmosphere language, named rules).
 2. Mention that `.impeccable/design.json` was also written alongside; the live panel will now render
    this project's actual button/input/nav primitives instead of generic approximations.
 3. Offer to refine any section: "Want me to revise a section, add component patterns I missed, or

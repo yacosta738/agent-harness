@@ -180,8 +180,8 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
 ## A photograph with copy (`fx-photo`)
 
 - The client's photograph in its natural colour, the copy on its calm, dark corner (white type, no
-  scrim), as figma.com and x.ai show theirs; in a link it zooms 1.02 to 1.03 inside its frame
-  (`motion.md`). Words on a photograph only in the hero and one band a page, never on a place.
+  scrim), as figma.com and x.ai show theirs; in a link it zooms 1.02 to 1.03 inside its frame (`motion.md`). Words on a
+  photograph only in the hero and one band a page, never on a place.
 - No filter over it: no halftone, dither, dissolve, print, duotone or blur (`data-cx-grade` stays
   off).
 - The photographer's credit goes in the page's one footer credit line, never under the picture.
@@ -249,9 +249,9 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
   dot-terrain almost blank).
 - **A button's fill:** an even, low-contrast grain that moves only while pointed at; no blobs that
   settle at one end of the button.
-- When the page's deal gives an effect listed in a part's `meta.json` `effects`, use it there
-  (`data-cx-effect`, `data-cx-fill` for type); otherwise its `default`. A part with an empty list
-  (`fx-photo`, `fx-dither-object`) takes no dealt effect: a photograph is never filtered.
+- When the page's deal gives an effect listed in a part's `meta.json` `effects`, use it there (`data-cx-effect`,
+  `data-cx-fill` for type); otherwise its `default`. A part with an empty list (`fx-photo`, `fx-dither-object`) takes no
+  dealt effect: a photograph is never filtered.
 - Retired effects (`marble-warp`, `truchet-arcs`, `pixel-mosaic` and the others listed in
   `assets/effects/README.md`) are in no part's list. `grid-pulse` stays out of charts: its traces
   blink at random.

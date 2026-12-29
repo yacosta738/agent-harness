@@ -95,8 +95,7 @@ config:
 ### "Binding name mismatch"
 
 **Problem:** Worker fails with "env.MY_KV is undefined"
-**Cause:** Binding name in Pulumi != name in Worker code **Solution:** Match exactly
-(case-sensitive)
+**Cause:** Binding name in Pulumi != name in Worker code **Solution:** Match exactly (case-sensitive)
 
 ```typescript
 // Pulumi

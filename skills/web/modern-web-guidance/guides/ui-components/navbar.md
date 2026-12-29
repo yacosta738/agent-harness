@@ -161,8 +161,8 @@ inline layout. Removing it closes an open popover, so note whether the menu was 
 one shared function from `ResizeObserver`s on the header and the navigation list, so font loading
 and text changes are caught without special cases. Remeasure while inline on every notification, but
 while collapsed only when the header's width has grown. Switching to inline just to measure on every
-shrink makes the layout thrash. The tradeoff is that a collapsed menu that gets smaller by itself
-(for example a shorter translation) stays collapsed until the header grows. Do not infer the layout
+shrink makes the layout thrash. The tradeoff is that a collapsed menu that gets smaller by itself (for example a shorter
+translation) stays collapsed until the header grows. Do not infer the layout
 from a hidden trigger.
 
 ## Nested Site Navigation
@@ -205,15 +205,15 @@ wide-layout positioning can use `position-area` without a separate `anchor-name`
 
 In the wide layout, open the submenu (`submenu.showPopover({ source: trigger })`) on `pointerenter`
 of the parent `<li>` when `matchMedia("(hover: hover)").matches` and
-`event.pointerType !== "touch"`, and hide it on `pointerleave` if it is still only hover-previewed
-(if the user clicks the trigger while previewing, clear the preview flag and call
+`event.pointerType !== "touch"`, and hide it on `pointerleave` if it is still only hover-previewed (if the user clicks
+the trigger while previewing, clear the preview flag and call
 `event.preventDefault()` so the click pins it open instead of toggling it closed). Do not open it
 when the trigger receives keyboard focus; only `Enter` or `Space` toggles it. Close the open submenu
 when focus moves to an element outside the submenu's whole list item (`focusout` with a non-null
 `relatedTarget` outside it), so tabbing or `Shift`+`Tab`bing away closes it.
 
-Position the wide submenu below its trigger with CSS Anchor Positioning
-(`position-area: block-end span-inline-end` and `position-try-fallbacks: flip-block, flip-inline`).
+Position the wide submenu below its trigger with CSS Anchor Positioning (`position-area: block-end span-inline-end` and
+`position-try-fallbacks: flip-block, flip-inline`).
 For collision-aware positioning of a plain popover, see `viewport-aware-dropdowns` (via
 `npx -y modern-web-guidance@latest retrieve "viewport-aware-dropdowns"`). Add a `::before` bridge
 across any margin gap above the submenu (with `overflow: visible` on the popover) so moving the
@@ -308,8 +308,8 @@ browsers need a polyfill, or a manual fallback if you would rather not ship one.
 
 **Polyfill:** To support the `popover` attribute in older browsers, conditionally load [
 `@oddbird/popover-polyfill`](https://github.com/oddbird/popover-polyfill). **MANDATORY:** Feature
-detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill
-**only** when native support is missing — do NOT load it unconditionally.
+detect by checking for the `popover` property on `HTMLElement.prototype`, and load the polyfill **only** when native
+support is missing — do NOT load it unconditionally.
 
 With a bundler or import map:
 
@@ -393,12 +393,10 @@ handler, compute `top` and `left` from `trigger.getBoundingClientRect()` and
 ### Transitions
 
 Baseline status for @starting-style: Newly available. It's been Baseline since 2024-08-06.
-Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.5
-(May 2024).
+Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.5 (May 2024).
 
 Baseline status for transition-behavior: Newly available. It's been Baseline since 2024-08-06.
-Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 117 (Sep 2023), Edge 117 (Sep 2023), Firefox 129 (Aug 2024), and Safari 17.4 (Mar 2024).
 
 Browser support for interpolate-size: Limited availability.
 Supported by: Chrome 129 (Sep 2024) and Edge 129 (Sep 2024).

@@ -45,8 +45,8 @@ Anti-patterns to avoid:
   phone) or an external hardware security key. Because `uiMode: 'immediate'` suppresses cross-device
   QR code and security key options and immediately throws `NotAllowedError` when no local
   credentials exist, using it on a dedicated sign-in page traps the user in a dead end where
-  clicking the button does nothing. On a dedicated sign-in page, use Conditional UI
-  (`mediation: 'conditional'` with `autocomplete="username webauthn"`) on form inputs paired with a
+  clicking the button does nothing. On a dedicated sign-in page, use Conditional UI (`mediation: 'conditional'` with
+  `autocomplete="username webauthn"`) on form inputs paired with a
   standard modal `navigator.credentials.get({ publicKey })` button (see `passkey-authentication`
   (via `npx -y modern-web-guidance@latest retrieve "passkey-authentication"`)).
 - **DO NOT use Immediate UI mode for step-up reauthentication**: Never use `uiMode: 'immediate'` to
@@ -89,8 +89,8 @@ Browsers enforce strict privacy and security rules when `uiMode: 'immediate'` is
 Expose an endpoint that generates discoverable WebAuthn request options for unauthenticated
 visitors:
 
-1. **Include the server's predefined `rpId`**: Set `rpId` explicitly in the request options
-   (matching the RP ID used during passkey registration) so the client can pass `publicKey.rpId`
+1. **Include the server's predefined `rpId`**: Set `rpId` explicitly in the request options (matching the RP ID used
+   during passkey registration) so the client can pass `publicKey.rpId`
    directly to Signal API calls.
 2. **Generate a session-bound challenge**: Create a cryptographically random challenge buffer, store
    it in the server session, and encode it as Base64URL.
@@ -265,8 +265,8 @@ favoriteButton.addEventListener('click', async (event) => {
 
 - **Progressive enhancement experience**: Treat `uiMode: 'immediate'` as a progressive enhancement.
   Do not infer support from a browser's name or version; the only reliable support signal is the
-  `capabilities.immediateGet` runtime check via `PublicKeyCredential.getClientCapabilities()`.
-  **MANDATORY**: Always check `capabilities.immediateGet` before calling
+  `capabilities.immediateGet` runtime check via `PublicKeyCredential.getClientCapabilities()`. **MANDATORY**: Always
+  check `capabilities.immediateGet` before calling
   `navigator.credentials.get({ uiMode: 'immediate' })`—browsers that do not recognize
   `uiMode: 'immediate'` ignore the unknown dictionary key and open a blocking modal passkey and QR
   code dialog. When `capabilities.immediateGet` is falsy, or when `navigator.credentials.get()`
@@ -302,8 +302,7 @@ async function authenticateWithImmediateUi() {
 
 Baseline status for the api.PublicKeyCredential.getClientCapabilities_static capability: Newly
 available. It's been Baseline since 2025-02-06.
-Supported by: Chrome 133 (Feb 2025), Edge 133 (Feb 2025), Firefox 135 (Feb 2025), and Safari 17.4
-(Mar 2024).
+Supported by: Chrome 133 (Feb 2025), Edge 133 (Feb 2025), Firefox 135 (Feb 2025), and Safari 17.4 (Mar 2024).
 
 Always install `'webauthn-polyfills'` and import it in your client module so
 `PublicKeyCredential.getClientCapabilities()` is available whenever `PublicKeyCredential` is
@@ -332,8 +331,7 @@ account chooser.
 
 Baseline status for the api.PublicKeyCredential.parseRequestOptionsFromJSON_static capability: Newly
 available. It's been Baseline since 2025-03-31.
-Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 119 (Oct 2023), and Safari 18.4
-(Mar 2025).
+Supported by: Chrome 129 (Sep 2024), Edge 129 (Sep 2024), Firefox 119 (Oct 2023), and Safari 18.4 (Mar 2025).
 
 Always install `'webauthn-polyfills'` and import it in the client bundle so
 `PublicKeyCredential.parseRequestOptionsFromJSON()` and `PublicKeyCredential.prototype.toJSON()`

@@ -56,8 +56,8 @@ picking up newly added items); each item owns its own swipe detection.
 
 ### Step 2: Configure the track as a horizontal snap container with three snap points
 
-The track has three full-width columns: a left spacer (`::before`), the content, and a right spacer
-(`::after`). Snapping to a spacer means the content is fully off-screen, which is the rest position
+The track has three full-width columns: a left spacer (`::before`), the content, and a right spacer (`::after`).
+Snapping to a spacer means the content is fully off-screen, which is the rest position
 after a committed swipe.
 
 The track configuration is gated behind an `.is-initialized` class on the list item. Before JS
@@ -661,8 +661,7 @@ consistently across browsers and the swipe gesture is reliably contained.
 ### Fallback for `scrollbar-width`
 
 Baseline status for scrollbar-width: Newly available. It's been Baseline since 2024-12-11.
-Supported by: Chrome 121 (Jan 2024), Edge 121 (Jan 2024), Firefox 64 (Dec 2018), and Safari 18.2
-(Dec 2024).
+Supported by: Chrome 121 (Jan 2024), Edge 121 (Jan 2024), Firefox 64 (Dec 2018), and Safari 18.2 (Dec 2024).
 
 Hidden scrollbars are a visual enhancement, not the mechanism that makes swipe-to-remove work. If
 your Baseline target does not include `scrollbar-width`, the row still scrolls, snaps, detects

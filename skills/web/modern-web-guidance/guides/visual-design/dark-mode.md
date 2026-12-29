@@ -43,8 +43,8 @@ You can use the `light-dark()` function to define color tokens that automaticall
 It is recommended that you also keep the raw color values in separate custom properties, which makes
 it easier to combine them in different ways (and makes fallback behavior easier, if needed).
 
-For more control over the colors of built-in UI such as `accent-color` or `scrollbar-color`, authors
-**can optionally** add their own dynamic colors with use of custom properties and/or the
+For more control over the colors of built-in UI such as `accent-color` or `scrollbar-color`, authors **can optionally**
+add their own dynamic colors with use of custom properties and/or the
 `light-dark()` function. This function automatically picks the correct color based on the computed
 `color-scheme` of the element and eliminates the need for redundant media queries, but is not
 required for a basic implementation.
@@ -257,8 +257,7 @@ button.primary {
 ### Fallbacks & browser support for light-dark()
 
 Baseline status for light-dark(): Newly available. It's been Baseline since 2024-05-13.
-Supported by: Chrome 123 (Mar 2024), Edge 123 (Mar 2024), Firefox 120 (Nov 2023), and Safari 17.5
-(May 2024).
+Supported by: Chrome 123 (Mar 2024), Edge 123 (Mar 2024), Firefox 120 (Nov 2023), and Safari 17.5 (May 2024).
 
 For browsers that support `color-scheme` but not yet `light-dark()`, light and dark versions of
 colors should first be defined as custom properties, and the `prefers-color-scheme` media query
@@ -370,8 +369,7 @@ Use a gradient with a single color stop and no positions, e.g. `linear-gradient(
 
 Baseline status for the css.types.gradient.linear-gradient.single_color_stop capability: Newly
 available. It's been Baseline since 2025-04-04.
-Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 136 (Mar 2025), and Safari 18.4
-(Mar 2025).
+Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 136 (Mar 2025), and Safari 18.4 (Mar 2025).
 
 For broader browser support, you can explicitly provide `0 100%` positions for the single color
 stop, e.g. `linear-gradient(blue 0 100%)`.
@@ -379,8 +377,7 @@ stop, e.g. `linear-gradient(blue 0 100%)`.
 ### Fallbacks & browser support for scrollbar-color
 
 Baseline status for scrollbar-color: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 121 (Jan 2024), Edge 121 (Jan 2024), Firefox 64 (Dec 2018), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 121 (Jan 2024), Edge 121 (Jan 2024), Firefox 64 (Dec 2018), and Safari 26.2 (Dec 2025).
 
 This feature is progressive enhancement and does not always require fallbacks.
 

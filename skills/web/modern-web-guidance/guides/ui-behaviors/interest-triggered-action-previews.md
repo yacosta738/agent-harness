@@ -103,8 +103,8 @@ When using the polyfill, the CSS API changes slightly to account for the lack of
 and property support:
 
 - **Pseudo-classes:** The polyfill cannot define real `:interest-source` and `:interest-target`
-  pseudo-classes, so it applies `.interest-source` and `.interest-target` classes instead.
-  **MANDATORY:** Combine them with `:is()` to support both native and polyfilled states.
+  pseudo-classes, so it applies `.interest-source` and `.interest-target` classes instead. **MANDATORY:** Combine them
+  with `:is()` to support both native and polyfilled states.
 
 ```css
 /* Styles to apply when the effect is being previewed */

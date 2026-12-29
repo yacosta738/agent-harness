@@ -107,8 +107,8 @@ q_entry(k) = circle/box intersection immediately before theta_k clockwise
 q_exit(k)  = circle/box intersection immediately after  theta_k clockwise
 ```
 
-Compensate for the marker tip before emitting the destination endpoint. With the canonical marker
-(`refX=7`, polygon tip at `x=8`) and ring stroke width `1.2`, `marker_overhang = 1.2`:
+Compensate for the marker tip before emitting the destination endpoint. With the canonical marker (`refX=7`, polygon tip
+at `x=8`) and ring stroke width `1.2`, `marker_overhang = 1.2`:
 
 ```text
 phi_entry = atan2(q_entry(j).y - cy, q_entry(j).x - cx)

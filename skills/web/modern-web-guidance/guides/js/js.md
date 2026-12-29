@@ -2,8 +2,8 @@
 
 Modern JavaScript and Web platform runtimes provide built-in primitives for deep cloning,
 non-mutating collection transforms, asynchronous coordination, query-string parsing, binary text
-encoding, and DOM mutation. Replacing legacy userland workarounds
-(`JSON.parse(JSON.stringify(...))`, `[...arr].sort()`, `.reduce()` bucket accumulators, manual
+encoding, and DOM mutation. Replacing legacy userland workarounds (`JSON.parse(JSON.stringify(...))`, `[...arr].sort()`,
+`.reduce()` bucket accumulators, manual
 `AbortController` timers, and `innerHTML = ''` clearing loops) eliminates subtle data corruption,
 prototype pollution, call-stack overflows, and unnecessary parser overhead.
 
@@ -152,8 +152,8 @@ mutating the source reference or allocating intermediate shallow clones.
   `Array.from(str).toReversed().join('')`) rather than allocating redundant copies.
 - **DO NOT** replace `[...typedArray].sort()` with `typedArray.toSorted()` unless numeric ordering
   and a `TypedArray` return type are intended:
-    - `Array.prototype.sort()` / `.toSorted()` converts elements to UTF-16 strings by default
-      (`[10, 2].toSorted()` yields `[10, 2]`), whereas `%TypedArray%.prototype.toSorted()` sorts
+    - `Array.prototype.sort()` / `.toSorted()` converts elements to UTF-16 strings by default (`[10, 2].toSorted()`
+      yields `[10, 2]`), whereas `%TypedArray%.prototype.toSorted()` sorts
       numerically (`new Uint8Array([10, 2]).toSorted()` yields `Uint8Array [2, 10]`) and returns a
       `TypedArray` instead of a plain `Array`.
     - `%TypedArray%.prototype` does **not** implement `.toSpliced()` (because TypedArrays have fixed
@@ -192,8 +192,8 @@ iterable into array buckets in a single step.
 
 - **DO** use `Object.groupBy(items, (item, index) => key)` instead of
   `items.reduce((acc, item) => { (acc[key] ??= []).push(item); return acc; }, {})` when grouping
-  into string or symbol property keys and each bucket holds unmodified original elements
-  (`Object.groupBy()` uses `CreateDataProperty`, so keys like `'constructor'` or `'toString'` never
+  into string or symbol property keys and each bucket holds unmodified original elements (`Object.groupBy()` uses
+  `CreateDataProperty`, so keys like `'constructor'` or `'toString'` never
   collide with `Object.prototype`).
 - **DO** use `Map.groupBy(items, (item, index) => key)` when grouping by object references, class
   instances, or primitive keys whose non-string types (`number`, `boolean`, `undefined`, `BigInt`)
@@ -205,8 +205,8 @@ iterable into array buckets in a single step.
   `grouped instanceof Object` on `Object.groupBy()` results: it returns a `null`-prototype object
   (`Object.getPrototypeOf(grouped) === null`, `grouped instanceof Object === false`), so
   `groups.hasOwnProperty` is `undefined` and calling it throws a `TypeError`.
-- **DO NOT** replace `.reduce()` accumulators that simultaneously transform elements
-  (`acc[key].push(item.id)`), compute scalar aggregations (counts, sums, min/max), or pre-seed empty
+- **DO NOT** replace `.reduce()` accumulators that simultaneously transform elements (`acc[key].push(item.id)`), compute
+  scalar aggregations (counts, sums, min/max), or pre-seed empty
   keys that have zero matching items (`Object.groupBy()` only creates keys that appear at least once
   in `items`).
 
@@ -292,8 +292,8 @@ bookkeeping.
 - **DO NOT** pass `0`-arg or negative delays to `AbortSignal.timeout(ms)` (omitting `ms` throws
   `TypeError`; negative delays throw `RangeError` or `TypeError`), do not expect
   `AbortSignal.timeout(ms)` to keep a Node.js event loop alive on its own (Node.js uses an unref'd
-  timer), and do not replace manual `AbortController` + `setTimeout` timers that reset on activity
-  (sliding/idle debounce) or require a custom abort reason before expiry.
+  timer), and do not replace manual `AbortController` + `setTimeout` timers that reset on activity (sliding/idle
+  debounce) or require a custom abort reason before expiry.
 
 #### Code Example
 

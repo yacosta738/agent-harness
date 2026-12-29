@@ -173,8 +173,7 @@ that reaches an end of the track can scroll the page or start a swipe navigation
 still works.
 
 Baseline status for scrollend: Newly available. It's been Baseline since 2025-12-12.
-Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 109 (Jan 2023), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 114 (May 2023), Edge 114 (Jun 2023), Firefox 109 (Jan 2023), and Safari 26.2 (Dec 2025).
 
 If `scrollend` is unavailable, use a debounced `scroll` listener to run the settled-scroll handler.
 Run the initial marker, button, and parking sync once on load, leaving the polite status region
@@ -201,8 +200,7 @@ controls' behavior and announcements without replacing basic scrolling. Place th
 
 Baseline status for sibling-count() and sibling-index(): Newly available. It's been Baseline since
 2026-08-18.
-Supported by: Chrome 138 (Jun 2025), Edge 138 (Jun 2025), Firefox 154 (Aug 2026), and Safari 26.2
-(Dec 2025).
+Supported by: Chrome 138 (Jun 2025), Edge 138 (Jun 2025), Firefox 154 (Aug 2026), and Safari 26.2 (Dec 2025).
 
 If `sibling-count()` is unsupported, the script supplies the number of slides instead, so the
 carousel still loops. Set a `--children-count` custom property on the track only when
@@ -264,8 +262,8 @@ Write a small script that adapts to your markup and covers these requirements:
   smooth scroll makes Safari stutter.
 - **Update the rest after scrolling settles**, from a single handler driven by the settled scroll
   position: update the buttons' disabled state (and slide parking when looping), and announce "Slide
-  N of M" in the status region only when the settled slide changes from the previously settled slide
-  (keeping initial load and compensating park scrolls silent). Controls only initiate scrolling;
+  N of M" in the status region only when the settled slide changes from the previously settled slide (keeping initial
+  load and compensating park scrolls silent). Controls only initiate scrolling;
   they never update state directly.
 - **Settle on `scrollend`**, with a debounced `scroll` listener only where `scrollend` is
   unsupported. Do not run two settle handlers, and do not reorder or re-scroll the track (such as

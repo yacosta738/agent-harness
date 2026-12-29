@@ -216,7 +216,7 @@ does not exist yet is the timidity reflex wearing honesty's clothes.
 What the opening must do, and how far the world may reach into the page, depends on the surface's
 mode. `concept-seed --mode <mode>` prints that mode's rules as a MODE RULES block, DIRECTIONS and
 COMPS; they govern every direction, card, and comp for this surface, and where they conflict with
-shared guidance they win. A session that reaches directions or comps without concept-seed having run
-(a direction pinned whole, step 4) reads the mode's file
+shared guidance they win. A session that reaches directions or comps without concept-seed having run (a direction pinned
+whole, step 4) reads the mode's file
 instead: [mode-persuade.md](mode-persuade.md) for Persuade and
 Experience, [mode-operate.md](mode-operate.md), or [mode-read.md](mode-read.md).

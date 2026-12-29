@@ -8,8 +8,8 @@ horizontal or vertical axis and ignores perpendicular deltas—often for the rem
 While axis-locking prevents accidental sideways drift in one-dimensional reading flows, it creates
 friction on two-dimensional panning surfaces such as interactive maps, zoomed images, infinite
 canvases, node graphs, and large data grids. Because the lock persists across the gesture, it
-affects any panning that involves two directions—whether both axes are panned simultaneously
-(diagonal panning) or one after the other within a single gesture (such as curved, circular, or
+affects any panning that involves two directions—whether both axes are panned simultaneously (diagonal panning) or one
+after the other within a single gesture (such as curved, circular, or
 L-shaped paths). The CSS `scroll-axis-lock` property disables this heuristic directly on a native
 scroll container, allowing unrestricted two-dimensional panning while preserving compositor-thread
 scrolling, momentum physics, native scrollbars, and keyboard navigation.

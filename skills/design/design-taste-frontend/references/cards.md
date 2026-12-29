@@ -43,8 +43,7 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
   `.card--row` holds the lines at 2 from 1024px so titles and panels line up across a row.
 - 32px from the last line to the panel. One `--p-h` per card group (page CSS), and a phone value
   beside it when
-  the group's tiles stack into a two-screen section
-  (`@media (max-width: 639px) { #features .panel { --p-h: 180px } }`
+  the group's tiles stack into a two-screen section (`@media (max-width: 639px) { #features .panel { --p-h: 180px } }`
   holds four tiles of two lines each in two phone screens).
 
 ## Two levels, never three
@@ -89,8 +88,7 @@ A card holds a picture, and the picture holds the product. That is all:
   the product (in testing: about 3.5 points under Linear).
   A gaming page takes no fragment at all: it shows the game (`sections.md`, Gaming). Its feature
   cards are open cards for what you do in it, one verb each (sail, salvage, rebuild), each holding
-  an in-engine shot, else the still render of the object that verb uses
-  (`data-product-place="card"`).
+  an in-engine shot, else the still render of the object that verb uses (`data-product-place="card"`).
 - The product's real UI as live HTML at true size, complete and legible, never a flat picture:
   13px text, 12px meta, never under 11px; weights 400 and 500. Real data (names, amounts, order
   numbers, times) and real app marks (`icons.md`). Each fragment keeps its minimum width (chat
@@ -242,8 +240,8 @@ Every page must run on an integrated laptop GPU (2 GB shared), so:
   of these: the driven ground, the voice orb (dark surfaces only; on light it is CSS), a hover
   light (the featured plan's lap), an object (`effects-usage.md`). Never two of them on a page.
   `ui.grounds` bakes the card grounds one at a time (one context while baking, none after:
-  `effects-creative.md`, Cost) and caps the `fx` library at 3 live contexts; the page's cap of 4
-  (`perf.md`) counts everything live at once, the effect, a scene and a moment's canvas included.
+  `effects-creative.md`, Cost) and caps the `fx` library at 3 live contexts; the page's cap of 4 (`perf.md`) counts
+  everything live at once, the effect, a scene and a moment's canvas included.
   It leaves `fx.config.maxDpr` alone.
 - An object or any raymarched canvas mounts when its panel nears the screen and is destroyed when
   it leaves (`_lab/object-card.html`); one per card group; never two objects and a moving ground in
@@ -293,8 +291,8 @@ every other fragment holds its finished picture.**
   cycle starts, for a page that keeps a second piece in step.
 - **The page's words, never the kit's**: a fragment's script shows only text from the markup. Its
   finished picture is the markup as written (the doc's note, the slider's value, the stat's number,
-  the voice transcript and timer); its other states are written beside the text they change
-  (`data-done`, `data-busy`, `data-note`, `data-msg`, `data-work`) or passed as opts. A count
+  the voice transcript and timer); its other states are written beside the text they change (`data-done`, `data-busy`,
+  `data-note`, `data-msg`, `data-work`) or passed as opts. A count
   keeps its words and only its figure follows ("4 of 5 on" reads "3 of 5 on").
 
 ## Effects that are not backgrounds
@@ -318,8 +316,8 @@ every other fragment holds its finished picture.**
   how to mount, print and pause it is in `effects-objects.md`. It turns, never tilts the card.
 - **A lit border** on the one featured object: `data-glow="edge-glow"` and
   `data-glow-params='{"fill":1,"wash":0,"speed":400,...}'` on the featured plan (never `data-fx`).
-  It rests on a quiet accent hairline; on hover or keyboard focus one light runs round the edge
-  (about 4.6 s, mounted for that lap only), then fades. Never on scroll or on view. The hairline is
+  It rests on a quiet accent hairline; on hover or keyboard focus one light runs round the edge (about 4.6 s, mounted
+  for that lap only), then fades. Never on scroll or on view. The hairline is
   the plan's one accent, so its badge is quiet ink.
 
 ## Never

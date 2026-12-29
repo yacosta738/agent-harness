@@ -14,19 +14,19 @@ is [live.md](live.md)'s, unchanged, so read it in full now if you have not this 
 
 The plumbing is where the lane saves time: one command starts the session around the page your
 harness already shows, one call replies and waits, and nothing here is a browser you have to
-babysit. The design work is not where it saves time. Setup runs as for any command
-(`impeccable context`, this reference, craft-floor.md before the edit), and the variants are
+babysit. The design work is not where it saves time. Setup runs as for any command (`impeccable context`, this
+reference, craft-floor.md before the edit), and the variants are
 planned, written, and accepted exactly the way a live session plans, writes, and accepts them.
 
 Three prohibitions cover the known ways this command goes wrong:
 
 - **Never run init or document, and never ask for PRODUCT.md or DESIGN.md.** When they exist, the
-  start command prints them under `boot` and you use them. When they do not, it says so
-  (`contextMissing`, `contextNote`) and you extract the identity from the event (Step 3). A missing
+  start command prints them under `boot` and you use them. When they do not, it says so (`contextMissing`,
+  `contextNote`) and you extract the identity from the event (Step 3). A missing
   file is never a reason to interview the user inside this command; offer `init` in one line after
   the session ends.
-- **Never hand-write a variants wrapper or invent a session id.** Only the browser mints session ids
-  (8 hex characters, at Go). A missing event is fixed by rerunning Step 2, never with a direct
+- **Never hand-write a variants wrapper or invent a session id.** Only the browser mints session ids (8 hex characters,
+  at Go). A missing event is fixed by rerunning Step 2, never with a direct
   source edit.
 - **Do not act on hook findings while live markers are in the file**, and do not restyle variants to
   appease them; the accept verifies the file once the variant is permanent.
@@ -56,8 +56,8 @@ Three parts, all from the user's sentence:
       "new", "redesign", "fix", "some options", "ideas", "alternatives", or just "variants" with
       nothing else): Ask with the AskUserQuestion tool and wait for the answer before continuing.
       Ask one question, offering the vocabulary: *"Which direction should the variants take? bolder,
-      quieter, simpler (distill), polished, typography (typeset), color (colorize), layout, motion (
-      animate), playful (delight), or rule-breaking (overdrive)."* Map the answer with this list; an
+      quieter, simpler (distill), polished, typography (typeset), color (colorize), layout, motion (animate), playful (
+      delight), or rule-breaking (overdrive)."* Map the answer with this list; an
       answer that is still open ("surprise me", "you pick") is `impeccable` with the user's original
       wording as the prompt, and Step 2 starts on that answer.
 - **The element description** ("the pricing cards", "the hero heading"): Step 2 resolves it to a
@@ -77,8 +77,8 @@ server or a second browser window is the failure this step prevents.
    `--dev-url`. **No hit**: leave `--dev-url` off and run the start command with no wait; the boot
    probes for a running server and its verdict names the move. `browser_needed` carries the `devUrl`
    it found: open it as in 2, then rerun with `--dev-url <devUrl> --wait-for-browser 60000`.
-   `no_dev_server` means nothing serves the app: start the dev script the way the verdict says
-   (Claude Code: `preview_start`; Cursor: a background terminal; Codex: an exec you yield from),
+   `no_dev_server` means nothing serves the app: start the dev script the way the verdict says (Claude Code:
+   `preview_start`; Cursor: a background terminal; Codex: an exec you yield from),
    wait for its URL, then rerun with `--dev-url <url>`.
 2. **Open the page that renders the element in your browser, then start.** The route the request
    names, else the one `--target` serves; `--dev-url` takes only the origin.

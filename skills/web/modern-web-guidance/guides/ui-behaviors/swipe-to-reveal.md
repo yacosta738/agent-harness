@@ -219,8 +219,8 @@ rather than triggering it directly with the button.
 
 - **DO** use `scroll-snap-type: x mandatory` rather than `proximity`. With `proximity`, a light
   swipe can leave the action buttons or side menu partially exposed at rest.
-- **DO** set `overscroll-behavior: chain` on the outer horizontal swipe-to-reveal scroller
-  (`.SwipeReveal`) so scroll can chain into the parent scroller without the revealed menu or action
+- **DO** set `overscroll-behavior: chain` on the outer horizontal swipe-to-reveal scroller (`.SwipeReveal`) so scroll
+  can chain into the parent scroller without the revealed menu or action
   strip bouncing.
 - **DO** leave `overscroll-behavior: auto` (the default) on inner scrollable content panes
   (`.SwipeReveal-content.is-scrollable`) where you want normal bounce feedback to happen while still
@@ -278,8 +278,7 @@ Supported by: Chrome 69 (Sep 2018), Edge 79 (Jan 2020), Firefox 68 (Jul 2019), a
 2017).
 
 Baseline status for scrollbar-width: Newly available. It's been Baseline since 2024-12-11.
-Supported by: Chrome 121 (Jan 2024), Edge 121 (Jan 2024), Firefox 64 (Dec 2018), and Safari 18.2
-(Dec 2024).
+Supported by: Chrome 121 (Jan 2024), Edge 121 (Jan 2024), Firefox 64 (Dec 2018), and Safari 18.2 (Dec 2024).
 
 Treat `overscroll-behavior: chain` and `scrollbar-width: none` as progressive enhancements without
 JavaScript fallbacks:

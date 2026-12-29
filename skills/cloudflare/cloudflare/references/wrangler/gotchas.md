@@ -10,8 +10,8 @@ Preview bindings need separate IDs: `preview_id`, `preview_database_id`
 
 ### "Environment not inheriting config"
 
-**Cause:** Non-inheritable keys not redefined per environment **Solution:** Non-inheritable keys
-(bindings, vars) must be redefined per environment. Inheritable
+**Cause:** Non-inheritable keys not redefined per environment **Solution:** Non-inheritable keys (bindings, vars) must
+be redefined per environment. Inheritable
 keys (routes, compatibility_date) can be overridden
 
 ### "Local dev behavior differs from production"

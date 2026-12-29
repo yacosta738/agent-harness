@@ -28,8 +28,8 @@ CurseForge, Modrinth, GOG). Xbox and Nintendo are in no permitted set: name the 
 never a drawn
 mark; a game's store row is Steam, PlayStation and Epic Games (`apps --tag gaming`). The Google
 editors are in their brand blue, green and yellow; the Microsoft Office
-marks exist in no permitted source, so a Word, Excel or PowerPoint file card uses the file-type icon
-(`docx`, `xlsx`, `pptx`).
+marks exist in no permitted source, so a Word, Excel or PowerPoint file card uses the file-type icon (`docx`, `xlsx`,
+`pptx`).
 
 **theSVG (the `brands` set) was dropped.** Its package is MIT, which covers the compilation only;
 the licence it
@@ -90,8 +90,8 @@ as `icons.mjs` printed it.
 
 "Never violet or lavender" is a rule for the page's own design. A third-party logo is its owner's
 mark and is not
-recoloured, but a block of violet breaks the palette. By the share of coloured fills that are violet
-(`check` prints it; deep navy is not violet):
+recoloured, but a block of violet breaks the palette. By the share of coloured fills that are violet (`check` prints it;
+deep navy is not violet):
 
 - Half or more (Stripe, Twitch, Google Forms, Terraform, Datadog, ClickUp, Loom, Kotlin, C#, .NET,
   Bootstrap, ESLint ...): flagged

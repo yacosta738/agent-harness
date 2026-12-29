@@ -68,8 +68,8 @@ Examples:
 - When specifying a transition on a child that should match the parent's `transition-*` properties,
   instead of repeating the transition properties on the child, use `transition: inherit` (reduce
   duplication, improve maintainability)
-- Use `initial` to reset a property to its initial value instead of specifying the value explicitly
-  (clearer expression of intent)
+- Use `initial` to reset a property to its initial value instead of specifying the value explicitly (clearer expression
+  of intent)
 
 ## 3. Selectors and scoping
 

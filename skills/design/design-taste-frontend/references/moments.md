@@ -4,8 +4,8 @@ A moment is the award-site part of a page (house rule 8): the one place, or two,
 something a visitor remembers, in a section of its own; besides it the page has only the hero's
 entrance and the hover layer (`motion.md`, The rule). Each is a folder in `assets/moments/<id>/`
 (`moment.js`, `moment.css`, `meta.json`, a full `demo.html`); `index.json` lists them,
-`gallery.html` links the demos and `moments.js` runs them. Eighteen folders: five retired
-(`headline-arrives`, `closing-lift`, `lines-rise`, `window-parallax`, `word-rotate`), and thirteen
+`gallery.html` links the demos and `moments.js` runs them. Eighteen folders: five retired (`headline-arrives`,
+`closing-lift`, `lines-rise`, `window-parallax`, `word-rotate`), and thirteen
 dealt by kind (below).
 
 **Which pages: every page.** One moment on a short page, two on a long one (eight sections or more,
@@ -118,8 +118,7 @@ node <skill>/scripts/moments.mjs pick --page <kind> --count 1|2 --fits section,s
 
 Every moment has a static variant for a **phone** and for **reduced motion**, and a finished state
 without script or when its module fails. The loader decides: it hands each moment a `lib` whose
-`reduced()` answers `lib.still()`, which is true under `prefers-reduced-motion` and on a phone
-(under
+`reduced()` answers `lib.still()`, which is true under `prefers-reduced-motion` and on a phone (under
 640px wide, or a touch screen turned sideways under 500px tall). A moment written against
 `reduced()`
 therefore shows its finished state there, and the host carries `data-moment-still="reduced"`,

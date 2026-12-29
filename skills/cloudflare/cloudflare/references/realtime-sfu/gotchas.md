@@ -54,8 +54,7 @@ pc.oniceconnectionstatechange = async () => {
 
 ### "Track stuck/frozen"
 
-**Cause:** Sender paused track, network congestion, codec mismatch, mobile browser backgrounded
-**Solution:**
+**Cause:** Sender paused track, network congestion, codec mismatch, mobile browser backgrounded **Solution:**
 
 1. Check `track.enabled` and `track.readyState === 'live'`
 2. Verify sender active: `pc.getSenders().find(s => s.track === track)`

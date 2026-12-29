@@ -55,8 +55,8 @@ reuse or behavior actually demands it. Heuristics, in rough priority:
   custom element for the interactive part. For "lots of markup, a little interactivity," keep the
   markup in Light DOM (or Declarative Shadow DOM) and let a small custom element progressively
   enhance it, rather than re-rendering everything from JS.
-- **You could push a built-in element further instead.** Taking a native element as far as it goes
-  (CSS, a few listeners, the occasional pseudo-element) is usually preferable to a custom element,
+- **You could push a built-in element further instead.** Taking a native element as far as it goes (CSS, a few
+  listeners, the occasional pseudo-element) is usually preferable to a custom element,
   because you keep the platform's accessibility and behavior for free. Cross over to a custom
   element when the workarounds stop being maintainable — when you'd be fighting the element's
   built-in behavior, or the authoring experience becomes worse than a clean component API would be.

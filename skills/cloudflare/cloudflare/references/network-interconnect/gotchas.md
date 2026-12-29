@@ -4,8 +4,7 @@
 
 ### "Status: Pending"
 
-**Cause:** Cross-connect not installed, RX/TX fibers reversed, wrong fiber type, or low light levels
-**Solution:**
+**Cause:** Cross-connect not installed, RX/TX fibers reversed, wrong fiber type, or low light levels **Solution:**
 
 1. Verify cross-connect installed
 2. Check fiber at patch panel
@@ -26,8 +25,7 @@
 
 ### "BGP Session Down"
 
-**Cause:** Wrong IP addressing, wrong ASN, password mismatch, or firewall blocking TCP/179
-**Solution:**
+**Cause:** Wrong IP addressing, wrong ASN, password mismatch, or firewall blocking TCP/179 **Solution:**
 
 1. Verify IPs match CNI object
 2. Confirm ASN correct
@@ -38,8 +36,7 @@
 
 ### "Low Throughput"
 
-**Cause:** MTU mismatch, fragmentation, single GRE tunnel (v1), or routing inefficiency
-**Solution:**
+**Cause:** MTU mismatch, fragmentation, single GRE tunnel (v1), or routing inefficiency **Solution:**
 
 1. Check MTU (1500↓/1476↑ for v1, 1500 both for v2)
 2. Test various packet sizes

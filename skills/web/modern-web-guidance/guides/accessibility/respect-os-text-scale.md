@@ -164,5 +164,5 @@ Supported by: Chrome 146 (Mar 2026) and Edge 146 (Mar 2026).
 Unsupported in: Firefox and Safari.
 
 On browsers where `<meta name="text-scale" content="scale">` is unsupported, the layout degrades
-gracefully. The page will display the layout at the browser's standard default base font size
-(typically 16px), and the user can still utilize standard manual page zoom or pinch-to-zoom options.
+gracefully. The page will display the layout at the browser's standard default base font size (typically 16px), and the
+user can still utilize standard manual page zoom or pinch-to-zoom options.

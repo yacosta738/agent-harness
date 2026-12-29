@@ -13,10 +13,8 @@ At step 1, before any page exists:
 node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what is sold>" --primary "<main action>"
 ```
 
-- A framework build names what a browser can open: its dev server's URL
-  (`--start http://localhost:5173/`,
-  with the server running when the gate runs) or its built page
-  (`--start dist/index.html --root dist`).
+- A framework build names what a browser can open: its dev server's URL (`--start http://localhost:5173/`,
+  with the server running when the gate runs) or its built page (`--start dist/index.html --root dist`).
   A built page is checked as built: rebuild before every gate run, or the round is spent on the old
   build.
   The gate opens only a local page: a file, or a URL on `localhost`, `127.0.0.1`, `[::1]`,
@@ -55,8 +53,7 @@ node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what
   the scroll walks. The 390 width brings the phone checks (`collide`,
   `tap-size`) and a walk at 320 for anything past the screen (`off-viewport`); `hidden-content` also
   loads the page with scripts off. Plus two read from the files:
-    - **kit-edited**: a file the page loads from `assets/` differs from the skill's copy
-      (whitespace,
+    - **kit-edited**: a file the page loads from `assets/` differs from the skill's copy (whitespace,
       quotes, semicolons and commas aside, so a formatter is not an edit). A kit copy from an older
       skill version
       counts too: copy the current one.
@@ -78,10 +75,9 @@ node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what
       when
       the file holds no sections (a built app, a dev server), on the page as the checker's browser
       built
-      it; with neither the copy is listed as not checked, never passed. Its FAILs block
-      (`copy-residue`,
-      `copy-slop-word`, `copy-stock-phrase`, a device used twice its budget plus one times or more
-      (two-fragment and number-pair headings, contrast
+      it; with neither the copy is listed as not checked, never passed. Its FAILs block (`copy-residue`,
+      `copy-slop-word`, `copy-stock-phrase`, a device used twice its budget plus one times or more (two-fragment and
+      number-pair headings, contrast
       frames, negation runs, virtue words; riders, puffery, reveals and repeated promises only
       WARN), a
       brand coined as Kestrel or Halcyon); its WARNs are listed and never block (`copy.md`,

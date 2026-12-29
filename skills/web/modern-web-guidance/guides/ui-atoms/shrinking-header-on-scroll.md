@@ -117,8 +117,8 @@ When using the `scroll()` function to create a scroll-driven animation:
 - **OPTIONAL** be explicit about the scroller: When not targeting the nearest ancestor scroller, be
   explicit about which scroller you want to use with `scroll(root)` or `scroll(self)`.
     - When `root`, `nearest`, or `self` are not sufficient, use a named scroll-timeline.
-- **OPTIONAL** be explicit about the axis to track: When not targeting the default `block` axis
-  (such as in a horizontal scroller), be explicit about which axis to track with `scroll(block)` or
+- **OPTIONAL** be explicit about the axis to track: When not targeting the default `block` axis (such as in a horizontal
+  scroller), be explicit about which axis to track with `scroll(block)` or
   `scroll(inline)`.
 
 As for this use case specifically:

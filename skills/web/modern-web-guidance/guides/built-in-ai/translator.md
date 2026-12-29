@@ -8,8 +8,8 @@ for ephemeral content, reducing costs and improving privacy by keeping data on t
 
 ### API Surface & Global Scope
 
-- **MANDATORY:** Access the Translator API exclusively via the global `Translator` interface
-  (`window.Translator` / `self.Translator`).
+- **MANDATORY:** Access the Translator API exclusively via the global `Translator` interface (`window.Translator` /
+  `self.Translator`).
 - **DO NOT** use or check the deprecated `window.ai.translator` namespace.
 
 ### Browser Support
@@ -42,8 +42,8 @@ providing a `monitor(m)` callback to `Translator.create()` and adding a listener
 `downloadprogress` event, so the user can see model download progress.
 
 **User Gesture Requirement:** When calling `availability(options)` returns `'downloadable'` or
-`'downloading'`, calling `Translator.create()` triggers the download of the language pack and
-**strictly requires a user gesture** (such as a button click) to prevent a `NotAllowedError`.
+`'downloading'`, calling `Translator.create()` triggers the download of the language pack and **strictly requires a user
+gesture** (such as a button click) to prevent a `NotAllowedError`.
 
 `Translator.availability(options)` returns one of four string statuses:
 
@@ -237,8 +237,8 @@ that ship this API. Default automation setups can block on-device AI, so `availa
   `--chrome-arg`. Puppeteer-based tools pass `--disable-features=OptimizationHints` by default, and
   Chrome for Testing and non-Stable channels turn off on-device AI in new profiles.
 - **Microsoft Edge (version 158 or later):** Use a dedicated automation profile. In that profile,
-  open `edge://flags`, enable the flag for each API you test (for example **Prompt API** or
-  **Summarizer API**), and restart. In Canary, Dev, and Beta, enabling one of these flags also turns
+  open `edge://flags`, enable the flag for each API you test (for example **Prompt API** or **Summarizer API**), and
+  restart. In Canary, Dev, and Beta, enabling one of these flags also turns
   on the **On-device AI** setting. `Translator` and `LanguageDetector` need no flag. Launch Edge
   with that profile; with `chrome-devtools-mcp`, set `--executablePath` to the Edge binary and
   `--userDataDir` to the profile directory. `edge://on-device-internals` must report a device
